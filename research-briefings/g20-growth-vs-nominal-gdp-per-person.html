@@ -4,120 +4,136 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2b">
-  <meta name="description" content="An interactive comparison of IMF 2026 real GDP growth estimates and nominal GDP per capita for the 19 G20 country members.">
+  <meta name="description" content="A two-measure G20 infographic comparing 2026 real GDP growth estimates and nominal GDP per capita, with source and period caveats.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="G20 Growth vs. GDP per Person — JPN">
-  <meta property="og:description" content="GDP growth and output per person answer different questions. Explore the G20 comparison and its data caveats.">
+  <meta property="og:title" content="G20 Growth and GDP per Person — JPN">
+  <meta property="og:description" content="Growth measures momentum. GDP per capita adds output-per-person context.">
   <meta property="og:url" content="https://justicephysics.github.io/Nalanda/research-briefings/g20-growth-vs-nominal-gdp-per-person.html">
   <title>G20 Growth vs. GDP per Person | JPN Research Briefings</title>
   <style>
-    :root{color-scheme:dark;--bg:#0b1421;--soft:#101d2d;--panel:#142337;--text:#f2f5f8;--muted:#b4c0ce;--faint:#8393a6;--line:rgba(188,205,222,.17);--gold:#d5b16d;--blue:#91c9df;--green:#8bc6a2;--max:1080px}
+    :root{color-scheme:dark;--bg:#0b1421;--bg2:#101d2d;--panel:#142337;--text:#f2f5f8;--muted:#b4c0ce;--faint:#93a3b5;--line:rgba(188,205,222,.17);--gold:#d5b16d;--blue:#91c9df;--bar:#477a9d;--max:1200px}
     *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
     a{color:var(--blue);text-underline-offset:4px}
-    a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-    .wrap{width:min(var(--max),calc(100% - 36px));margin:0 auto}
-    header{border-bottom:1px solid var(--line);background:rgba(11,20,33,.9)}
-    header .wrap{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{color:var(--text);font-weight:750;letter-spacing:.08em;text-decoration:none}
-    .back{font-size:.92rem;text-decoration:none}
-    main{padding:52px 0 68px}
-    .eyebrow{color:var(--gold);font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-    h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08;letter-spacing:-.04em;margin:12px 0}
-    .intro{max-width:800px;color:#d0d9e3;font-size:1.12rem}
-    .panel{margin-top:26px;padding:clamp(16px,3vw,26px);background:var(--panel);border:1px solid var(--line);border-radius:18px}
-    .chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    .chart-head h2{margin:0;font-size:1.22rem}
-    .chart-head p{margin:5px 0 0;color:var(--muted);font-size:.9rem}
-    .key{color:var(--faint);font-size:.83rem}
-    .chart-wrap{position:relative;margin-top:16px}
-    svg{display:block;width:100%;height:auto;overflow:visible}
-    .gridline{stroke:rgba(188,205,222,.13);stroke-width:1}
-    .axisline{stroke:rgba(188,205,222,.42);stroke-width:1.2}
-    .ticktext{fill:var(--muted);font-size:14px}
-    .axislabel{fill:var(--text);font-size:15px;font-weight:650}
-    .point{fill:var(--blue);fill-opacity:.86;stroke:#0b1421;stroke-width:2;cursor:pointer;transition:r .12s ease,fill .12s ease}
-    .point:hover,.point:focus{fill:var(--gold);fill-opacity:1;stroke:#fff;r:9}
-    .point.india{fill:var(--gold);stroke:#fff;stroke-width:2.5}
-    .annotation{fill:#f3d99f;font-size:14px;font-weight:750}
-    .tooltip{position:absolute;z-index:2;display:none;pointer-events:none;max-width:260px;padding:9px 12px;background:#07101b;border:1px solid rgba(213,177,109,.65);border-radius:9px;color:var(--text);font-size:.85rem;line-height:1.45;box-shadow:0 8px 24px #0008}
-    .notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
-    .note{padding:16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);color:var(--muted);font-size:.91rem}
-    .note strong{display:block;color:var(--gold);margin-bottom:4px}
-    details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
-    summary{cursor:pointer;color:var(--blue);font-weight:700}
-    .table-scroll{overflow-x:auto;margin-top:12px}
-    table{border-collapse:collapse;width:100%;font-size:.9rem}
-    th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-    th{color:var(--gold);font-weight:700}
-    td{color:#d6dee7}
-    .sources{margin-top:24px;color:var(--faint);font-size:.88rem}
-    .sources a{margin-right:10px}
-    footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--faint);font-size:.85rem}
-    @media(max-width:650px){.notes{grid-template-columns:1fr}.chart-head{display:block}.key{margin-top:8px}main{padding-top:34px}.ticktext{font-size:18px}.axislabel{font-size:18px}}
-    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-    @media print{body{background:#fff;color:#111}.panel,.note{background:#fff;border-color:#bbb}.intro,.chart-head p,.ticktext,.sources,footer{color:#333}.point{stroke:#fff}}
+    a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+    header{background:#101b2b;border-bottom:1px solid var(--line)}
+    .nav{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{color:var(--text);font-size:.83rem;font-weight:750;letter-spacing:.12em;text-decoration:none}
+    .back{font-size:.88rem;text-decoration:none}
+    main{padding:42px 0 60px}
+    .eyebrow{color:var(--gold);font-size:.75rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+    h1{max-width:1000px;margin:10px 0 8px;font-size:clamp(2rem,4.7vw,3.5rem);line-height:1.08;letter-spacing:-.035em}
+    .dek{max-width:850px;color:#d0d9e3;font-size:1.08rem;margin:0}
+    .metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:26px}
+    .metric{min-width:0;padding:21px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+    .metric h2{margin:0;font-size:1.2rem;letter-spacing:-.015em}
+    .metric-intro{margin:4px 0 14px;color:var(--muted);font-size:.88rem}
+    .axis{display:flex;justify-content:space-between;margin:0 62px 7px 126px;color:var(--faint);font-size:.71rem;font-variant-numeric:tabular-nums}
+    .rank-list{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+    .rank-row{display:grid;grid-template-columns:118px minmax(60px,1fr) 62px;gap:8px;align-items:center;min-height:28px;font-size:.79rem}
+    .country{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e7edf3}
+    .bar-track{height:12px;position:relative;border-radius:7px;background:rgba(255,255,255,.055);overflow:hidden}
+    .growth-track .bar-track:before{content:"";position:absolute;left:33.333%;top:-3px;bottom:-3px;width:1px;background:rgba(242,245,248,.55);z-index:1}
+    .bar-fill{position:absolute;left:var(--start);top:0;height:100%;width:var(--width);border-radius:7px;background:var(--bar)}
+    .number{text-align:right;color:#eef2f6;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .highlight .country,.highlight .number{color:#f3d99f;font-weight:800}
+    .highlight .bar-fill{background:var(--gold)}
+    .negative .bar-fill{background:#bb7682}
+    .legend{margin:11px 0 0;color:var(--faint);font-size:.76rem}
+    .story{margin-top:24px;padding:21px 24px;background:linear-gradient(110deg,rgba(213,177,109,.09),rgba(145,201,223,.05));border:1px solid rgba(213,177,109,.3);border-radius:14px}
+    .story h2{margin:0 0 7px;font-size:1.2rem}
+    .story p{margin:0;color:#d5dee7}
+    .story p+p{margin-top:9px}
+    .caveat{margin-top:17px;padding-left:13px;border-left:3px solid var(--gold);color:var(--muted);font-size:.9rem}
+    .sources{margin-top:18px;color:var(--faint);font-size:.81rem}
+    .sources a{margin-right:12px}
+    footer{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--faint);font-size:.82rem}
+    @media(max-width:900px){.metric-grid{grid-template-columns:1fr}.metric{padding:18px}.rank-row{font-size:.88rem;grid-template-columns:135px minmax(60px,1fr) 76px}.axis{margin-left:143px;margin-right:75px}}
+    @media(max-width:480px){.wrap{width:calc(100% - 24px)}main{padding-top:30px}.metric{padding:14px 11px}.rank-row{grid-template-columns:102px minmax(50px,1fr) 59px;gap:6px;font-size:.75rem}.axis{margin-left:108px;margin-right:63px;font-size:.65rem}.story{padding:17px}.nav{min-height:56px}.brand{font-size:.72rem}}
+    @media print{body{background:#fff;color:#111}.metric,.story{background:#fff;border-color:#bbb}.dek,.metric-intro,.story p,.caveat,.sources,footer{color:#333}.country,.number{color:#111}.bar-track{background:#eee}}
   </style>
 </head>
 <body>
-  <header><div class="wrap"><a class="brand" href="../">JPN — JUSTICE PHYSICS, NALANDA</a><a class="back" href="../#briefings">← Research Briefings</a></div></header>
+  <header><div class="wrap nav"><a class="brand" href="../">JPN — JUSTICE PHYSICS, NALANDA</a><a class="back" href="../#briefings">← Research Briefings</a></div></header>
   <main class="wrap">
-    <div class="eyebrow">Data briefing · G20 · 2026 estimates</div>
-    <h1>GDP growth and GDP per person tell different stories</h1>
-    <p class="intro">A country can post a high growth rate while its output per person remains far below that of wealthier economies. This interactive chart places those two measures side by side for the 19 G20 country members.</p>
+    <div class="eyebrow">G20 data briefing · IMF October 2026 estimates</div>
+    <h1>Growth is one part of the economic picture</h1>
+    <p class="dek">Two measures, shown side by side: how quickly an economy is projected to grow, and how much GDP it produces per person. The gold bars mark India.</p>
 
-    <section class="panel" aria-labelledby="chart-title">
-      <div class="chart-head">
-        <div><h2 id="chart-title">Real GDP growth vs. nominal GDP per capita</h2><p>One circle represents one country. Focus or hover over a point for its values.</p></div>
-        <div class="key">Gold marker: India · Horizontal: annual real GDP growth · Vertical: GDP per person</div>
-      </div>
-      <div class="chart-wrap">
-        <svg id="chart" viewBox="0 0 1100 650" role="img" aria-labelledby="svg-title svg-desc">
-          <title id="svg-title">G20 real GDP growth compared with nominal GDP per capita in 2026</title>
-          <desc id="svg-desc">A scatter plot of 19 G20 country members. India is at 7 percent growth and 2,749 US dollars GDP per capita. The United States is at 2.3 percent and 95,212 US dollars.</desc>
-        </svg>
-        <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
-      </div>
-      <div class="notes">
-        <div class="note"><strong>Read both measures</strong>Growth is a rate of change; GDP per capita is total output divided by population. Neither alone describes household income, income distribution, job quality or the cost of living.</div>
-        <div class="note"><strong>Period caveat</strong>India’s 7.0% growth estimate is for fiscal year 2026–27 (April–March). The other countries use calendar year 2026. This is not a perfectly like-for-like time-period comparison.</div>
-      </div>
-      <details><summary>View all 19 country values</summary><div class="table-scroll"><table><thead><tr><th>Country</th><th>Real GDP growth</th><th>Nominal GDP per capita</th></tr></thead><tbody id="data-table"></tbody></table></div></details>
+    <div class="metric-grid">
+      <section class="metric growth-track" aria-labelledby="growth-heading">
+        <h2 id="growth-heading">01 · Real GDP growth</h2>
+        <p class="metric-intro">2026 annual estimate · percent change</p>
+        <div class="axis" aria-hidden="true"><span>−4%</span><span>0%</span><span>4%</span><span>8%</span></div>
+        <ol class="rank-list" aria-label="All 19 G20 country members ranked by estimated real GDP growth">
+          <li class="rank-row highlight"><span class="country">India</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:58.33%"></span></span><span class="number">7.0%</span></li>
+          <li class="rank-row"><span class="country">Indonesia</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:42.50%"></span></span><span class="number">5.1%</span></li>
+          <li class="rank-row"><span class="country">China</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:37.50%"></span></span><span class="number">4.5%</span></li>
+          <li class="rank-row"><span class="country">South Korea</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:27.50%"></span></span><span class="number">3.3%</span></li>
+          <li class="rank-row"><span class="country">Türkiye</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:22.50%"></span></span><span class="number">2.7%</span></li>
+          <li class="rank-row"><span class="country">United States</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:19.17%"></span></span><span class="number">2.3%</span></li>
+          <li class="rank-row"><span class="country">Brazil</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:18.33%"></span></span><span class="number">2.2%</span></li>
+          <li class="rank-row"><span class="country">Argentina</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:17.50%"></span></span><span class="number">2.1%</span></li>
+          <li class="rank-row"><span class="country">Australia</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:15.83%"></span></span><span class="number">1.9%</span></li>
+          <li class="rank-row"><span class="country">Mexico</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:12.50%"></span></span><span class="number">1.5%</span></li>
+          <li class="rank-row"><span class="country">Germany</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:10.83%"></span></span><span class="number">1.3%</span></li>
+          <li class="rank-row"><span class="country">United Kingdom</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:10.83%"></span></span><span class="number">1.3%</span></li>
+          <li class="rank-row"><span class="country">Canada</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:9.17%"></span></span><span class="number">1.1%</span></li>
+          <li class="rank-row"><span class="country">South Africa</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:8.33%"></span></span><span class="number">1.0%</span></li>
+          <li class="rank-row"><span class="country">Russia</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:7.50%"></span></span><span class="number">0.9%</span></li>
+          <li class="rank-row"><span class="country">Italy</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:6.67%"></span></span><span class="number">0.8%</span></li>
+          <li class="rank-row"><span class="country">Japan</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:5.83%"></span></span><span class="number">0.7%</span></li>
+          <li class="rank-row"><span class="country">France</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:33.33%;--width:3.33%"></span></span><span class="number">0.4%</span></li>
+          <li class="rank-row negative"><span class="country">Saudi Arabia</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:5.83%;--width:27.50%"></span></span><span class="number">-3.3%</span></li>
+        </ol>
+        <p class="legend">Negative growth extends left of zero. No G20 average is shown.</p>
+      </section>
+
+      <section class="metric" aria-labelledby="percapita-heading">
+        <h2 id="percapita-heading">02 · Nominal GDP per capita</h2>
+        <p class="metric-intro">2026 estimate · current US dollars per person</p>
+        <div class="axis" aria-hidden="true"><span>$0</span><span>$25k</span><span>$50k</span><span>$75k</span><span>$100k</span></div>
+        <ol class="rank-list" aria-label="All 19 G20 country members ranked by nominal GDP per capita">
+          <li class="rank-row"><span class="country">United States</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:95.21%"></span></span><span class="number">$95,212</span></li>
+          <li class="rank-row"><span class="country">Australia</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:75.17%"></span></span><span class="number">$75,172</span></li>
+          <li class="rank-row"><span class="country">Germany</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:65.70%"></span></span><span class="number">$65,700</span></li>
+          <li class="rank-row"><span class="country">United Kingdom</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:61.11%"></span></span><span class="number">$61,110</span></li>
+          <li class="rank-row"><span class="country">Canada</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:60.10%"></span></span><span class="number">$60,105</span></li>
+          <li class="rank-row"><span class="country">France</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:51.45%"></span></span><span class="number">$51,450</span></li>
+          <li class="rank-row"><span class="country">Italy</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:45.89%"></span></span><span class="number">$45,890</span></li>
+          <li class="rank-row"><span class="country">South Korea</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:43.51%"></span></span><span class="number">$43,510</span></li>
+          <li class="rank-row"><span class="country">Saudi Arabia</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:36.58%"></span></span><span class="number">$36,580</span></li>
+          <li class="rank-row"><span class="country">Japan</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:35.40%"></span></span><span class="number">$35,400</span></li>
+          <li class="rank-row"><span class="country">Türkiye</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:21.08%"></span></span><span class="number">$21,080</span></li>
+          <li class="rank-row"><span class="country">Russia</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:19.95%"></span></span><span class="number">$19,950</span></li>
+          <li class="rank-row"><span class="country">Mexico</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:16.19%"></span></span><span class="number">$16,190</span></li>
+          <li class="rank-row"><span class="country">Argentina</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:16.02%"></span></span><span class="number">$16,021</span></li>
+          <li class="rank-row"><span class="country">China</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:15.37%"></span></span><span class="number">$15,371</span></li>
+          <li class="rank-row"><span class="country">Brazil</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:12.40%"></span></span><span class="number">$12,397</span></li>
+          <li class="rank-row"><span class="country">South Africa</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:7.66%"></span></span><span class="number">$7,660</span></li>
+          <li class="rank-row"><span class="country">Indonesia</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:5.15%"></span></span><span class="number">$5,153</span></li>
+          <li class="rank-row highlight"><span class="country">India</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--start:0%;--width:2.75%"></span></span><span class="number">$2,749</span></li>
+        </ol>
+        <p class="legend">GDP per capita is output per person, not average personal or household income.</p>
+      </section>
+    </div>
+
+    <section class="story" aria-labelledby="story-heading">
+      <h2 id="story-heading">What the growth headline shows—and what it doesn’t</h2>
+      <p>The News18 report spotlights the IMF’s 7.0% real-GDP-growth projection for India, ahead of China at 4.5% and the United States at 2.3%. That comparison shows projected momentum. It does not show output per person: the IMF’s October 2026 estimate for India’s nominal GDP per capita is about $2,749, the lowest among the 19 G20 country members shown.</p>
+      <p>Both figures can be true at once. Fast growth can coexist with a much lower level of output per person. Neither measure alone tells us what households earn or how income is distributed, so headlines should give readers both the growth rate and the per-person context.</p>
+      <p><a href="https://hindi.news18.com/news/business/economy-india-becomes-g20s-gdp-growth-superstar-with-7-percent-growth-china-and-us-lag-behind-11057376.html" target="_blank" rel="noopener">Read the News18 Hindi report ↗</a></p>
     </section>
 
+    <p class="caveat"><strong>Period note:</strong> India’s 7.0% projection is for FY 2026–27 (April–March); the other countries’ growth estimates are for calendar 2026. This is not a perfectly like-for-like time-period comparison. The chart covers the 19 country members; the European Union and African Union are not country rows.</p>
     <p class="sources"><strong>Sources:</strong>
-      <a href="https://www.imf.org/external/datamapper/NGDP_RPCH@WEO" target="_blank" rel="noopener">IMF WEO: real GDP growth</a>
-      <a href="https://www.imf.org/external/datamapper/NGDPDPC@WEO" target="_blank" rel="noopener">IMF WEO: GDP per capita, current prices</a>
-      <a href="https://rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=24516" target="_blank" rel="noopener">RBI Bulletin, October 2026 (growth table and India fiscal-year note)</a>
+      <a href="https://www.imf.org/external/datamapper/NGDP_RPCH@WEO" target="_blank" rel="noopener">IMF WEO · real GDP growth</a>
+      <a href="https://www.imf.org/external/datamapper/NGDPDPC@WEO" target="_blank" rel="noopener">IMF WEO · nominal GDP per capita</a>
+      <a href="https://rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=24516" target="_blank" rel="noopener">RBI Bulletin · growth projections and period note</a>
     </p>
-    <p class="sources">Values are 2026 estimates/projections from the IMF World Economic Outlook, October 2026. Nominal figures are current US dollars. They are rounded to the nearest dollar and should not be read as average personal income. India’s growth period differs as noted above.</p>
+    <p class="sources">GDP figures are 2026 estimates/projections from the IMF World Economic Outlook, October 2026. Nominal GDP per capita uses current US dollars. Growth and GDP per capita are different measures; neither is a direct measure of household income or welfare.</p>
   </main>
   <footer><div class="wrap">JPN — Justice Physics, Nalanda · Research conclusions remain open to review.</div></footer>
-  <script>
-    (function(){
-      "use strict";
-      const data = [
-        ["Argentina",2.1,16021],["Australia",1.9,75172],["Brazil",2.2,12397],["Canada",1.1,60105],
-        ["China",4.5,15371],["France",0.4,51450],["Germany",1.3,65700],["India",7.0,2749],
-        ["Indonesia",5.1,5153],["Italy",0.8,45890],["Japan",0.7,35400],["Mexico",1.5,16190],
-        ["Russia",0.9,19950],["Saudi Arabia",-3.3,36580],["South Africa",1.0,7660],["South Korea",3.3,43510],
-        ["Türkiye",2.7,21080],["United Kingdom",1.3,61110],["United States",2.3,95212]
-      ];
-      const svg=document.getElementById("chart"), tip=document.getElementById("tooltip"), wrap=document.querySelector(".chart-wrap");
-      const NS="http://www.w3.org/2000/svg", left=105,right=1060,top=35,bottom=555;
-      const x=v=>left+(v+4)/12*(right-left), y=v=>bottom-v/100000*(bottom-top);
-      const add=(tag,attrs,parent=svg,text)=>{const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs||{}))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;parent.appendChild(e);return e;};
-      const money=v=>"$"+Math.round(v).toLocaleString("en-US");
-      for(let v=0;v<=100000;v+=25000){const yy=y(v);add("line",{x1:left,y1:yy,x2:right,y2:yy,class:v===0?"axisline":"gridline"});add("text",{x:left-12,y:yy+5,"text-anchor":"end",class:"ticktext"},svg,money(v));}
-      for(let v=-4;v<=8;v+=2){const xx=x(v);add("line",{x1:xx,y1:top,x2:xx,y2:bottom,class:v===-4?"axisline":"gridline"});add("text",{x:xx,y:bottom+25,"text-anchor":"middle",class:"ticktext"},svg,v+"%");}
-      add("text",{x:(left+right)/2,y:625,"text-anchor":"middle",class:"axislabel"},svg,"Real GDP growth in 2026 (%)");
-      add("text",{x:25,y:(top+bottom)/2,transform:"rotate(-90 25 "+((top+bottom)/2)+")","text-anchor":"middle",class:"axislabel"},svg,"Nominal GDP per capita (current US$)");
-      function show(d,circle,event){tip.textContent=d[0]+" · "+d[1].toFixed(1)+"% growth · "+money(d[2])+" GDP per capita";tip.style.display="block";const rect=wrap.getBoundingClientRect();let px,py;if(event&&typeof event.clientX==="number"){px=event.clientX-rect.left+12;py=event.clientY-rect.top+12;}else{const b=circle.getBoundingClientRect();px=b.left-rect.left+b.width/2+12;py=b.top-rect.top+12;}tip.style.left=Math.max(4,Math.min(px,rect.width-270))+"px";tip.style.top=Math.max(4,Math.min(py,rect.height-60))+"px";}
-      function hide(){tip.style.display="none";}
-      data.forEach(d=>{const cx=x(d[1]),cy=y(d[2]);const c=add("circle",{cx,cy,r:d[0]==="India"?7.5:6.5,class:"point"+(d[0]==="India"?" india":""),tabindex:"0",role:"img","aria-label":d[0]+", "+d[1].toFixed(1)+" percent real GDP growth, "+money(d[2])+" nominal GDP per capita"});add("title",{},c,d[0]+": "+d[1].toFixed(1)+"% growth; "+money(d[2])+" nominal GDP per capita");c.addEventListener("pointerenter",e=>show(d,c,e));c.addEventListener("pointermove",e=>show(d,c,e));c.addEventListener("pointerleave",hide);c.addEventListener("focus",()=>show(d,c));c.addEventListener("blur",hide);});
-      const india=data.find(d=>d[0]==="India");add("text",{x:x(india[1])+13,y:y(india[2])-9,class:"annotation"},svg,"India · 7.0% · $2,749");
-      const tbody=document.getElementById("data-table");data.slice().sort((a,b)=>b[1]-a[1]).forEach(d=>{const tr=document.createElement("tr");[d[0],d[1].toFixed(1)+"%",money(d[2])].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});tbody.appendChild(tr);});
-    }());
-  </script>
 </body>
 </html>
