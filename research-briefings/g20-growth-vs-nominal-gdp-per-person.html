@@ -12,14 +12,6 @@
   <title>G20 Growth vs. GDP per Person | JPN Research Briefings</title>
   <style>
     :root{color-scheme:dark;--bg:#0b1421;--bg2:#101d2d;--panel:#142337;--text:#f2f5f8;--muted:#b4c0ce;--faint:#93a3b5;--line:rgba(188,205,222,.17);--gold:#d5b16d;--blue:#91c9df;--bar:#477a9d;--country:#e7edf3;--number:#eef2f6;--highlight-ink:#f3d99f;--track:rgba(255,255,255,.055);--zero:rgba(242,245,248,.55);--negative:#bb7682;--dek:#d0d9e3;--story-copy:#d5dee7;--max:1200px}
-    :root[data-style="light"]{color-scheme:light;--bg:#f5f7fa;--bg2:#eaf0f5;--panel:#fff;--text:#172536;--muted:#45596d;--faint:#5b6d80;--line:rgba(23,45,66,.2);--gold:#a86c00;--blue:#0b5f89;--bar:#315d7b;--country:#263a4d;--number:#172b3e;--highlight-ink:#8a5700;--track:rgba(35,65,90,.13);--zero:rgba(20,40,60,.55);--negative:#ad5360;--dek:#364b60;--story-copy:#2c4258}
-    :root[data-style="light"] header{background:#e9eff4}
-    :root[data-style="light"] .story{background:linear-gradient(110deg,rgba(213,177,109,.13),rgba(145,201,223,.11));border-color:rgba(168,108,0,.32)}
-    :root[data-style="light"] .style-choice select{background:#fff}
-    .style-choice{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:18px;color:var(--muted);font-size:.86rem}
-    .style-choice select{min-height:40px;padding:7px 34px 7px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit}
-    .style-choice select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-    .style-note{color:var(--faint);font-size:.76rem}
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
     a{color:var(--blue);text-underline-offset:4px}
@@ -30,6 +22,10 @@
     .brand{color:var(--text);font-size:.83rem;font-weight:750;letter-spacing:.12em;text-decoration:none}
     .back{font-size:.88rem;text-decoration:none}
     main{padding:42px 0 60px}
+    .presentation-switch{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+    .presentation-switch span{color:var(--faint);font-size:.82rem;margin-right:3px}
+    .presentation-switch a{display:inline-flex;align-items:center;min-height:38px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.85rem;text-decoration:none}
+    .presentation-switch a:hover,.presentation-switch a[aria-current="page"]{border-color:rgba(213,177,109,.7);color:var(--text);background:rgba(213,177,109,.1)}
     .eyebrow{color:var(--gold);font-size:.75rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
     h1{max-width:1000px;margin:10px 0 8px;font-size:clamp(2rem,4.7vw,3.5rem);line-height:1.08;letter-spacing:-.035em}
     .dek{max-width:850px;color:var(--dek);font-size:1.08rem;margin:0}
@@ -65,14 +61,11 @@
 <body>
   <header><div class="wrap nav"><a class="brand" href="../">JPN — JUSTICE PHYSICS, NALANDA</a><a class="back" href="../#briefings">← Research Briefings</a></div></header>
   <main class="wrap">
-    <div class="style-choice">
-      <label for="style-select">Visual style</label>
-      <select id="style-select" aria-label="Choose infographic style">
-        <option value="jpn">JPN research · dark</option>
-        <option value="light">Light infographic</option>
-      </select>
-      <span class="style-note">Same data and wording in both styles.</span>
-    </div>
+    <nav class="presentation-switch" aria-label="Choose a G20 presentation">
+      <span>Choose a presentation:</span>
+      <a href="./g20-growth-vs-nominal-gdp-per-person.html" aria-current="page">Infographic</a>
+      <a href="./g20-nominal-vs-ppp-and-growth.html">JPN interactive chart</a>
+    </nav>
     <div class="eyebrow">G20 data briefing · IMF October 2026 estimates</div>
     <h1>Growth is one part of the economic picture</h1>
     <p class="dek">Two measures, shown side by side: how quickly an economy is projected to grow, and how much GDP it produces per person. The gold bars mark India.</p>
@@ -150,12 +143,6 @@
     </p>
     <p class="sources">GDP figures are 2026 estimates/projections from the IMF World Economic Outlook, October 2026. Nominal GDP per capita uses current US dollars. Growth and GDP per capita are different measures; neither is a direct measure of household income or welfare.</p>
   </main>
-  <script>
-    (function(){
-      const selector=document.getElementById("style-select");
-      selector.addEventListener("change",function(){document.documentElement.dataset.style=selector.value;});
-    }());
-  </script>
   <footer><div class="wrap">JPN — Justice Physics, Nalanda · Research conclusions remain open to review.</div></footer>
 </body>
 </html>
