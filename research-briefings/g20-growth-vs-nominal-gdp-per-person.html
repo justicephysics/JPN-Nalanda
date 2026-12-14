@@ -115,7 +115,7 @@
       function show(d,circle,event){tip.textContent=d[0]+" · "+d[1].toFixed(1)+"% growth · "+money(d[2])+" GDP per capita";tip.style.display="block";const rect=wrap.getBoundingClientRect();let px,py;if(event&&typeof event.clientX==="number"){px=event.clientX-rect.left+12;py=event.clientY-rect.top+12;}else{const b=circle.getBoundingClientRect();px=b.left-rect.left+b.width/2+12;py=b.top-rect.top+12;}tip.style.left=Math.max(4,Math.min(px,rect.width-270))+"px";tip.style.top=Math.max(4,Math.min(py,rect.height-60))+"px";}
       function hide(){tip.style.display="none";}
       data.forEach(d=>{const cx=x(d[1]),cy=y(d[2]);const c=add("circle",{cx,cy,r:d[0]==="India"?7.5:6.5,class:"point"+(d[0]==="India"?" india":""),tabindex:"0",role:"img","aria-label":d[0]+", "+d[1].toFixed(1)+" percent real GDP growth, "+money(d[2])+" nominal GDP per capita"});add("title",{},c,d[0]+": "+d[1].toFixed(1)+"% growth; "+money(d[2])+" nominal GDP per capita");c.addEventListener("pointerenter",e=>show(d,c,e));c.addEventListener("pointermove",e=>show(d,c,e));c.addEventListener("pointerleave",hide);c.addEventListener("focus",()=>show(d,c));c.addEventListener("blur",hide);});
-      const india=data.find(d=>d[0]==="India");add("text",{x:x(india[1])+13,y:y(india[2])-9,class:"annotation"},"India · 7.0% · $2,749");
+      const india=data.find(d=>d[0]==="India");add("text",{x:x(india[1])+13,y:y(india[2])-9,class:"annotation"},svg,"India · 7.0% · $2,749");
       const tbody=document.getElementById("data-table");data.slice().sort((a,b)=>b[1]-a[1]).forEach(d=>{const tr=document.createElement("tr");[d[0],d[1].toFixed(1)+"%",money(d[2])].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});tbody.appendChild(tr);});
     }());
   </script>
