@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2b">
+  <meta name="description" content="Interactive point-by-point briefing comparing the India–US Trade Deal announcement's jobs and innovation goals against India's domestic education, skilling, wage, nutrition, and state-income baselines.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="India–US Trade Deal & Domestic Human Capital — JPN">
+  <meta property="og:description" content="15 source-verified points on how R&D, education capacity, coaching costs, skilling, wages, nutrition, and ration dependence shape India’s ability to capture trade gains.">
+  <meta property="og:url" content="https://justicephysics.github.io/Nalanda/research-briefings/india-us-trade-deal-human-capital-briefing.html">
+  <title>India–US Trade Deal &amp; Human Capital | JPN Research Briefings</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1421;--bg2:#101d2d;--panel:#142337;--panel2:rgba(255,255,255,.028);--panel-open:#172940;--text:#f2f5f8;--muted:#b4c0ce;--faint:#93a3b5;--line:rgba(188,205,222,.17);--gold:#d5b16d;--blue:#91c9df;--bar:#477a9d;--country:#e7edf3;--number:#eef2f6;--highlight-ink:#f3d99f;--track:rgba(255,255,255,.055);--alert:#d6858f;--dek:#d0d9e3;--story-copy:#d5dee7;--max:1200px}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.58 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:var(--blue);text-underline-offset:4px}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+    header{background:#101b2b;border-bottom:1px solid var(--line)}
+    .nav{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{color:var(--text);font-size:.83rem;font-weight:750;letter-spacing:.12em;text-decoration:none}
+    .back{font-size:.88rem;text-decoration:none}
+    main{padding:42px 0 64px}
+    .eyebrow{color:var(--gold);font-size:.75rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+    h1{max-width:1020px;margin:10px 0 8px;font-size:clamp(2rem,4.5vw,3.35rem);line-height:1.09;letter-spacing:-.035em}
+    .dek{max-width:880px;color:var(--dek);font-size:1.06rem;margin:0}
+
+    /* Overview 4-panel grid */
+    .metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:26px}
+    .metric{min-width:0;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+    .metric h2{margin:0;font-size:1.16rem;letter-spacing:-.015em}
+    .metric-intro{margin:4px 0 15px;color:var(--muted);font-size:.88rem}
+    .kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .kpi{padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+    .kpi.gold{border-color:rgba(213,177,109,.45);background:rgba(213,177,109,.07)}
+    .kpi-label{color:var(--muted);font-size:.79rem;line-height:1.3}
+    .kpi-val{margin-top:4px;font-size:1.52rem;font-weight:780;color:var(--number);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+    .kpi.gold .kpi-val{color:var(--highlight-ink)}
+    .kpi-sub{margin-top:3px;color:var(--faint);font-size:.76rem;line-height:1.35}
+    .rank-list{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+    .rank-row{display:grid;grid-template-columns:150px minmax(60px,1fr) 82px;gap:10px;align-items:center;min-height:28px;font-size:.83rem}
+    .country{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--country)}
+    .bar-track{height:12px;position:relative;border-radius:7px;background:var(--track);overflow:hidden}
+    .bar-fill{position:absolute;left:0;top:0;height:100%;width:var(--width);border-radius:7px;background:var(--bar)}
+    .number{text-align:right;color:var(--number);font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .highlight .country,.highlight .number{color:var(--highlight-ink);font-weight:800}
+    .highlight .bar-fill{background:var(--gold)}
+    .alert .bar-fill{background:var(--alert)}
+    .fact-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+    .fact-list li{padding:11px 13px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;font-size:.88rem;color:var(--story-copy)}
+    .fact-list strong{color:var(--highlight-ink)}
+    .legend{margin:13px 0 0;color:var(--faint);font-size:.77rem;line-height:1.45}
+
+    /* Interactive Point-by-Point Deep Dive */
+    .points-section{margin-top:36px}
+    .points-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px}
+    .points-title{margin:0;font-size:1.55rem;letter-spacing:-.02em}
+    .points-sub{margin:4px 0 0;color:var(--muted);font-size:.93rem;max-width:740px}
+    .controls-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px}
+    .filter-group{display:flex;flex-wrap:wrap;gap:8px}
+    .filter-btn,.bulk-btn{appearance:none;cursor:pointer;font:inherit;font-size:.83rem;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);transition:background .15s ease,border-color .15s ease,color .15s ease}
+    .filter-btn:hover,.bulk-btn:hover{border-color:rgba(213,177,109,.65);color:var(--text)}
+    .filter-btn[aria-pressed="true"]{background:rgba(213,177,109,.14);border-color:var(--gold);color:var(--highlight-ink)}
+    .bulk-actions{display:flex;gap:8px}
+
+    .point-list{display:grid;gap:12px}
+    .point-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:border-color .18s ease,background .18s ease}
+    .point-card.is-open{background:var(--panel-open);border-color:rgba(213,177,109,.45)}
+    .point-card[hidden]{display:none}
+    .point-head{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:17px 20px}
+    .point-num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(213,177,109,.12);border:1px solid rgba(213,177,109,.35);color:var(--highlight-ink);font-size:.82rem;font-weight:800;font-variant-numeric:tabular-nums}
+    .point-main{min-width:0}
+    .point-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
+    .point-cat{font-size:.71rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+    .stat-pill{font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:999px;background:rgba(145,201,223,.12);border:1px solid rgba(145,201,223,.28);color:var(--blue);font-variant-numeric:tabular-nums}
+    .stat-pill.gold{background:rgba(213,177,109,.14);border-color:rgba(213,177,109,.38);color:var(--highlight-ink)}
+    .stat-pill.alert{background:rgba(214,133,143,.14);border-color:rgba(214,133,143,.35);color:#f0b3ba}
+    .point-heading{margin:0;font-size:1.05rem;line-height:1.3;color:var(--text)}
+    .point-summary{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+
+    .detail-btn{appearance:none;cursor:pointer;font:inherit;font-size:.83rem;font-weight:650;padding:9px 15px;border-radius:10px;border:1px solid rgba(213,177,109,.45);background:rgba(213,177,109,.1);color:var(--highlight-ink);white-space:nowrap;display:inline-flex;align-items:center;gap:7px;transition:background .15s ease,border-color .15s ease}
+    .detail-btn:hover{background:rgba(213,177,109,.2);border-color:var(--gold)}
+    .detail-btn[aria-expanded="true"]{background:var(--gold);color:#0b1421;border-color:var(--gold)}
+
+    .point-body{border-top:1px solid var(--line);padding:18px 20px 20px 72px;display:grid;gap:14px}
+    .point-body[hidden]{display:none}
+    .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .detail-box{padding:13px 15px;background:rgba(11,20,33,.48);border:1px solid var(--line);border-radius:10px}
+    .detail-box h4{margin:0 0 6px;font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
+    .detail-box p{margin:0;font-size:.89rem;color:var(--story-copy);line-height:1.52}
+    .detail-box ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--story-copy);display:grid;gap:5px}
+    .detail-foot{font-size:.8rem;color:var(--faint);border-left:2px solid var(--line);padding-left:11px}
+
+    /* Synthesis & Footer */
+    .story{margin-top:28px;padding:22px 24px;background:linear-gradient(110deg,rgba(213,177,109,.09),rgba(145,201,223,.05));border:1px solid rgba(213,177,109,.3);border-radius:14px}
+    .story h2{margin:0 0 8px;font-size:1.2rem}
+    .story p{margin:0;color:var(--story-copy)}
+    .story p+p{margin-top:10px}
+    .caveat{margin-top:17px;padding-left:13px;border-left:3px solid var(--gold);color:var(--muted);font-size:.9rem}
+    .sources{margin-top:16px;color:var(--faint);font-size:.81rem;line-height:1.6}
+    .sources a{margin-right:12px;display:inline-block}
+    footer{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--faint);font-size:.82rem}
+
+    @media(max-width:900px){
+      .metric-grid,.detail-grid{grid-template-columns:1fr}
+      .metric{padding:18px}
+    }
+    @media(max-width:640px){
+      .wrap{width:calc(100% - 24px)}
+      main{padding-top:30px}
+      .kpi-grid{grid-template-columns:1fr}
+      .rank-row{grid-template-columns:108px minmax(50px,1fr) 72px;font-size:.78rem}
+      .point-head{grid-template-columns:auto 1fr;padding:15px}
+      .detail-btn{grid-column:1 / -1;justify-content:center}
+      .point-body{padding:15px}
+      .story{padding:17px}
+      .nav{min-height:56px}
+      .brand{font-size:.72rem}
+    }
+    @media print{
+      body{background:#fff;color:#111}
+      .metric,.story,.kpi,.fact-list li,.point-card,.detail-box{background:#fff;border-color:#bbb}
+      .controls-bar,.detail-btn{display:none}
+      .point-body[hidden]{display:grid !important}
+      .dek,.metric-intro,.story p,.caveat,.sources,footer,.kpi-label,.kpi-sub,.point-summary,.detail-box p,.detail-box li,.detail-foot{color:#333}
+      .country,.number,.kpi-val,.point-heading{color:#111}
+      .bar-track{background:#eee}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../">JPN — JUSTICE PHYSICS, NALANDA</a>
+      <a class="back" href="../#briefings">← Research Briefings</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="eyebrow">Trade &amp; Human-Capital Briefing · December 2026</div>
+    <h1>Trade access meets domestic human-capital constraints</h1>
+    <p class="dek">Commerce &amp; Industry Minister Piyush Goyal’s announcement on the India–US trade agreement highlights expanded US market access, manufacturing, jobs, and semiconductor cooperation. Below is the snapshot followed by an interactive 15-point breakdown—click <strong>Read details</strong> on any point to examine the underlying numbers, trade link, and sources.</p>
+
+    <!-- Top Visual Overview -->
+    <div class="metric-grid">
+      <section class="metric" aria-labelledby="p1-heading">
+        <h2 id="p1-heading">01 · Trade ambition vs. macro foundations</h2>
+        <p class="metric-intro">Stated trade pillars alongside Economic Survey 2025–26 &amp; World Bank baselines</p>
+        <div class="kpi-grid">
+          <div class="kpi gold">
+            <div class="kpi-label">R&amp;D Expenditure (GERD)</div>
+            <div class="kpi-val">0.64%</div>
+            <div class="kpi-sub">Share of GDP; low private R&amp;D participation (Economic Survey 2025–26)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Public Education Spend</div>
+            <div class="kpi-val">2.7%</div>
+            <div class="kpi-sub">Share of GDP (FY26 BE), below the 6% NEP policy benchmark</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Public Health Spend</div>
+            <div class="kpi-val">1.8%</div>
+            <div class="kpi-sub">Share of GDP (Economic Survey 2025–26)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Manufacturing Share</div>
+            <div class="kpi-val">12.5–17%</div>
+            <div class="kpi-sub">~12.5–13% GDP value-added (World Bank); ~16–17% national estimates</div>
+          </div>
+        </div>
+        <p class="legend">Stated trade scope (Minister Piyush Goyal): $1.8B preferential agri exports toward a $51B US market, dairy/cereal/millet safeguards, and semiconductor/AI chip cooperation.</p>
+      </section>
+
+      <section class="metric" aria-labelledby="p2-heading">
+        <h2 id="p2-heading">02 · Seat scarcity, coaching &amp; fee inflation</h2>
+        <p class="metric-intro">High-stakes filtering for scarce public seats vs. rising private costs</p>
+        <ul class="fact-list">
+          <li><strong>IIT Intake (~1.22% of JEE Main):</strong> 18,826 IIT seats vs. 15,38,468 JEE Main 2026 test-takers (1,79,694 in JEE Advanced).</li>
+          <li><strong>IIM Intake (~2% of CAT):</strong> ~5,500–6,000 flagship IIM seats vs. ~2.58 lakh CAT 2025 test-takers (~2.93L in 2024).</li>
+          <li><strong>Central Universities (DU):</strong> ~71,600–71,642 UG seats vs. 2.73–3.05 lakh CSAS registrations.</li>
+          <li><strong>Learning Pyramid:</strong> 30.0% overall higher-ed GER (AISHE), yet only 48.8% of rural Class 5 pupils read Class 2 text (ASER 2024).</li>
+          <li><strong>Coaching &amp; Fee Squeeze:</strong> $7.2B–$8.1B coaching market; 10–12% education inflation (₹8–20L+ private B.Tech, ₹25–33L MBA).</li>
+        </ul>
+      </section>
+
+      <section class="metric" aria-labelledby="p3-heading">
+        <h2 id="p3-heading">03 · Regional income divide &amp; labour distress</h2>
+        <p class="metric-intro">Per-capita NSDP (current prices, FY 2024–25) vs. all-India average (₹)</p>
+        <ol class="rank-list" aria-label="Per capita NSDP comparison across selected states vs India average">
+          <li class="rank-row"><span class="country">India Avg (NNI)</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--width:100%"></span></span><span class="number">₹1,92,774</span></li>
+          <li class="rank-row"><span class="country">Odisha</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--width:87.65%"></span></span><span class="number">₹1,68,966</span></li>
+          <li class="rank-row"><span class="country">West Bengal*</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--width:81.18%"></span></span><span class="number">~₹1,56,500</span></li>
+          <li class="rank-row"><span class="country">Jharkhand</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--width:60.52%"></span></span><span class="number">₹1,16,663</span></li>
+          <li class="rank-row"><span class="country">Uttar Pradesh*</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--width:56.98%"></span></span><span class="number">~₹1,09,844</span></li>
+          <li class="rank-row highlight"><span class="country">Bihar</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--width:35.96%"></span></span><span class="number">₹69,321</span></li>
+        </ol>
+        <p class="legend">*WB RBI/budget series spans ~₹1.50L–₹1.63L (recent trend higher); UP FY25 spans ~₹1.10L–₹1.26L across series. National NNI reached ₹2,08,090 (provisional) in FY 2025–26.</p>
+      </section>
+
+      <section class="metric" aria-labelledby="p4-heading">
+        <h2 id="p4-heading">04 · Child nutrition &amp; ration dependence</h2>
+        <p class="metric-intro">NFHS-5 child health indicators &amp; PMGKAY coverage</p>
+        <ol class="rank-list" aria-label="Child nutrition indicators and PMGKAY ration coverage">
+          <li class="rank-row alert"><span class="country">Child Anaemia (6–59m)</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--width:67.1%"></span></span><span class="number">67.1%</span></li>
+          <li class="rank-row highlight"><span class="country">PMGKAY Rations</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--width:57.5%"></span></span><span class="number">~57–58%</span></li>
+          <li class="rank-row alert"><span class="country">Stunted (&lt;5 yrs)</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--width:35.5%"></span></span><span class="number">35.5%</span></li>
+          <li class="rank-row alert"><span class="country">Underweight (&lt;5 yrs)</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--width:32.1%"></span></span><span class="number">32.1%</span></li>
+          <li class="rank-row alert"><span class="country">Wasted (&lt;5 yrs)</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--width:19.3%"></span></span><span class="number">19.3%</span></li>
+          <li class="rank-row"><span class="country">Min. Diet (6–23m)</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--width:11.0%"></span></span><span class="number">11.0%</span></li>
+        </ol>
+        <p class="legend">PMGKAY serves 81.35 crore people (₹11.80 lakh crore over 5 years, ~₹220–₹240/person/month exchequer subsidy). PM POSHAN daily material norms are ₹6.78 (primary) and ₹10.17 (upper primary).</p>
+      </section>
+    </div>
+
+    <!-- Interactive Point-by-Point Elaborate Section -->
+    <section class="points-section" aria-labelledby="points-heading">
+      <div class="points-header">
+        <div>
+          <h2 class="points-title" id="points-heading">Point-by-Point Evidence &amp; Detailed Analysis (15 Points)</h2>
+          <p class="points-sub">Each point begins with the core takeaway. Press <strong>Read details</strong> on any card to inspect the verified figures, how it links to the India–US trade agreement, and source caveats.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-group" role="group" aria-label="Filter points by category">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (15)</button>
+          <button type="button" class="filter-btn" data-filter="macro" aria-pressed="false">Macro &amp; Trade (5)</button>
+          <button type="button" class="filter-btn" data-filter="edu" aria-pressed="false">Education &amp; Cost (5)</button>
+          <button type="button" class="filter-btn" data-filter="jobs" aria-pressed="false">Jobs &amp; States (3)</button>
+          <button type="button" class="filter-btn" data-filter="welfare" aria-pressed="false">Nutrition &amp; Welfare (2)</button>
+        </div>
+        <div class="bulk-actions">
+          <button type="button" class="bulk-btn" id="expandAllBtn">Expand all</button>
+          <button type="button" class="bulk-btn" id="collapseAllBtn">Collapse all</button>
+        </div>
+      </div>
+
+      <div class="point-list" id="pointList">
+        <!-- Point 1 -->
+        <article class="point-card" data-cat="macro">
+          <div class="point-head">
+            <div class="point-num">01</div>
+            <div class="point-main">
+              <div class="point-meta">
+                <span class="point-cat">Macro &amp; Trade</span>
+                <span class="stat-pill gold">$30T US market · $1.8B → $51B agri</span>
+              </div>
+              <h3 class="point-heading">What the India–US Trade Deal announcement promises—and what it assumes</h3>
+              <p class="point-summary">Minister Piyush Goyal highlights export gains, domestic farm safeguards, and semiconductor/AI cooperation—outcomes that still depend on domestic capability.</p>
+            </div>
+            <button type="button" class="detail-btn" aria-expanded="false" aria-controls="pt-1">Read details +</button>
+          </div>
+          <div class="point-body" id="pt-1" hidden>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h4>Verified Trade Scope (Attributed)</h4>
+                <ul>
+                  <li>Concessional US market access across labour-intensive sectors (textiles, apparel, leather, footwear, toys, gems/jewellery) and manufactured exports (pharma, smartphones, auto components, machinery).</li>
+                  <li><strong>$1.8 billion</strong> in Indian agricultural exports receive preferential duty toward a <strong>$51 billion</strong> US market (spices, tea, coffee, bananas, mangoes, papayas, processed fruit products).</li>
+                  <li>Import safeguards retained for sensitive domestic dairy, meat, poultry, cereals, millets (jowar, bajra, ragi, kodo, amaranth), soymeal, maize, fuel ethanol, and GM food products.</li>
+                  <li>Cooperation avenues in semiconductors, AI chips, high-performance processors, semiconductor equipment, telecom, and data centres.</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <h4>Why Domestic Foundations Decide the Outcome</h4>
+                <p>Tariff access and diplomatic agreements create external room to sell—they do not automatically create skilled engineers, healthy workers, competitive factories, or R&amp;D ecosystems. Without domestic readiness, gains concentrate in narrow enclaves while millions remain stuck in low-productivity informal work.</p>
+              </div>
+            </div>
+            <div class="detail-foot">Source: Statement attributed to Union Commerce &amp; Industry Minister Piyush Goyal and reporting on the interim India–US trade framework (2026).</div>
+          </div>
+        </article>
+
+        <!-- Point 2 -->
+        <article class="point-card" data-cat="macro">
+          <div class="point-head">
+            <div class="point-num">02</div>
+            <div class="point-main">
+              <div class="point-meta">
+                <span class="point-cat">Macro &amp; Trade</span>
+                <span class="stat-pill alert">0.64% of GDP</span>
+              </div>
+              <h3 class="point-heading">R&amp;D expenditure lags behind the “Innovation &amp; AI Chips” ambition</h3>
+              <p class="point-summary">India’s Gross Expenditure on R&amp;D sits at 0.64% of GDP with weak private-sector participation, limiting deep-tech value capture.</p>
+            </div>
+            <button type="button" class="detail-btn" aria-expanded="false" aria-controls="pt-2">Read details +</button>
+          </div>
+          <div class="point-body" id="pt-2" hidden>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h4>The Verified Numbers</h4>
+                <p>According to the <strong>Economic Survey 2025–26</strong>, India’s Gross Expenditure on R&amp;D (GERD) stands at roughly <strong>0.64% of GDP</strong>. The Survey explicitly notes that this trails major innovation-led economies (such as the US, China, and South Korea), largely because private-sector investment in research and commercialization remains minimal.</p>
+              </div>
+              <div class="detail-box">
+                <h4>Link to the Trade Deal</h4>
+                <p>Semiconductor equipment, AI chips, and high-performance processors require deep domestic R&amp;D labs, IP creation, and university-industry pipelines. At 0.64% GERD, India risks participating mostly in lower-margin assembly rather than owning high-value technology design.</p>
+              </div>
+            </div>
+            <div class="detail-foot">Source: Economic Survey 2025–26 (tabled in Parliament, January 2026).</div>
+          </div>
+        </article>
+
+        <!-- Point 3 -->
+        <article class="point-card" data-cat="macro">
+          <div class="point-head">
+            <div class="point-num">03</div>
+            <div class="point-main">
+              <div class="point-meta">
+                <span class="point-cat">Macro &amp; Trade</span>
+                <span class="stat-pill alert">2.7% of GDP (vs. 6% target)</span>
+              </div>
+              <h3 class="point-heading">Public education spending remains less than half the 6% policy benchmark</h3>
+              <p class="point-summary">General government education expenditure is 2.7% of GDP (FY26 BE), shifting heavy tuition costs onto private households.</p>
+            </div>
+            <button type="button" class="detail-btn" aria-expanded="false" aria-controls="pt-3">Read details +</button>
+          </div>
+          <div class="point-body" id="pt-3" hidden>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h4>The Verified Numbers</h4>
+                <p>The <strong>Economic Survey 2025–26</strong> places general government spending on education (including sports, arts, and culture) at <strong>2.7% of GDP</strong> (FY26 budget estimates)—flat relative to prior years and well below the <strong>6% of GDP</strong> norm reiterated in NEP 2020 and earlier commissions.</p>
+              </div>
+              <div class="detail-box">
+                <h4>Link to the Trade Deal</h4>
+                <p>Under-funded public schools and public universities restrict how many students acquire analytical, digital, and lab-based skills—creating both the extreme entrance-exam bottlenecks below and the graduate skill deficit reported by employers.</p>
+              </div>
+            </div>
+            <div class="detail-foot">Source: Economic Survey 2025–26 (FY26 BE); National Education Policy (NEP) 2020 benchmark.</div>
+          </div>
+        </article>
+
+        <!-- Point 4 -->
+        <article class="point-card" data-cat="macro">
+          <div class="point-head">
+            <div class="point-num">04</div>
+            <div class="point-main">
+              <div class="point-meta">
+                <span class="point-cat">Macro &amp; Trade</span>
+                <span class="stat-pill">1.8% of GDP</span>
+              </div>
+              <h3 class="point-heading">Public health spending stays at 1.8% of GDP despite high nutrition burdens</h3>
+              <p class="point-summary">Modest post-pandemic public health allocations leave families exposed to out-of-pocket medical costs and persistent malnutrition.</p>
+            </div>
+            <button type="button" class="detail-btn" aria-expanded="false" aria-controls="pt-4">Read details +</button>
+          </div>
+          <div class="point-body" id="pt-4" hidden>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h4>The Verified Numbers</h4>
+                <p>General government expenditure on health (covering medical and public health, family welfare, and water supply/sanitation) is approximately <strong>1.8% of GDP</strong> per the <strong>Economic Survey 2025–26</strong>—a modest rise post-pandemic, yet still below the National Health Policy target of 2.5%.</p>
+              </div>
+              <div class="detail-box">
+                <h4>Link to the Trade Deal</h4>
+                <p>Long-term labour productivity depends on preventive healthcare, maternal nutrition, and clean sanitation. Chronic childhood anaemia and stunting cannot be solved solely by tariff policy if primary health infrastructure stays under-resourced.</p>
+              </div>
+            </div>
+            <div class="detail-foot">Source: Economic Survey 2025–26; National Health Policy 2017 benchmark.</div>
+          </div>
+        </article>
+
+        <!-- Point 5 -->
+        <article class="point-card" data-cat="macro">
+          <div class="point-head">
+            <div class="point-num">05</div>
+            <div class="point-main">
+              <div class="point-meta">
+                <span class="point-cat">Macro &amp; Trade</span>
+                <span class="stat-pill">12.5–13% WB · ~16–17% national</span>
+              </div>
+              <h3 class="point-heading">Manufacturing’s share of GDP remains small relative to job creation needs</h3>
+              <p class="point-summary">To turn export access in textiles, footwear, electronics, and auto parts into mass jobs, domestic manufacturing capacity must scale sharply.</p>
+            </div>
+            <button type="button" class="detail-btn" aria-expanded="false" aria-controls="pt-5">Read details +</button>
+          </div>
+          <div class="point-body" id="pt-5" hidden>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h4>The Verified Numbers</h4>
+                <p><strong>World Bank</strong> development indicators place India’s manufacturing value-added share of GDP around <strong>12.5% to 13%</strong>, while broader national accounting estimates place total manufacturing contribution closer to <strong>16%–17%</strong>. Either metric shows India has not yet achieved the 25% manufacturing share targeted to absorb surplus agricultural labour.</p>
+              </div>
+              <div class="detail-box">
+                <h4>Link to the Trade Deal</h4>
+                <p>Concessional US tariffs help existing exporters immediately, but scaling MSME manufacturing across non-coastal and eastern states requires reliable power, logistics, credit, and formally trained shop-floor workers.</p>
+              </div>
+            </div>
+            <div class="detail-foot">Source: World Bank Manufacturing Value Added (% of GDP); PIB / National Accounts estimates.</div>
+          </div>
+        </article>
+
+        <!-- Point 6 -->
+        <article class="point-card" data-cat="edu">
+          <div class="point-head">
+            <div class="point-num">06</div>
+            <div class="point-main">
+              <div class="point-meta">
+                <span class="point-cat">Education &amp; Cost</span>
+                <span class="stat-pill alert">18,826 IIT seats vs. 15.38L appeared (~1.22%)</span>
+              </div>
+              <h3 class="point-heading">JEE cutoff funnel: ~1.54 million test-takers competing for 18,826 IIT seats</h3>
+              <p class="point-summary">Only the top ~1.22% of unique JEE Main candidates enter an IIT, leaving the vast majority outside elite public engineering pipelines.</p>
+            </div>
+            <button type="button" class="detail-btn" aria-expanded="false" aria-controls="pt-6">Read details +</button>
+          </div>
+          <div class="point-body" id="pt-6" hidden>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h4>The Verified Numbers (2025–2026 Cycle)</h4>
+                <ul>
+                  <li><strong>JEE Main 2026 (NTA):</strong> <strong>15,38,468</strong> unique candidates appeared across both sessions.</li>
+                  <li><strong>JEE Advanced Cutoff:</strong> Top <strong>2,50,174</strong> candidates were shortlisted as eligible; <strong>1,79,694</strong> actually appeared in JEE Advanced 2026 (<strong>56,880</strong> qualified).</li>
+                  <li><strong>Total IIT Seats (JoSAA 2026):</strong> <strong>18,826</strong> seats across 23 IITs (up from 18,160 in 2025)—an intake of roughly <strong>1.22%</strong> of JEE Main test-takers (or ~9.5 test-takers per seat among JEE Advanced sitters).</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <h4>Why It Matters</h4>
+                <p>Building semiconductor fabs, precision machinery, and export-grade engineering firms requires tens of thousands of high-quality engineering graduates each year—not just a narrow elite island surrounded by under-equipped private colleges.</p>
+              </div>
+            </div>
+            <div class="detail-foot">Source: National Testing Agency (NTA) 2026; JEE Advanced 2026 / JoSAA seat matrix.</div>
+          </div>
+        </article>
+
+        <!-- Point 7 -->
+        <article class="point-card" data-cat="edu">
+          <div class="point-head">
+            <div class="point-num">07</div>
+            <div class="point-main">
+              <div class="point-meta">
+                <span class="point-cat">Education &amp; Cost</span>
+                <span class="stat-pill alert">~5,500–6,000 IIM seats vs. 2.58L–2.93L appeared (~2%)</span>
+              </div>
+              <h3 class="point-heading">CAT cutoff funnel: roughly 1 flagship IIM seat for every 43–53 test-takers</h3>
+              <p class="point-summary">Public management capacity remains tightly rationed relative to aspirant demand across CAT 2024 and CAT 2025.</p>
+            </div>
+            <button type="button" class="detail-btn" aria-expanded="false" aria-controls="pt-7">Read details +</button>
+          </div>
+          <div class="point-body" id="pt-7" hidden>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h4>The Verified Numbers</h4>
+                <ul>
+                  <li><strong>CAT 2024:</strong> ~<strong>3.29 lakh</strong> registered; ~<strong>2.93 lakh</strong> appeared.</li>
+                  <li><strong>CAT 2025:</strong> ~<strong>2.95 lakh</strong> registered; ~<strong>2.58 lakh</strong> appeared.</li>
+                  <li><strong>IIM Capacity:</strong> Roughly <strong>5,500–6,000</strong> flagship MBA/PGDM seats across 21 IIMs (~9,000+ if all specialized/newer programs are included), meaning roughly <strong>1 seat per 43–53 test-takers</strong> (and even steeper odds at older IIMs).</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <h4>Why It Matters</h4>
+                <p>Extreme rationing at public business schools drives candidates either into repeated exam attempts or expensive private PGDM programs costing ₹25–33 lakh—concentrating debt risk on middle-class families.</p>
+              </div>
+            </div>
+            <div class="detail-foot">Source: IIM CAT 2024 &amp; CAT 2025 official candidate releases and seat matrices.</div>
+          </div>
+        </article>
+
+        <!-- Point 8 -->
+        <article class="point-card" data-cat="edu">
+          <div class="point-head">
+            <div class="point-num">08</div>
+            <div class="point-main">
+              <div class="point-meta">
+                <span class="point-cat">Education &amp; Cost</span>
+                <span class="stat-pill">~71,600 DU seats vs. 2.73L–3.05L CSAS applicants</span>
+              </div>
+              <h3 class="point-heading">Reputable central universities face massive applicant-to-seat ratios</h3>
+              <p class="point-summary">Across CUET UG (~10.71 lakh test-takers) and Delhi University (~71,642 seats), top public campuses turn away most applicants.</p>
+            </div>
+            <button type="button" class="detail-btn" aria-expanded="false" aria-controls="pt-8">Read details +</button>
+          </div>
+          <div class="point-body" id="pt-8" hidden>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h4>The Verified Numbers</h4>
+                <ul>
+                  <li><strong>CUET UG 2025 (NTA):</strong> ~<strong>13.54 lakh</strong> registered; ~<strong>10.71 lakh</strong> appeared across participating universities.</li>
+                  <li><strong>Delhi University (CSAS):</strong> Offers roughly <strong>71,600–71,642</strong> undergraduate seats across ~67–69 colleges, drawing <strong>3.05 lakh+</strong> CSAS registrations in 2025 and <strong>2.73 lakh+</strong> in 2026 (with ~2.06–2.39 lakh locking preferences).</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <h4>Why It Matters</h4>
+                <p>Because reputable public undergraduate colleges are heavily concentrated in a few metro hubs like Delhi, millions of students outside them end up in under-resourced regional colleges with weak labs, low attendance, and minimal placement support.</p>
+              </div>
+            </div>
+            <div class="detail-foot">Source: NTA CUET UG 2025; University of Delhi CSAS admissions reports (2025–2026).</div>
+          </div>
+        </article>
+
+        <!-- Point 9 -->
+        <article class="point-card" data-cat="edu">
+          <div class="point-head">
+            <div class="point-num">09</div>
+            <div class="point-main">
+              <div class="point-meta">
+                <span class="point-cat">Education &amp; Cost</span>
+                <span class="stat-pill gold">30.0% GER · 48.8% Class 5 reading</span>
+              </div>
+              <h3 class="point-heading">30% higher-ed enrolment masks a fragile primary base and &lt;2% premier capacity</h3>
+              <p class="point-summary">Clarifying the “3–5%” intuition: overall enrolment has reached 30.0%, but foundational school learning and top-tier seat capacity remain thin.</p>
+            </div>
+            <button type="button" class="detail-btn" aria-expanded="false" aria-controls="pt-9">Read details +</button>
+          </div>
+          <div class="point-body" id="pt-9" hidden>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h4>The Verified Numbers (Important Nuance)</h4>
+                <ul>
+                  <li><strong>Higher-Ed Enrolment (AISHE 2023–24):</strong> India’s Gross Enrolment Ratio (ages 18–23) is <strong>30.0%</strong> (4.5+ crore students)—so total tertiary access is well above 3–5%.</li>
+                  <li><strong>What *is* ~1–3%:</strong> Seat capacity in flagship selective public institutions (IITs, NITs, IIMs, AIIMS, top central colleges) relative to the entire youth cohort.</li>
+                  <li><strong>Primary Foundation (ASER 2024):</strong> Only <strong>23.4%</strong> of rural Class 3 government-school children (<strong>27.1%</strong> overall) and <strong>48.8%</strong> of Class 5 students could read a standard Class 2-level text.</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <h4>Why It Matters</h4>
+                <p>Mass college enrolment without foundational literacy and numeracy produces credentials without competence—which surfaces later as employer complaints about unemployable graduates.</p>
+              </div>
+            </div>
+            <div class="detail-foot">Source: Ministry of Education AISHE 2023–24; Pratham ASER 2024 rural household survey.</div>
+          </div>
+        </article>
+
+        <!-- Point 10 -->
+        <article class="point-card" data-cat="edu">
+          <div class="point-head">
+            <div class="point-num">10</div>
+            <div class="point-main">
+              <div class="point-meta">
+                <span class="point-cat">Education &amp; Cost</span>
+                <span class="stat-pill alert">$7.2B–$8.1B coaching · 10–12% fee inflation</span>
+              </div>
+              <h3 class="point-heading">Coaching extraction and skyrocketing private university fees squeeze families</h3>
+              <p class="point-summary">Families spend heavily on test prep where ~98–99% cannot clear top public cutoffs, then face ₹8–33 lakh private degree fees.</p>
+            </div>
+            <button type="button" class="detail-btn" aria-expanded="false" aria-controls="pt-10">Read details +</button>
+          </div>
+          <div class="point-body" id="pt-10" hidden>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h4>The Verified Numbers</h4>
+                <ul>
+                  <li><strong>Coaching Market:</strong> Estimated at <strong>$7.2 billion to $8.1 billion</strong> (growing 10%+ CAGR). Kota peaked at ~2.5 lakh students (₹6,500–7,000 crore/yr) before falling below 1 lakh (~₹3,500 crore) as coaching decentralized into UP and Bihar.</li>
+                  <li><strong>Education Inflation:</strong> Runs at <strong>10–12% annually</strong> (roughly double 5–6% general CPI), doubling costs every 6–7 years.</li>
+                  <li><strong>Private Degree Costs:</strong> Private B.Tech degrees typically run <strong>₹8–20+ lakh</strong> (4 years, ex-hostel); premier private MBA/PGDM programs cost <strong>₹25–33 lakh</strong> (2 years)—dwarfing India’s per-capita NNI of ₹1.93L–₹2.08L.</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <h4>Why It Matters</h4>
+                <p>Scarce quality public capacity turns education into a high-risk private financial gamble. Families drain savings or borrow for coaching and private degrees whose average entry salaries often fail to repay the cost.</p>
+              </div>
+            </div>
+            <div class="detail-foot">Source: Industry coaching market estimates (IMARC); Kota revenue reporting; B-school/engineering fee disclosures; MoSPI NNI.</div>
+          </div>
+        </article>
+
+        <!-- Point 11 -->
+        <article class="point-card" data-cat="jobs">
+          <div class="point-head">
+            <div class="point-num">11</div>
+            <div class="point-main">
+              <div class="point-meta">
+                <span class="point-cat">Jobs &amp; States</span>
+                <span class="stat-pill alert">Only 4%–4.9% formally skilled</span>
+              </div>
+              <h3 class="point-heading">Formal skill-development infrastructure covers under 5% of the workforce</h3>
+              <p class="point-summary">Roughly 30% learn informally on the job, while ITIs struggle with instructor vacancies and outdated equipment.</p>
+            </div>
+            <button type="button" class="detail-btn" aria-expanded="false" aria-controls="pt-11">Read details +</button>
+          </div>
+          <div class="point-body" id="pt-11" hidden>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h4>The Verified Numbers</h4>
+                <p>Official <strong>PLFS</strong> data cited in Parliament and MSDE reports shows only <strong>4% to 4.9%</strong> of India’s workforce has received <strong>formal</strong> vocational or technical training (compared with 50%–80%+ in advanced industrial peers). Roughly 30% acquire skills informally on the job without certification. Parliamentary and NSDC reviews cite ITI faculty vacancies and outdated machinery.</p>
+              </div>
+              <div class="detail-box">
+                <h4>Link to the Trade Deal</h4>
+                <p>Precision auto components, semiconductor equipment, and modern apparel/footwear lines require certified technicians and automated-tool literacy. Short-term certificate drives cannot replace well-equipped vocational institutes.</p>
+              </div>
+            </div>
+            <div class="detail-foot">Source: MoSPI PLFS; Ministry of Skill Development &amp; Entrepreneurship (MSDE) / Sansad disclosures; NSDC skill-gap studies.</div>
+          </div>
+        </article>
+
+        <!-- Point 12 -->
+        <article class="point-card" data-cat="jobs">
+          <div class="point-head">
+            <div class="point-num">12</div>
+            <div class="point-main">
+              <div class="point-meta">
+                <span class="point-cat">Jobs &amp; States</span>
+                <span class="stat-pill alert">~7% regular jobs · ₹10k–₹15k/mo fallback</span>
+              </div>
+              <h3 class="point-heading">Graduate skill gaps and job scarcity force youth into ₹10k–₹15k survival &amp; gig work</h3>
+              <p class="point-summary">Only 56.35% of graduates test as job-ready; young graduate unemployment and stagnant entry wages trap degree-holders in precarious work.</p>
+            </div>
+            <button type="button" class="detail-btn" aria-expanded="false" aria-controls="pt-12">Read details +</button>
+          </div>
+          <div class="point-body" id="pt-12" hidden>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h4>The Verified Numbers</h4>
+                <ul>
+                  <li><strong>Employability (India Skills Report 2026):</strong> National graduate employability is <strong>56.35%</strong>—leaving ~43.65% assessed as not job-ready.</li>
+                  <li><strong>PLFS Unemployment:</strong> Youth unemployment (15–29) sits at <strong>9.9%</strong> (13.6% urban), overall graduate unemployment around <strong>11.2%</strong>, and young graduate cohorts (21–29) reach <strong>22–29%</strong>.</li>
+                  <li><strong>Survival Wages (<em>State of Working India</em>):</strong> Young graduate unemployment (15–25) has hit <strong>35–40%</strong>, and only <strong>~7%</strong> of young male graduates land permanent regular salaried jobs within a year—pushing many into <strong>₹10,000–₹15,000/month</strong> entry roles or delivery/gig work without social security.</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <h4>Why It Matters</h4>
+                <p>When college degrees yield ₹10,000–₹15,000/month with no job security, household consumption stays weak and demographic momentum turns into frustration rather than upward mobility.</p>
+              </div>
+            </div>
+            <div class="detail-foot">Source: Azim Premji University <em>State of Working India</em>; MoSPI PLFS; Wheebox/CII/AICTE India Skills Report 2026.</div>
+          </div>
+        </article>
+
+        <!-- Point 13 -->
+        <article class="point-card" data-cat="jobs">
+          <div class="point-head">
+            <div class="point-num">13</div>
+            <div class="point-main">
+              <div class="point-meta">
+                <span class="point-cat">Jobs &amp; States</span>
+                <span class="stat-pill gold">Bihar ₹69.3k · UP ~₹1.10L vs. ₹1.93L India NNI</span>
+              </div>
+              <h3 class="point-heading">Low per-capita income in eastern &amp; northern states drives distress out-migration</h3>
+              <p class="point-summary">Bihar, UP, Jharkhand, West Bengal, and Odisha trail national per-capita income and supply millions of migrant workers to western and southern hubs.</p>
+            </div>
+            <button type="button" class="detail-btn" aria-expanded="false" aria-controls="pt-13">Read details +</button>
+          </div>
+          <div class="point-body" id="pt-13" hidden>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h4>Per-Capita NSDP vs. India NNI (FY 2024–25, Current Prices)</h4>
+                <ul>
+                  <li><strong>All-India NNI:</strong> <strong>₹1,92,774</strong> (rising to ₹2,08,090 provisional in FY 2025–26).</li>
+                  <li><strong>Bihar:</strong> <strong>₹69,321</strong> (~36% of national average).</li>
+                  <li><strong>Uttar Pradesh:</strong> ~<strong>₹1,09,844–₹1,26,304</strong> across MoSPI / state economic survey revisions.</li>
+                  <li><strong>Jharkhand:</strong> <strong>₹1,16,663</strong>.</li>
+                  <li><strong>West Bengal:</strong> ~<strong>₹1,49,515–₹1,63,467</strong> (RBI/budget series; higher in recent trend estimates).</li>
+                  <li><strong>Odisha:</strong> <strong>₹1,68,966</strong> (catching up via industry/mining, though rural/tribal out-migration persists).</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <h4>Migration Link &amp; Trade Geography</h4>
+                <p>Economic Survey &amp; migration studies identify UP and Bihar (followed by Jharkhand, Odisha, and WB) as India’s primary out-migration sources supplying construction, textile, and informal labour to Maharashtra, Gujarat, Delhi, Haryana, Karnataka, and Tamil Nadu. Unless export manufacturing reaches eastern districts, trade gains widen regional inequality.</p>
+              </div>
+            </div>
+            <div class="detail-foot">Source: MoSPI; RBI Handbook of Statistics on Indian States; State Economic Surveys; Economic Survey inter-state migration analyses.</div>
+          </div>
+        </article>
+
+        <!-- Point 14 -->
+        <article class="point-card" data-cat="welfare">
+          <div class="point-head">
+            <div class="point-num">14</div>
+            <div class="point-main">
+              <div class="point-meta">
+                <span class="point-cat">Nutrition &amp; Welfare</span>
+                <span class="stat-pill alert">35.5% stunted · 67.1% anaemic · ₹6.78–10.17/day</span>
+              </div>
+              <h3 class="point-heading">Child nutrition deficits and school-meal execution gaps undermine future workforce capacity</h3>
+              <p class="point-summary">NFHS-5 shows widespread stunting and anaemia, while PM POSHAN’s modest material budgets face CAG-flagged quality and diversity gaps.</p>
+            </div>
+            <button type="button" class="detail-btn" aria-expanded="false" aria-controls="pt-14">Read details +</button>
+          </div>
+          <div class="point-body" id="pt-14" hidden>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h4>The Verified Numbers</h4>
+                <ul>
+                  <li><strong>NFHS-5 (2019–21):</strong> <strong>35.5%</strong> of children under 5 are stunted, <strong>32.1%</strong> underweight, <strong>19.3%</strong> wasted, and <strong>67.1%</strong> (6–59 months) are anaemic.</li>
+                  <li><strong>Minimum Acceptable Diet (6–23 months):</strong> Only <strong>11.0%</strong> in NFHS-5 (rising to <strong>15.3%</strong> in NFHS-6 summaries).</li>
+                  <li><strong>PM POSHAN School Meals:</strong> Legal norms mandate 450 kcal/12g protein (primary) and 700 kcal/20g protein (upper primary), with cooking material budgets of <strong>₹6.78</strong> and <strong>₹10.17</strong> per child/day. CAG &amp; PAC audits have flagged poor kitchen/water hygiene, grain spoilage, delayed funds, inflated attendance, and weak micronutrient diversity.</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <h4>Why It Matters</h4>
+                <p>Early-childhood malnutrition and iron-deficiency anaemia permanently impair cognitive development and learning readiness—long before a child ever reaches a secondary classroom, skill centre, or factory floor.</p>
+              </div>
+            </div>
+            <div class="detail-foot">Source: MoHFW NFHS-5 (and NFHS-6 summaries); Ministry of Education PM POSHAN norms; CAG &amp; Public Accounts Committee reports.</div>
+          </div>
+        </article>
+
+        <!-- Point 15 -->
+        <article class="point-card" data-cat="welfare">
+          <div class="point-head">
+            <div class="point-num">15</div>
+            <div class="point-main">
+              <div class="point-meta">
+                <span class="point-cat">Nutrition &amp; Welfare</span>
+                <span class="stat-pill gold">81.35 Cr (~57–58%) · ~₹220–240/mo cost</span>
+              </div>
+              <h3 class="point-heading">81.35 crore citizens (~57–58% of India) still depend on 5 kg monthly free rations</h3>
+              <p class="point-summary">PMGKAY is an essential safety net—yet its sheer scale reflects how many households lack secure non-farm incomes.</p>
+            </div>
+            <button type="button" class="detail-btn" aria-expanded="false" aria-controls="pt-15">Read details +</button>
+          </div>
+          <div class="point-body" id="pt-15" hidden>
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h4>The Verified Numbers (Exact Coverage &amp; Cost)</h4>
+                <ul>
+                  <li><strong>Beneficiaries:</strong> <strong>81.35 crore</strong> people (~<strong>57%–58%</strong> of India’s population, aligned with NFSA caps of up to 75% rural and 50% urban from the 2011 Census—rather than 70% nationally).</li>
+                  <li><strong>Entitlement:</strong> <strong>5 kg</strong> free foodgrains per person/month (Priority Households) and 35 kg/household/month (AAY).</li>
+                  <li><strong>Exchequer Cost:</strong> <strong>₹11.80 lakh crore</strong> central outlay over 5 years (2024–2028), averaging ~₹2.13–₹2.27 lakh crore/year—roughly <strong>₹220–₹240 per person per month</strong> in government subsidy cost (open-market retail value can differ).</li>
+                </ul>
+              </div>
+              <div class="detail-box">
+                <h4>Why It Matters</h4>
+                <p>Free grain keeps acute hunger at bay, but cereal rations alone do not supply protein or micronutrients—and the fact that nearly three-fifths of India remains eligible underscores why trade policy must be paired with steady, living-wage job creation.</p>
+              </div>
+            </div>
+            <div class="detail-foot">Source: PIB; Department of Food &amp; Public Distribution (DFPD), Government of India (PMGKAY 2024–2028 extension).</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="story" aria-labelledby="story-heading">
+      <h2 id="story-heading">Why external trade access cannot substitute for domestic capability</h2>
+      <p>Both facts can hold simultaneously. An India–US agreement that reduces tariff friction on textiles, pharma, processed farm exports, or technology components creates real external opportunity—just as import safeguards protect sensitive domestic farm and dairy livelihoods.</p>
+      <p>Yet converting trade headlines into broad-based jobs and deep-tech innovation depends on domestic human capital. When R&amp;D stands at 0.64% of GDP, formal skilling at 4%–4.9%, early-childhood stunting at 35.5%, and 81.35 crore citizens rely on free monthly grain rations while educated youth in lower-income states accept ₹10,000–₹15,000/month survival or gig work, export agreements alone cannot deliver broad prosperity without parallel investment in schools, public universities, industrial training, and nutrition.</p>
+      <p><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjusticephysics.github.io%2FNalanda%2Fresearch-briefings%2Findia-us-trade-deal-human-capital-briefing.html" target="_blank" rel="noopener">Share or discuss this briefing on LinkedIn ↗</a></p>
+    </section>
+
+    <p class="caveat"><strong>Measurement &amp; scope caveats:</strong> Figures span their latest official release cycles rather than one identical calendar year: Economic Survey (2025–26), MoSPI/RBI NSDP (FY 2024–25 provisional/revised), ASER (2024), AISHE (2023–24), NTA/JoSAA &amp; CAT (2024–2026 cycles), India Skills Report (2026), and NFHS-5 (2019–21; Minimum Acceptable Diet rose to 15.3% in NFHS-6 summaries). PMGKAY’s ~₹220–₹240/person/month reflects average central food subsidy outlay rather than open-market retail value.</p>
+
+    <p class="sources"><strong>Primary sources:</strong>
+      <a href="https://www.indiabudget.gov.in/economicsurvey/" target="_blank" rel="noopener">Economic Survey 2025–26</a>
+      <a href="https://www.mospi.gov.in/" target="_blank" rel="noopener">MoSPI (PLFS &amp; NNI/NSDP)</a>
+      <a href="https://www.rbi.org.in/" target="_blank" rel="noopener">RBI Handbook of Statistics on Indian States</a>
+      <a href="https://jeemain.nta.nic.in/" target="_blank" rel="noopener">NTA JEE / CUET</a>
+      <a href="https://aishe.gov.in/" target="_blank" rel="noopener">AISHE (Ministry of Education)</a>
+      <a href="https://www.asercentre.org/" target="_blank" rel="noopener">ASER 2024 (Pratham)</a>
+      <a href="https://rchiips.org/nfhs/" target="_blank" rel="noopener">NFHS-5 (MoHFW)</a>
+      <a href="https://cag.gov.in/" target="_blank" rel="noopener">CAG Audits (PM POSHAN)</a>
+      <a href="https://dfpd.gov.in/" target="_blank" rel="noopener">DFPD / PIB (PMGKAY)</a>
+      <a href="https://azimpremjiuniversity.edu.in/state-of-working-india" target="_blank" rel="noopener">State of Working India</a>
+    </p>
+  </main>
+
+  <footer><div class="wrap">JPN — Justice Physics, Nalanda · Research conclusions remain open to review.</div></footer>
+
+  <script>
+    (function () {
+      const cards = Array.from(document.querySelectorAll('.point-card'));
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      const expandAllBtn = document.getElementById('expandAllBtn');
+      const collapseAllBtn = document.getElementById('collapseAllBtn');
+
+      function setCardState(card, open) {
+        const btn = card.querySelector('.detail-btn');
+        const body = card.querySelector('.point-body');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? 'Hide details −' : 'Read details +';
+        body.hidden = !open;
+        card.classList.toggle('is-open', open);
+      }
+
+      cards.forEach((card) => {
+        const btn = card.querySelector('.detail-btn');
+        btn.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          setCardState(card, !isOpen);
+        });
+      });
+
+      filterBtns.forEach((fBtn) => {
+        fBtn.addEventListener('click', () => {
+          const target = fBtn.getAttribute('data-filter');
+          filterBtns.forEach((b) => b.setAttribute('aria-pressed', b === fBtn ? 'true' : 'false'));
+          cards.forEach((card) => {
+            const match = target === 'all' || card.getAttribute('data-cat') === target;
+            card.hidden = !match;
+          });
+        });
+      });
+
+      expandAllBtn.addEventListener('click', () => {
+        cards.forEach((card) => {
+          if (!card.hidden) setCardState(card, true);
+        });
+      });
+
+      collapseAllBtn.addEventListener('click', () => {
+        cards.forEach((card) => setCardState(card, false));
+      });
+    })();
+  </script>
+</body>
+</html>
