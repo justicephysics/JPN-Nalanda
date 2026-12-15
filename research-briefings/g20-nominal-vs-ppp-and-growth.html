@@ -40,14 +40,17 @@
     .chart-wrap{position:relative;margin-top:14px;overflow-x:auto}
     #chart{display:block;width:100%;min-width:700px;height:auto}
     .gridline{stroke:rgba(188,205,222,.13);stroke-width:1}
+    .refline{stroke:rgba(213,177,109,.36);stroke-width:1.4;stroke-dasharray:5 5}
     .axisline{stroke:rgba(188,205,222,.42);stroke-width:1.2}
     .ticktext{fill:var(--muted);font-size:16px}
     .axislabel{fill:var(--text);font-size:17px;font-weight:650}
+    .quadrant-label{fill:rgba(213,177,109,.65);font-size:13px;font-weight:750;letter-spacing:.08em}
     .point{fill:var(--blue);fill-opacity:.86;stroke:#0b1421;stroke-width:2;cursor:pointer}
     .point:hover,.point:focus{fill:var(--gold);fill-opacity:1;stroke:#fff;stroke-width:3}
     .point.india{fill:var(--gold);stroke:#fff;stroke-width:2.5}
-    .annotation{fill:#f3d99f;font-size:16px;font-weight:750}
-    .tooltip{position:absolute;z-index:2;display:none;pointer-events:none;max-width:285px;padding:9px 12px;background:#07101b;border:1px solid rgba(213,177,109,.65);border-radius:9px;color:var(--text);font-size:.85rem;line-height:1.45;box-shadow:0 8px 24px #0008}
+    .annotation{fill:#f3d99f;font-size:16px;font-weight:750;pointer-events:none}
+    .anchor-label{fill:#b8c7d8;font-size:13.5px;font-weight:600;pointer-events:none}
+    .tooltip{position:absolute;z-index:2;display:none;pointer-events:none;max-width:295px;padding:9px 12px;background:#07101b;border:1px solid rgba(213,177,109,.65);border-radius:9px;color:var(--text);font-size:.85rem;line-height:1.45;box-shadow:0 8px 24px #0008}
     details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
     summary{cursor:pointer;color:var(--blue);font-weight:700}
     .table-scroll{overflow-x:auto;margin-top:12px}
@@ -56,6 +59,7 @@
     th{color:var(--gold);font-weight:700}
     td{color:#d6dee7}
     .notes{margin-top:16px;color:var(--muted);font-size:.89rem}
+    .cross-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:.92rem}
     .sources{margin-top:19px;color:var(--faint);font-size:.82rem}
     .sources a{margin-right:10px}
     footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--faint);font-size:.84rem}
@@ -85,7 +89,7 @@
     </div>
     <section class="chart-panel" aria-labelledby="chart-heading">
       <div class="chart-head">
-        <div><h2 id="chart-heading">Nominal vs. PPP GDP per capita</h2><p id="chart-subtitle">One point is one country. Focus or hover over a point to inspect its values.</p></div>
+        <div><h2 id="chart-heading">Nominal vs. PPP GDP per capita</h2><p id="chart-subtitle">One point is one country. Tap, focus, or hover over any point to inspect its values.</p></div>
         <div class="key">Gold point: India</div>
       </div>
       <div class="chart-wrap">
@@ -98,6 +102,10 @@
       </details>
     </section>
     <p class="notes">IMF World Economic Outlook, October 2026. India’s growth estimate is for FY 2026–27; other countries use calendar year 2026. PPP values are international dollars. GDP per capita is not personal income.</p>
+    <div class="cross-links">
+      <a href="./g20-growth-vs-nominal-gdp-per-person.html">← Back to G20 infographic &amp; 6 key takeaways</a>
+      <a href="./india-us-trade-deal-human-capital-briefing.html">Next: Trade &amp; Human-Capital Briefing →</a>
+    </div>
     <p class="sources"><strong>Sources:</strong>
       <a href="https://www.imf.org/external/datamapper/PPPPC@WEO" target="_blank" rel="noopener">IMF WEO · PPP GDP per capita</a>
       <a href="https://www.imf.org/external/datamapper/NGDPDPC@WEO" target="_blank" rel="noopener">IMF WEO · nominal GDP per capita</a>
@@ -109,7 +117,23 @@
   <script>
     (function(){
       "use strict";
-      const data=[["Argentina",2.1,16021,32899],["Australia",1.9,75172,75039],["Brazil",2.2,12397,24594],["Canada",1.1,60105,70374],["China",4.5,15371,31786],["France",0.4,51450,68852],["Germany",1.3,65700,78664],["India",7,2749,12998],["Indonesia",5.1,5153,19091],["Italy",0.8,45890,66221],["Japan",0.7,35400,59712],["Mexico",1.5,16190,26743],["Russia",0.9,19950,52602],["Saudi Arabia",-3.3,36580,74295],["South Africa",1,7660,16841],["South Korea",3.3,43510,70251],["Türkiye",2.7,21080,46679],["United Kingdom",1.3,61110,68476],["United States",2.3,95212,95212]];
+      const data=[["Argentina",2.1,16021,32899],["Australia",1.9,75172,75039],["Brazil",2.2,12397,24594],["Canada",1.1,60105,70374],["China",4.5,15371,31786],["France",0.4,51450,68852],["Germany",1.3,65700,78664],["India",7,2749,12998],["Indonesia",5.1,5153,19091],["Italy",0.8,45890,66221],["Japan",0.7,35400,59712],["Mexico",1.5,16190,26743],["Russia",0.9,19950,52602],["Saudi Arabia",-3.3,36580,74295],["South Africa",1,7660,16841],["South Korea",3.3,43510,70251],["Türkiye",2.7,21080,46679],["United Kingdom",1.3,61110,68476],["United States",2.3,95210,95212]];
+      const anchorOffsets={
+        "nominal-ppp":{
+          "United States":[-12,-14,"end"],
+          "Australia":[12,18,"start"],
+          "Saudi Arabia":[-12,-10,"end"],
+          "China":[12,-8,"start"],
+          "Indonesia":[12,6,"start"]
+        },
+        "growth-nominal":{
+          "United States":[12,4,"start"],
+          "Australia":[12,4,"start"],
+          "Saudi Arabia":[12,4,"start"],
+          "China":[12,-10,"start"],
+          "Indonesia":[0,-14,"middle"]
+        }
+      };
       const svg=document.getElementById("chart");
       const tooltip=document.getElementById("tooltip");
       const wrap=document.querySelector(".chart-wrap");
@@ -152,7 +176,7 @@
         const rect=wrap.getBoundingClientRect();let px,py;
         if(event&&Number.isFinite(event.clientX)){px=event.clientX-rect.left+12;py=event.clientY-rect.top+12;}
         else{const b=circle.getBoundingClientRect();px=b.left-rect.left+b.width/2+12;py=b.top-rect.top+12;}
-        tooltip.style.left=Math.max(4,Math.min(px,rect.width-300))+"px";
+        tooltip.style.left=Math.max(4,Math.min(px,rect.width-305))+"px";
         tooltip.style.top=Math.max(4,Math.min(py,rect.height-66))+"px";
       }
       function drawTable(config){
@@ -167,8 +191,9 @@
         });
       }
       function render(){
-        const config=configs[selector.value];
-        heading.textContent=config.title;subtitle.textContent="One point is one country. Focus or hover over a point to inspect its values.";
+        const view=selector.value;
+        const config=configs[view];
+        heading.textContent=config.title;subtitle.textContent="One point is one country. Tap, focus, or hover over any point to inspect its values.";
         tooltip.style.display="none";svg.replaceChildren();
         const x=value=>box.left+(value-config.xMin)/(config.xMax-config.xMin)*(box.right-box.left);
         const y=value=>box.bottom-value/100000*(box.bottom-box.top);
@@ -184,24 +209,44 @@
           add("line",{x1:xx,y1:box.top,x2:xx,y2:box.bottom,class:value===config.xMin?"axisline":"gridline"});
           add("text",{x:xx,y:box.bottom+25,"text-anchor":"middle",class:"ticktext"},svg,config.xFormat(value));
         }
+        if(view==="nominal-ppp"){
+          add("line",{x1:x(0),y1:y(0),x2:x(98000),y2:y(98000),class:"refline"});
+          add("text",{x:x(84000),y:y(79000),class:"quadrant-label","text-anchor":"middle"},svg,"NOMINAL = PPP PARITY");
+        }else{
+          add("line",{x1:x(0),y1:box.top,x2:x(0),y2:box.bottom,class:"refline"});
+          add("text",{x:x(0.2),y:box.top+20,class:"quadrant-label"},svg,"MATURE WEALTH");
+          add("text",{x:x(0.2),y:box.top+36,class:"quadrant-label"},svg,"(SLOWER %)");
+          add("text",{x:box.right-12,y:box.bottom-84,class:"quadrant-label","text-anchor":"end"},svg,"LOW-BASE MOMENTUM");
+        }
         add("text",{x:(box.left+box.right)/2,y:590,"text-anchor":"middle",class:"axislabel"},svg,config.xLabel);
         add("text",{x:24,y:(box.top+box.bottom)/2,transform:"rotate(-90 24 "+((box.top+box.bottom)/2)+")","text-anchor":"middle",class:"axislabel"},svg,config.yLabel);
+        const offsets=anchorOffsets[view]||{};
         data.forEach(d=>{
           const xv=config.x==="growth"?d[1]:d[2];
           const yv=config.y==="ppp"?d[3]:d[2];
-          const circle=add("circle",{cx:x(xv),cy:y(yv),r:d[0]==="India"?7.5:6.5,class:"point"+(d[0]==="India"?" india":""),tabindex:"0",role:"img","aria-label":config.aria(d)});
+          const cx=x(xv),cy=y(yv);
+          const circle=add("circle",{cx,cy,r:d[0]==="India"?7.5:6.5,class:"point"+(d[0]==="India"?" india":""),tabindex:"0",role:"img","aria-label":config.aria(d)});
           add("title",{},circle,config.aria(d));
           circle.addEventListener("pointerenter",event=>showTooltip(d,circle,event,config));
           circle.addEventListener("pointermove",event=>showTooltip(d,circle,event,config));
           circle.addEventListener("pointerleave",()=>{if(document.activeElement!==circle)tooltip.style.display="none";});
+          circle.addEventListener("click",event=>{event.stopPropagation();showTooltip(d,circle,event,config);});
           circle.addEventListener("focus",()=>showTooltip(d,circle,null,config));
           circle.addEventListener("blur",()=>tooltip.style.display="none");
+          if(offsets[d[0]]){
+            const [dx,dy,anchor]=offsets[d[0]];
+            add("text",{x:cx+dx,y:cy+dy,"text-anchor":anchor,class:"anchor-label"},svg,d[0]);
+          }
         });
         const india=data.find(d=>d[0]==="India");
         const indiaX=config.x==="growth"?india[1]:india[2],indiaY=config.y==="ppp"?india[3]:india[2];
-        add("text",{x:x(indiaX)+12,y:y(indiaY)-10,class:"annotation"},svg,"India");
+        const indiaDx=view==="growth-nominal"?12:-10;
+        const indiaDy=view==="growth-nominal"?-12:18;
+        const indiaAnchor=view==="growth-nominal"?"start":"end";
+        add("text",{x:x(indiaX)+indiaDx,y:y(indiaY)+indiaDy,"text-anchor":indiaAnchor,class:"annotation"},svg,"India");
         drawTable(config);
       }
+      svg.addEventListener("click",()=>{tooltip.style.display="none";});
       selector.addEventListener("change",render);
       render();
     }());
