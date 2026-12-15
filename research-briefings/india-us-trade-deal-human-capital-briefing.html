@@ -25,6 +25,7 @@
     .eyebrow{color:var(--gold);font-size:.75rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
     h1{max-width:1020px;margin:10px 0 8px;font-size:clamp(2rem,4.5vw,3.35rem);line-height:1.09;letter-spacing:-.035em}
     .dek{max-width:880px;color:var(--dek);font-size:1.06rem;margin:0}
+    .dek-link{color:var(--highlight-ink);font-weight:650;text-decoration:underline;text-underline-offset:4px}
 
     /* Overview 4-panel grid */
     .metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:26px}
@@ -68,7 +69,7 @@
     .point-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:border-color .18s ease,background .18s ease}
     .point-card.is-open{background:var(--panel-open);border-color:rgba(213,177,109,.45)}
     .point-card[hidden]{display:none}
-    .point-head{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:17px 20px}
+    .point-head{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:17px 20px;cursor:pointer}
     .point-num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(213,177,109,.12);border:1px solid rgba(213,177,109,.35);color:var(--highlight-ink);font-size:.82rem;font-weight:800;font-variant-numeric:tabular-nums}
     .point-main{min-width:0}
     .point-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
@@ -140,7 +141,7 @@
   <main class="wrap">
     <div class="eyebrow">Trade &amp; Human-Capital Briefing · December 2026</div>
     <h1>Trade access meets domestic human-capital constraints</h1>
-    <p class="dek">Commerce &amp; Industry Minister Piyush Goyal’s announcement on the India–US trade agreement highlights expanded US market access, manufacturing, jobs, and semiconductor cooperation. Below is the snapshot followed by an interactive 15-point breakdown—click <strong>Read details</strong> on any point to examine the underlying numbers, trade link, and sources.</p>
+    <p class="dek">Commerce &amp; Industry Minister Piyush Goyal’s announcement on the India–US trade agreement highlights expanded US market access, manufacturing, jobs, and semiconductor cooperation. Below is the snapshot followed by an <a href="#points-heading" class="dek-link">interactive 15-point breakdown ↓</a>—click any point or its <strong>Read details +</strong> button below to examine the underlying numbers, trade link, and sources.</p>
 
     <!-- Top Visual Overview -->
     <div class="metric-grid">
@@ -721,7 +722,7 @@
       <h2 id="story-heading">Why external trade access cannot substitute for domestic capability</h2>
       <p>Both facts can hold simultaneously. An India–US agreement that reduces tariff friction on textiles, pharma, processed farm exports, or technology components creates real external opportunity—just as import safeguards protect sensitive domestic farm and dairy livelihoods.</p>
       <p>Yet converting trade headlines into broad-based jobs and deep-tech innovation depends on domestic human capital. When R&amp;D stands at 0.64% of GDP, formal skilling at 4%–4.9%, early-childhood stunting at 35.5%, and 81.35 crore citizens rely on free monthly grain rations while educated youth in lower-income states accept ₹10,000–₹15,000/month survival or gig work, export agreements alone cannot deliver broad prosperity without parallel investment in schools, public universities, industrial training, and nutrition.</p>
-      <p><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjusticephysics.github.io%2FNalanda%2Fresearch-briefings%2Findia-us-trade-deal-human-capital-briefing.html" target="_blank" rel="noopener">Share or discuss this briefing on LinkedIn ↗</a></p>
+      <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7538522758838706176/" target="_blank" rel="noopener">View &amp; discuss this briefing on LinkedIn ↗</a></p>
     </section>
 
     <p class="caveat"><strong>Measurement &amp; scope caveats:</strong> Figures span their latest official release cycles rather than one identical calendar year: Economic Survey (2025–26), MoSPI/RBI NSDP (FY 2024–25 provisional/revised), ASER (2024), AISHE (2023–24), NTA/JoSAA &amp; CAT (2024–2026 cycles), India Skills Report (2026), and NFHS-5 (2019–21; Minimum Acceptable Diet rose to 15.3% in NFHS-6 summaries). PMGKAY’s ~₹220–₹240/person/month reflects average central food subsidy outlay rather than open-market retail value.</p>
@@ -759,8 +760,10 @@
       }
 
       cards.forEach((card) => {
+        const head = card.querySelector('.point-head');
         const btn = card.querySelector('.detail-btn');
-        btn.addEventListener('click', () => {
+        head.addEventListener('click', (e) => {
+          if (window.getSelection && window.getSelection().toString()) return;
           const isOpen = btn.getAttribute('aria-expanded') === 'true';
           setCardState(card, !isOpen);
         });
