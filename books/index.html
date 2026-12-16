@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Books &amp; Manifestos — JPN Digital Hub</title>
+  <meta name="description" content="Long-form books, monographs, and open research protocols inside the Justice Physics, Nalanda digital sanctuary.">
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jpn-hub-theme') || localStorage.getItem('jpn-landing-theme');
+        if (s === 'night') document.documentElement.setAttribute('data-theme', 'night');
+        var fs = parseInt(localStorage.getItem('jpn-hub-font-scale'), 10);
+        if ([90, 100, 115, 125, 140, 150].indexOf(fs) !== -1) document.documentElement.style.fontSize = fs + '%';
+      } catch (_) {}
+    }());
+  </script>
+  <link rel="stylesheet" href="../assets/css/nalanda-hub.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to books</a>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">JPN</span>
+        <span class="brand-text">
+          <span class="brand-name">JUSTICE PHYSICS, NALANDA</span>
+          <span class="brand-sub">Room 01 · Books &amp; Monographs</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html" class="active">Books</a>
+        <a href="../briefings/index.html">Briefings</a>
+        <a href="../library/index.html">Knowledge Library</a>
+        <a href="../programme/index.html">Academic Lab</a>
+        <a href="../repository/index.html">Open Repo</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="font-control" role="group" aria-label="Adjust text size">
+          <button class="font-btn" id="fontDec" type="button" aria-label="Decrease text size">A−</button>
+          <button class="font-pct" id="fontReset" type="button" aria-label="Text size 100%, click to reset to 100%">100%</button>
+          <button class="font-btn" id="fontInc" type="button" aria-label="Increase text size">A+</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel" class="theme-label-text">Night Study</span></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Hub</a> / <span>Books &amp; Manifestos</span></nav>
+        <span class="kicker-pill">Vertical 1 Bridge · Unhurried Long-Form Reading</span>
+        <h1>Books, Monographs &amp; Protocols</h1>
+        <p>Pick one volume and read in a quiet, distraction-free room—written so every human being can grasp the central question, with optional paths into academic depth.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap" style="display:grid; gap:22px;">
+        <article class="book-card">
+          <div class="book-cover">
+            <span class="book-edition">Book I · Version 0.3</span>
+            <div class="book-cover-title">MOF: I→G<br>The Next 40 Years</div>
+            <div class="book-cover-meta">9 Chapters · ~12 min read · Dec 2026</div>
+          </div>
+          <div class="book-info">
+            <span class="pill hypothesis">Research Proposition · 120 / 40 / 5 Framework</span>
+            <h3>Manifesto of Flourish: Individual to Global</h3>
+            <p>Could the next phase of civilization be shaped less by a single invention—and more by how intelligence, energy, computation, and human institutions connect between 2025 and 2065? Explores historical markers (1785, 1905, 2025), recursive Dot ↔ Outcome cycles, and seven observable human questions for 2025–2030.</p>
+            <div class="card-footer">
+              <a class="btn" href="mof-next-40-years.html">Open Interactive Book →</a>
+              <a class="btn secondary" href="../assets/pdfs/MOF_Next_40_Years_JPN_v03.pdf" target="_blank" rel="noopener">Download PDF (v0.3) ↓</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card">
+          <div class="book-cover alt">
+            <span class="book-edition">Protocol · Version 1.1</span>
+            <div class="book-cover-title">HumanOS 2.0<br>Research Protocol</div>
+            <div class="book-cover-meta">Methodology Manual · DOCX Archive</div>
+          </div>
+          <div class="book-info">
+            <span class="pill concept">Foundational Methodology · Academic &amp; Open</span>
+            <h3>JPN — HumanOS 2.0 Working Protocol</h3>
+            <p>The working rulebook governing how JPN separates observed evidence from hypotheses, tracks provenance across versions, and builds connected research records from individual human life to planetary systems.</p>
+            <div class="card-footer">
+              <a class="btn secondary" href="../docs/JPN_Justice_Physics_Nalanda_HumanOS_Research_Protocol_v1_1.docx" download>Download Protocol v1.1 (.docx) ↓</a>
+              <a class="btn subtle" href="../docs/archive/JPN_Justice_Physics_Nalanda_HumanOS_Research_Protocol_v1_0.docx" download>v1.0 Archive ↓</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Library Horizon</div>
+          <h2>Upcoming Volumes in Preparation</h2>
+          <p>Future books drop directly into this modular shelf as Markdown or interactive readers once their evidence and review cycles mature.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="pill open">In Consolidation</span>
+            <h3>Cosmos ↔ Human</h3>
+            <p>How Matter, Energy, Space, and neutral physical reality relate to biological life, human meaning, and energy distribution hypotheses (<code>U[mc², L]F</code>).</p>
+          </article>
+          <article class="card">
+            <span class="pill open">In Structuring</span>
+            <h3>The Governance Body &amp; Horizontal Liberalization</h3>
+            <p>Decoding institutional layers, trust vs. coercion stress tests, and how capability tools spread to ordinary individuals.</p>
+          </article>
+          <article class="card">
+            <span class="pill open">In Integration</span>
+            <h3>Unified Identity &amp; Dot Architecture</h3>
+            <p>The <code>4+1</code> Nalanda research engine, <code>Dot ↔ Outcome ↔ Dot</code> memory, and <code>U[I]F</code> across human diversity.</p>
+          </article>
+        </div>
+
+        <div class="bridge-strip">
+          <div>
+            <h3>Prefer formal concepts and disciplinary tables?</h3>
+            <p>Step across the bridge into Vertical 2 to inspect the 38-discipline Knowledge Library and underlying equations.</p>
+          </div>
+          <a class="btn secondary" href="../library/index.html">Visit Knowledge Library →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div><strong>JPN — Justice Physics, Nalanda</strong><br>Books &amp; Monographs Room.</div>
+      <div><a href="../index.html">Hub</a> · <a href="../briefings/index.html">Briefings</a> · <a href="../library/index.html">Library</a> · <a href="../programme/index.html">Academic Lab</a> · <a href="../repository/index.html">Open Repo</a></div>
+      <div>© <span id="year"></span> JPN.</div>
+    </div>
+  </footer>
+  <script src="../assets/js/nalanda-hub.js"></script>
+</body>
+</html>
