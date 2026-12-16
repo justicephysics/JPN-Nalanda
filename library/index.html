@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge Library — JPN Digital Hub</title>
+  <meta name="description" content="The JPN Knowledge Library: 38 disciplinary interfaces across 5 groups plus foundational concept desks.">
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jpn-hub-theme') || localStorage.getItem('jpn-landing-theme');
+        if (s === 'night') document.documentElement.setAttribute('data-theme', 'night');
+        var fs = parseInt(localStorage.getItem('jpn-hub-font-scale'), 10);
+        if ([90, 100, 115, 125, 140, 150].indexOf(fs) !== -1) document.documentElement.style.fontSize = fs + '%';
+      } catch (_) {}
+    }());
+  </script>
+  <link rel="stylesheet" href="../assets/css/nalanda-hub.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to library</a>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">JPN</span>
+        <span class="brand-text">
+          <span class="brand-name">JUSTICE PHYSICS, NALANDA</span>
+          <span class="brand-sub">Vertical 2 · Knowledge Library (AC)</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="../books/index.html">Books</a>
+        <a href="../briefings/index.html">Briefings</a>
+        <a href="index.html" class="active">Knowledge Library</a>
+        <a href="../programme/index.html">Academic Lab</a>
+        <a href="../repository/index.html">Open Repo</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="font-control" role="group" aria-label="Adjust text size">
+          <button class="font-btn" id="fontDec" type="button" aria-label="Decrease text size">A−</button>
+          <button class="font-pct" id="fontReset" type="button" aria-label="Text size 100%, click to reset to 100%">100%</button>
+          <button class="font-btn" id="fontInc" type="button" aria-label="Increase text size">A+</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel" class="theme-label-text">Night Study</span></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" data-filter-group="library">
+    <section class="page-header">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Hub</a> / <span>Knowledge Library</span></nav>
+        <span class="kicker-pill">Vertical 2 · Academic Wing (Medium to Complex)</span>
+        <h1>A modular library across 38 disciplines.</h1>
+        <p>Filter calmly by domain. Every group is an entry desk—not a hard wall in reality—connecting physical laws, living systems, human minds, and civilizational outcomes.</p>
+        <div class="tab-strip" role="tablist" aria-label="Filter Knowledge Library">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-filter="all">All Desks</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-filter="concepts">Foundational Concepts</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-filter="cosmic">Group A · Cosmic</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-filter="bio">Group B · Biological</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-filter="social">Group C · Social</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-filter="cognitive">Group D · Analytical</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-filter="applied">Group E · Applied</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Foundational Concept Desks</div>
+          <h2>Core JPN Building Blocks</h2>
+          <p>Each concept carries its epistemic status honestly so established science is never blurred with open working hypotheses.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card" data-category="concepts cosmic">
+            <span class="pill concept">Working Framework · M/E/S</span>
+            <h3>Matter, Energy &amp; Space</h3>
+            <p><code>P = [Matter, Energy, Space]</code> — JPN's physical organizing foundation connecting resources, metabolism, habitation, and civilizational management.</p>
+          </article>
+          <article class="card" data-category="concepts cosmic">
+            <span class="pill hypothesis">User Hypothesis · U[mc², L]F</span>
+            <h3>Energy Conversion &amp; Distribution</h3>
+            <p>Investigates whether institutional resource concentration conflicts with broader physical patterns of conversion and outward distribution. <em>(Not an established law.)</em></p>
+          </article>
+          <article class="card" data-category="concepts social">
+            <span class="pill hypothesis">Working Framework · U[I]F</span>
+            <h3>Unified Identity Framework</h3>
+            <p><code>U[I{((M,E,S),(H,L,D))}]F</code> — Shared human physical grounding without erasing cultural diversity or individual rights.</p>
+          </article>
+          <article class="card" data-category="concepts social">
+            <span class="pill hypothesis">User Framework · Horizontal</span>
+            <h3>Horizontal Liberalization</h3>
+            <p>Sequential diffusion of bio+artificial intelligence networking and independent creation capability (<code>Access → Capability → Independence → Liberation</code>).</p>
+          </article>
+          <article class="card" data-category="concepts cognitive">
+            <span class="pill concept">Operational Architecture · 4+1</span>
+            <h3>Dot ↔ Outcome ↔ Dot</h3>
+            <p><code>Dᵢ(t) → {O_intended, O_unintended} → Dⱼ(t+1)</code> — Recursive research memory across four repositories and one cross-cutting Connector.</p>
+          </article>
+          <article class="card" data-category="concepts social cognitive">
+            <span class="pill open">Pending Definition · 11–12 Layers</span>
+            <h3>The Governance Body Pipeline</h3>
+            <p>Examining how institutional layers mediate resources and capabilities between physical production and everyday human outcomes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Five Disciplinary Groups · 38 Interfaces</div>
+          <h2>Disciplinary Shelves</h2>
+          <p>Practical doorways into established knowledge—ready to link into individual <code>library-entry</code> pages as records mature.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card discipline-card" data-category="cosmic">
+            <span class="eyebrow">Group A · 6 Interfaces</span>
+            <h3>Cosmic &amp; Physical Interfaces</h3>
+            <p>Investigating fundamental physical reality.</p>
+            <ul>
+              <li>Physics</li><li>Chemistry</li><li>Astronomy, Astrophysics &amp; Cosmology</li>
+              <li>Earth Sciences</li><li>Geology &amp; Climate Science</li><li>Materials Science</li>
+            </ul>
+          </article>
+
+          <article class="card discipline-card" data-category="bio">
+            <span class="eyebrow">Group B · 8 Interfaces</span>
+            <h3>Biological &amp; Human Interfaces</h3>
+            <p>Investigating living systems and human beings.</p>
+            <ul>
+              <li>Biology</li><li>Ecology</li><li>Neuroscience</li><li>Cognitive Science</li>
+              <li>Psychology</li><li>Medicine &amp; Health Sciences</li><li>Public Health</li>
+              <li>Human Mind &amp; Consciousness Studies</li>
+            </ul>
+          </article>
+
+          <article class="card discipline-card" data-category="social">
+            <span class="eyebrow">Group C · 12 Interfaces</span>
+            <h3>Social &amp; Civilizational Interfaces</h3>
+            <p>Investigating human relationships and collective institutions.</p>
+            <ul>
+              <li>Social Science</li><li>Sociology</li><li>Anthropology</li><li>Economics</li>
+              <li>Political Science</li><li>Geopolitics &amp; International Relations</li>
+              <li>Law &amp; Legal Studies</li><li>Public Policy &amp; Governance</li>
+              <li>Education</li><li>History</li><li>Ethics &amp; Moral Philosophy</li>
+              <li>Cultural &amp; Religious Studies</li>
+            </ul>
+          </article>
+
+          <article class="card discipline-card" data-category="cognitive">
+            <span class="eyebrow">Group D · 5 Interfaces</span>
+            <h3>Cognitive, Information &amp; Analytical</h3>
+            <p>Investigating reasoning, evidence, and complex dynamics.</p>
+            <ul>
+              <li>Mathematics</li><li>Statistics &amp; Probability</li>
+              <li>Computer Science &amp; AI</li><li>Information &amp; Communication Sciences</li>
+              <li>Systems Theory &amp; Complexity Science</li>
+            </ul>
+          </article>
+
+          <article class="card discipline-card" data-category="applied">
+            <span class="eyebrow">Group E · 7 Interfaces</span>
+            <h3>Applied &amp; Capability Interfaces</h3>
+            <p>Investigating how knowledge turns into practical human capability.</p>
+            <ul>
+              <li>Engineering</li><li>Technology</li><li>Energy Systems</li>
+              <li>Agriculture &amp; Food Systems</li><li>Operations Research</li>
+              <li>Management Science</li><li>Architecture &amp; Urban Planning</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="section-head" style="margin-top:42px;">
+          <h3>What every Library Record tracks</h3>
+          <p>Each topic grows into a traceable record separating evidence, mechanisms, and revision history.</p>
+        </div>
+        <div class="grid-4">
+          <div class="paper-box"><h4>Research</h4><p>Questions, investigations &amp; findings</p></div>
+          <div class="paper-box"><h4>Principles</h4><p>Core propositions &amp; boundaries</p></div>
+          <div class="paper-box"><h4>Theories &amp; Models</h4><p>Explanations &amp; relationships</p></div>
+          <div class="paper-box"><h4>Definitions</h4><p>Terms, distinctions &amp; scope</p></div>
+          <div class="paper-box"><h4>Evidence &amp; Sources</h4><p>Datasets, citations &amp; observations</p></div>
+          <div class="paper-box"><h4>Methods</h4><p>Validation &amp; falsification tools</p></div>
+          <div class="paper-box"><h4>Connections</h4><p>Cross-scale links &amp; loops</p></div>
+          <div class="paper-box"><h4>Revision History</h4><p>Challenges &amp; open questions</p></div>
+        </div>
+
+        <div class="bridge-strip">
+          <div>
+            <h3>Looking for plain-language stories without equations?</h3>
+            <p>Return to Vertical 1 to explore Books and Public Briefings written for everyday human life.</p>
+          </div>
+          <a class="btn secondary" href="../briefings/index.html">← Back to Human Briefings</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div><strong>JPN — Justice Physics, Nalanda</strong><br>Knowledge Library (Academic Wing).</div>
+      <div><a href="../index.html">Hub</a> · <a href="../books/index.html">Books</a> · <a href="../briefings/index.html">Briefings</a> · <a href="../programme/index.html">Academic Lab</a> · <a href="../repository/index.html">Open Repo</a></div>
+      <div>© <span id="year"></span> JPN.</div>
+    </div>
+  </footer>
+  <script src="../assets/js/nalanda-hub.js"></script>
+</body>
+</html>
