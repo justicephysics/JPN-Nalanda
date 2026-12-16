@@ -1,735 +1,210 @@
 <!doctype html>
-<html lang="en" data-theme="night">
+<html lang="en" data-theme="warm">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b2b">
-  <meta name="description" content="JPN — Justice Physics, Nalanda is an independent, open research initiative connecting research, accessible explanations, visual publications and public knowledge-sharing.">
+  <meta name="theme-color" content="#f7f3ea">
+  <title>JPN — Justice Physics, Nalanda | Digital Sanctuary, Books &amp; Research Hub</title>
+  <meta name="description" content="Justice Physics, Nalanda (JPN) is an open digital research sanctuary spanning from the Cosmos to everyday human life—organized into Human-Centric reading rooms and an Academic systems library.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="JPN — Justice Physics, Nalanda">
-  <meta property="og:description" content="Research in depth. Explain simply. Visualize where it helps.">
+  <meta property="og:description" content="Choose one room, one book, or one study at a time—without confusion or pressure.">
   <meta property="og:url" content="https://justicephysics.github.io/Nalanda/">
-  <title>JPN — Justice Physics, Nalanda | Research & Knowledge</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0b1421;
-      --bg-soft: #101d2d;
-      --panel: #142337;
-      --panel-2: #192b40;
-      --text: #f2f5f8;
-      --muted: #b4c0ce;
-      --faint: #8393a6;
-      --line: rgba(188, 205, 222, .17);
-      --gold: #d5b16d;
-      --blue: #91c9df;
-      --green: #8bc6a2;
-      --max: 1140px;
-      --radius: 18px;
-      --shadow: 0 18px 48px rgba(0,0,0,.22);
-      --link-hover: #c7eafa;
-      --lead: #d0d9e3;
-      --callout-text: #d7e0e9;
-      --list-text: #dce4ec;
-      --status-text: #e7c98f;
-      --engine-bg: #101d2c;
-      --project-bg: linear-gradient(135deg, #172b40, #122033);
-      --explorer-bg: radial-gradient(circle at 78% 50%,rgba(145,201,223,.12),transparent 36%),linear-gradient(135deg,#162b40,#101d2d);
-      --subtle-fill: rgba(255,255,255,.025);
-      --dim-node: #64758a;
-      --topbar-bg: rgba(11,20,33,.88);
-    }
-    :root[data-theme="day"] {
-      color-scheme: light;
-      --bg: #f5f7fa;
-      --bg-soft: #edf2f6;
-      --panel: #ffffff;
-      --panel-2: #f1f5f8;
-      --text: #172737;
-      --muted: #43586c;
-      --faint: #5d7184;
-      --line: rgba(23,45,66,.18);
-      --gold: #966000;
-      --blue: #075b86;
-      --green: #28734b;
-      --link-hover: #064665;
-      --lead: #344a5f;
-      --callout-text: #33495e;
-      --list-text: #2a4054;
-      --status-text: #755000;
-      --engine-bg: #f1f5f8;
-      --project-bg: linear-gradient(135deg,#eef4f7,#e4edf3);
-      --explorer-bg: radial-gradient(circle at 78% 50%,rgba(20,104,145,.08),transparent 36%),linear-gradient(135deg,#edf4f7,#e4edf3);
-      --subtle-fill: rgba(23,45,66,.035);
-      --dim-node: #7b8d9e;
-      --topbar-bg: rgba(255,255,255,.94);
-      --shadow: 0 18px 42px rgba(31,50,68,.09);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--blue); text-underline-offset: 4px; }
-    a:hover { color: var(--link-hover); }
-    a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
-    .skip { position: absolute; top: -60px; left: 16px; z-index: 99; padding: 10px 14px; background: white; color: #111; border-radius: 8px; }
-    .skip:focus { top: 12px; }
-    .topbar {
-      position: sticky; top: 0; z-index: 20;
-      background: var(--topbar-bg); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; min-width: 220px; }
-    .brand-mark { width: 42px; height: 42px; border: 1px solid rgba(213,177,109,.6); border-radius: 12px; display: grid; place-items: center; color: var(--gold); font-weight: 800; letter-spacing: .04em; }
-    .brand-name { display: block; font-weight: 750; letter-spacing: .12em; font-size: .91rem; }
-    .brand-sub { display: block; color: var(--muted); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
-    .nav-links { display: flex; align-items: center; gap: 22px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: .91rem; }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta, .btn {
-      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
-      padding: 11px 17px; border-radius: 999px; text-decoration: none; font-weight: 700;
-      border: 1px solid rgba(213,177,109,.65); color: #171b22; background: var(--gold);
-      transition: transform .18s ease, background .18s ease;
-    }
-    .nav-cta:hover, .btn:hover { transform: translateY(-1px); background: #e5c98f; color: #111923; }
-    .btn.secondary { background: transparent; color: var(--text); border-color: var(--line); }
-    .btn.secondary:hover { background: var(--panel-2); color: white; }
-    .theme-toggle {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      min-height: 40px; padding: 8px 12px; border: 1px solid var(--line);
-      border-radius: 999px; background: transparent; color: var(--text);
-      font: 650 .86rem/1 system-ui, sans-serif; white-space: nowrap; cursor: pointer;
-      transition: background .18s ease, border-color .18s ease;
-    }
-    .theme-toggle:hover { background: var(--panel-2); border-color: var(--gold); }
-    .theme-toggle .theme-icon { color: var(--gold); font-size: 1rem; }
-    .menu-toggle { display: none; background: transparent; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font: inherit; }
-    .hero { padding: 92px 0 76px; position: relative; overflow: hidden; }
-    .hero:before { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; right: -180px; top: -230px; background: radial-gradient(circle, rgba(145,201,223,.13), transparent 68%); pointer-events: none; }
-    .eyebrow { display: inline-flex; gap: 9px; align-items: center; color: var(--gold); text-transform: uppercase; letter-spacing: .17em; font-size: .75rem; font-weight: 750; }
-    .eyebrow:before { content: ""; width: 25px; height: 1px; background: var(--gold); }
-    h1 { max-width: 850px; font-size: clamp(2.55rem, 6vw, 5rem); line-height: 1.05; letter-spacing: -.045em; margin: 22px 0 22px; font-weight: 760; }
-    h1 span { color: var(--gold); }
-    .hero-lead { max-width: 760px; color: var(--lead); font-size: clamp(1.08rem, 2vw, 1.28rem); line-height: 1.7; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .hero-note { margin-top: 34px; color: var(--faint); font-size: .9rem; }
-    .hero-note strong { color: var(--muted); font-weight: 600; }
-    .principle-band { border-block: 1px solid var(--line); background: linear-gradient(90deg, rgba(213,177,109,.08), rgba(145,201,223,.06)); }
-    .principle-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; }
-    .principle-inner p { margin: 0; font-size: 1rem; color: var(--muted); }
-    .principle-inner strong { color: var(--text); }
-    .formula { color: var(--gold); font-family: ui-serif, Georgia, serif; font-size: clamp(.95rem, 1.6vw, 1.15rem); white-space: nowrap; }
-    section { padding: 76px 0; }
-    .section-head { max-width: 760px; margin-bottom: 30px; }
-    .kicker { color: var(--gold); text-transform: uppercase; letter-spacing: .15em; font-size: .73rem; font-weight: 800; }
-    h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; letter-spacing: -.025em; margin: 10px 0 13px; }
-    h3 { font-size: 1.12rem; margin: 0 0 8px; }
-    .section-head p, .card p, .plain-copy { color: var(--muted); margin: 0; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
-    .card .num { color: var(--gold); font-size: .76rem; font-weight: 800; letter-spacing: .12em; }
-    .card h3 { margin-top: 10px; }
-    .card p + p { margin-top: 10px; }
-    .icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: rgba(145,201,223,.1); color: var(--blue); margin-bottom: 15px; font-size: 1.2rem; }
-    .two-col { display: grid; grid-template-columns: .9fr 1.1fr; gap: 34px; align-items: start; }
-    .engine-card { background: var(--engine-bg); border: 1px solid rgba(213,177,109,.28); border-radius: var(--radius); padding: 26px; }
-    .engine-card .equation { font-family: ui-serif, Georgia, serif; color: var(--gold); font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.55; margin: 16px 0; overflow-wrap: anywhere; }
-    .engine-card p { color: var(--muted); margin: 0; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
-    .pill { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .8rem; }
-    .stages { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin-top: 22px; }
-    .stage { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-height: 100px; }
-    .stage b { display: block; color: var(--gold); font-size: .8rem; margin-bottom: 6px; }
-    .stage span { font-size: .91rem; color: var(--text); }
-    .project-card { display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: start; background: var(--project-bg); border: 1px solid rgba(145,201,223,.24); border-radius: 22px; padding: clamp(22px,4vw,36px); }
-    .explorer-launch { display:grid; grid-template-columns:1fr auto; align-items:center; gap:24px; margin-top:28px; padding:clamp(22px,4vw,32px); border-radius:20px; border:1px solid rgba(145,201,223,.30); background:var(--explorer-bg); }
-    .explorer-launch h3 { font-size:1.35rem; margin:9px 0 8px; }
-    .explorer-launch p { color:var(--muted); margin:0; max-width:760px; }
-    .explorer-launch .explorer-caution { color:var(--faint); font-size:.82rem; margin-top:10px; }
-    .explorer-launch .btn { white-space:nowrap; }
-    .status { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 6px 10px; background: rgba(213,177,109,.12); color: var(--status-text); font-size: .75rem; font-weight: 750; }
-    .status:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
-    .project-card h3 { font-size: 1.55rem; margin: 13px 0 9px; }
-    .project-card p { color: var(--muted); max-width: 710px; }
-    .project-meta { color: var(--faint); font-size: .86rem; margin-top: 14px; }
-    .repository-list { display: grid; gap: 10px; }
-    .repo-item { display: flex; justify-content: space-between; gap: 16px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: 15px 17px; }
-    .repo-item strong { display: block; font-size: .95rem; }
-    .repo-item span { display: block; color: var(--faint); font-size: .82rem; }
-    .repo-item a { white-space: nowrap; font-weight: 700; text-decoration: none; }
-    .collab-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 21px; }
-    .collab-card h3 { margin-bottom: 7px; }
-    .collab-card p { color: var(--muted); font-size: .94rem; margin: 0; }
-    .knowledge-intro { max-width: 850px; }
-    .discipline-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
-    .discipline-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 23px; }
-    .discipline-card h3 { margin: 8px 0 7px; }
-    .discipline-card p { color: var(--muted); margin: 0 0 13px; font-size: .93rem; }
-    .discipline-card ul { margin: 0; padding-left: 19px; color: var(--list-text); columns: 2; column-gap: 24px; }
-    .discipline-card li { break-inside: avoid; padding: 2px 0; font-size: .91rem; }
-    .knowledge-types { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-top: 22px; }
-    .knowledge-type { background: var(--subtle-fill); border: 1px solid var(--line); border-radius: 12px; padding: 15px; }
-    .knowledge-type strong { display: block; color: var(--text); margin-bottom: 4px; }
-    .knowledge-type span { color: var(--faint); font-size: .84rem; }
-    .publication-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
-    .publication-card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:21px; }
-    .publication-card .icon { margin-bottom:12px; }
-    .publication-card h3 { margin:0 0 8px; }
-    .publication-card p { margin:0; color:var(--muted); font-size:.93rem; }
-    .publication-flow { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:18px; }
-    .publication-flow div { background:var(--panel-2); border:1px solid var(--line); padding:13px; border-radius:12px; text-align:center; }
-    .publication-flow b { display:block; color:var(--gold); font-size:.83rem; margin-bottom:4px; }
-    .publication-flow span { display:block; color:var(--muted); font-size:.82rem; }
-    .visual-compare { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:20px; }
-    .visual-panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:19px; min-width:0; }
-    .visual-panel h4 { margin:0 0 7px; font-size:1rem; }
-    .visual-panel p { margin:0; color:var(--muted); font-size:.88rem; }
-    .chain-stages { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; margin:18px 0 10px; align-items:stretch; }
-    .chain-stage { display:flex; flex-direction:column; align-items:center; gap:7px; min-width:0; }
-    .chain-stage strong { color:var(--faint); font-size:.69rem; text-align:center; text-transform:uppercase; letter-spacing:.04em; }
-    .chain-nodes { display:flex; flex-wrap:wrap; justify-content:center; align-content:center; gap:5px; min-height:68px; width:100%; padding:7px 4px; background:var(--subtle-fill); border:1px solid var(--line); border-radius:10px; }
-    .chain-node { width:15px; height:15px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px rgba(139,198,162,.12); }
-    .chain-node.warn { background:var(--gold); box-shadow:0 0 0 3px rgba(213,177,109,.12); }
-    .chain-node.dim { background:var(--dim-node); box-shadow:0 0 0 3px rgba(100,117,138,.12); }
-    .chain-arrow { color:var(--faint); font-size:.85rem; margin-top:24px; text-align:center; }
-    .briefing-principle { padding:22px 24px; border:1px solid rgba(213,177,109,.32); background:linear-gradient(110deg,rgba(213,177,109,.09),rgba(145,201,223,.06)); border-radius:16px; margin-bottom:24px; }
-    .briefing-principle strong { display:block; color:var(--gold); font-size:1.15rem; margin-bottom:5px; }
-    .briefing-principle p { margin:0; color:var(--muted); }
-    .social-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:20px; }
-    .visual-caption { color:var(--faint); font-size:.78rem; margin-top:10px !important; }
-    .integrity { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 9px; }
-    .integrity div { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--subtle-fill); }
-    .integrity b { display: block; font-size: .82rem; color: var(--text); }
-    .integrity span { color: var(--faint); font-size: .77rem; }
-    .callout { border-left: 3px solid var(--gold); padding: 14px 18px; background: rgba(213,177,109,.07); color: var(--callout-text); border-radius: 0 12px 12px 0; }
-    .footer { border-top: 1px solid var(--line); padding: 30px 0 42px; color: var(--faint); font-size: .87rem; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    .footer a { color: var(--muted); }
-    @media (max-width: 1180px) {
-      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 18px 22px 22px; background: var(--bg-soft); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 15px; }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 5px 0; }
-      .menu-toggle { display: inline-flex; }
-      .nav-cta { display: none; }
-    }
-    @media (max-width: 820px) {
-      .two-col { grid-template-columns: 1fr; }
-      .grid-3 { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .knowledge-types { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .publication-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .publication-flow { grid-template-columns:repeat(3,minmax(0,1fr)); }
-      .integrity { grid-template-columns: repeat(3,minmax(0,1fr)); }
-      .principle-inner { align-items: flex-start; flex-direction: column; gap: 8px; }
-    }
-    @media (max-width: 560px) {
-      .wrap { width: min(var(--max), calc(100% - 28px)); }
-      .nav { gap: 8px; }
-      .brand { min-width: 0; gap: 7px; }
-      .brand-mark { width: 36px; height: 36px; }
-      .brand-name { font-size: .72rem; letter-spacing: .07em; }
-      .brand-sub { font-size: .58rem; }
-      .menu-toggle { padding: 8px 9px; font-size: .9rem; }
-      .theme-toggle { min-height: 38px; padding: 7px 9px; font-size: .79rem; gap: 5px; }
-      .hero { padding: 68px 0 55px; }
-      section { padding: 58px 0; }
-      .grid-2, .grid-3, .discipline-grid, .visual-compare { grid-template-columns: 1fr; }
-      .publication-grid { grid-template-columns:1fr; }
-      .publication-flow { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .chain-stages { grid-template-columns:1fr; gap:6px; }
-      .chain-stage { flex-direction:row; justify-content:space-between; }
-      .chain-stage strong { width:92px; text-align:left; }
-      .chain-nodes { width:auto; min-width:125px; min-height:42px; flex:1; }
-      .discipline-card ul { columns: 1; }
-      .knowledge-types { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .stages { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .project-card { grid-template-columns: 1fr; }
-      .project-card .btn { justify-self: start; }
-      .explorer-launch { grid-template-columns:1fr; }
-      .explorer-launch .btn { justify-self:start; }
-      .integrity { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .repo-item { align-items: flex-start; flex-direction: column; }
-    }
-    @media (max-width: 360px) {
-      .brand-sub { display: none; }
-      .brand-name { font-size: .68rem; letter-spacing: .055em; }
-      .nav { gap: 6px; }
-      .theme-toggle { padding-inline: 7px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
-  </style>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jpn-hub-theme') || localStorage.getItem('jpn-landing-theme');
+        if (s === 'night') document.documentElement.setAttribute('data-theme', 'night');
+        var fs = parseInt(localStorage.getItem('jpn-hub-font-scale'), 10);
+        if ([90, 100, 115, 125, 140, 150].indexOf(fs) !== -1) document.documentElement.style.fontSize = fs + '%';
+      } catch (_) {}
+    }());
+  </script>
+  <link rel="stylesheet" href="assets/css/nalanda-hub.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+
   <header class="topbar">
     <div class="wrap nav">
-      <a class="brand" href="#top" aria-label="JPN Justice Physics Nalanda home">
+      <a class="brand" href="index.html" aria-label="JPN Justice Physics Nalanda home">
         <span class="brand-mark">JPN</span>
-        <span><span class="brand-name">JUSTICE PHYSICS</span><span class="brand-sub">Nalanda · Open Research</span></span>
+        <span class="brand-text">
+          <span class="brand-name">JUSTICE PHYSICS, NALANDA</span>
+          <span class="brand-sub">Digital Sanctuary · Books · Open Library</span>
+        </span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#research">Research Programme</a>
-        <a href="#projects">Applied Projects</a>
-        <a href="#repository">Open Repository</a>
-        <a href="#briefings">Research Briefings</a>
-        <a href="#collaborate">Collaboration</a>
-        <a href="#knowledge">Knowledge Library</a>
-        <a href="interactive-systems-explorer.html">3D Explorer</a>
+        <a href="books/index.html">Books</a>
+        <a href="briefings/index.html">Briefings</a>
+        <a href="library/index.html">Knowledge Library</a>
+        <a href="programme/index.html">Academic Lab</a>
+        <a href="repository/index.html">Open Repo</a>
       </nav>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to day mode"><span class="theme-icon" id="themeIcon" aria-hidden="true">☼</span><span id="themeLabel">Day</span></button>
-      <a class="nav-cta" href="#collaborate">Work with JPN <span aria-hidden="true">↗</span></a>
+      <div class="nav-actions">
+        <div class="font-control" role="group" aria-label="Adjust text size">
+          <button class="font-btn" id="fontDec" type="button" aria-label="Decrease text size">A−</button>
+          <button class="font-pct" id="fontReset" type="button" aria-label="Text size 100%, click to reset to 100%">100%</button>
+          <button class="font-btn" id="fontInc" type="button" aria-label="Increase text size">A+</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to Night Study mode">
+          <span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel" class="theme-label-text">Night Study</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
+    <section class="hero">
       <div class="wrap">
-        <div class="eyebrow">Independent research initiative</div>
-        <h1>Understand the connections.<br><span>Improve the outcomes.</span></h1>
-        <p class="hero-lead">JPN — Justice Physics, Nalanda investigates how physical conditions, living systems, human interpretation and civilization interact. We connect evidence across disciplines and scales, trace mechanisms, and develop actionable research without treating hypotheses as established facts.</p>
+        <span class="kicker-pill">Individual to Global · Open Research Sanctuary</span>
+        <h1>From the Cosmos to one human life—<span>read slowly, without pressure.</span></h1>
+        <p class="hero-lead">Justice Physics, Nalanda (JPN) explores how physical reality, human understanding, technology, and institutions shape everyday life. To serve 100% of humanity without confusion, our hub separates calm, human-centered reading from deep academic equations.</p>
         <div class="hero-actions">
-          <a class="btn" href="#research">Explore the research <span aria-hidden="true">↓</span></a>
-          <a class="btn secondary" href="#knowledge">Explore Knowledge Library</a>
-          <a class="btn secondary" href="interactive-systems-explorer.html">Open 3D Explorer ↗</a>
+          <a class="btn" href="books/mof-next-40-years.html">Read Featured Book: The Next 40 Years →</a>
+          <a class="btn secondary" href="#verticals">Choose Your Room ↓</a>
+          <a class="btn secondary" href="languages.html">Read in 20+ Languages ↗</a>
         </div>
-        <p class="hero-note"><strong>Our working principle:</strong> One dot at a time. One connection at a time. One verified connection at a time.</p>
+        <p class="hero-note">Choose one room, one desk, or one book at a time. Hypotheses are always labeled as hypotheses.</p>
       </div>
     </section>
 
-    <div class="principle-band">
-      <div class="wrap principle-inner">
-        <p><strong>JPN analytical framework</strong> · A common lens for investigating systems at different scales.</p>
-        <div class="formula">Conditionₙ(t) { Interactionₙ[(M, E, S), (Fᵢₙₜᵣₐ, F꜀ᵣₒₛₛ, D, T)] }</div>
-      </div>
-    </div>
-
-    <section id="research">
+    <section id="verticals" class="section section-soft">
       <div class="wrap">
         <div class="section-head">
-          <div class="kicker">01 · Research Programme</div>
-          <h2>One connected investigation across multiple scales.</h2>
-          <p>JPN begins with a simple discipline: identify a dot, understand its properties and conditions, establish its connections, find the mechanism, examine the outcome and test possible improvements.</p>
+          <div class="eyebrow">Two Primary Verticals · U[H&amp;HU-C | OB]F &amp; AC</div>
+          <h2>Where would you like to begin today?</h2>
+          <p>Everyday human reality never requires a mathematical equation to be understood. Step into the Human-Centric rooms for clear life outcomes—or step into the Academic Wing whenever you want formal models and complexity.</p>
         </div>
-        <div class="two-col">
-          <div class="engine-card">
-            <div class="kicker">Unified analytical framework</div>
-            <div class="equation">Condition<sub>n</sub>(t) {<br>&nbsp; Interaction<sub>n</sub>[(M, E, S),<br>&nbsp; (F<sub>intra</sub>, F<sub>cross</sub>, D, T)]<br>}</div>
-            <p>The framework is an organizing structure, not a universal physical law. Internal and cross-boundary feedback, distance and time are investigated according to each selected system boundary. Their mechanisms must be established separately.</p>
-            <div class="pill-row"><span class="pill">Matter</span><span class="pill">Energy</span><span class="pill">Space</span><span class="pill">Internal feedback</span><span class="pill">Cross-boundary feedback</span><span class="pill">Distance</span><span class="pill">Time</span></div>
-          </div>
-          <div>
-            <h3>Our research method</h3>
-            <p class="plain-copy">Every dot and every significant connection is decoded through the same eight questions.</p>
-            <div class="stages">
-              <div class="stage"><b>01 · DOT</b><span>What is it?</span></div>
-              <div class="stage"><b>02 · PROPERTIES</b><span>What does it possess?</span></div>
-              <div class="stage"><b>03 · CONDITION</b><span>Where and when does it operate?</span></div>
-              <div class="stage"><b>04 · CONNECTION</b><span>What does it interact with?</span></div>
-              <div class="stage"><b>05 · MECHANISM</b><span>How does it work?</span></div>
-              <div class="stage"><b>06 · OUTCOME</b><span>What changes?</span></div>
-              <div class="stage"><b>07 · FEEDBACK</b><span>What changes next?</span></div>
-              <div class="stage"><b>08 · RECOMMENDATION</b><span>What could improve the outcome?</span></div>
-            </div>
-          </div>
-        </div>
-        <article class="explorer-launch">
-          <div>
-            <div class="num">INTERACTIVE DEMONSTRATOR 01 · THREE.JS</div>
-            <h3>Four evolutionary streams → distributed human decision network</h3>
-            <p>Rotate and explore the conceptual architecture: evolutionary streams, distributed decision nodes, management of Matter, Energy and Space, human outcomes, and internal and cross-boundary feedback.</p>
-            <p class="explorer-caution">Conceptual visualization only. It does not claim to be a validated causal model or predictive simulation.</p>
-          </div>
-          <a class="btn" href="interactive-systems-explorer.html">Explore the 3D model ↗</a>
-        </article>
-        <div style="margin-top:30px" class="grid-3">
-          <article class="card">
-            <div class="icon" aria-hidden="true">◎</div>
-            <h3>Open-Dot Research</h3>
-            <p>Any phenomenon, property, condition, theory or outcome can become a research entry point. Findings can connect to new dots in any direction.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">⌁</div>
-            <h3>Horizontal + vertical exploration</h3>
-            <p>We examine the wider landscape across disciplines and perspectives, then investigate the depth of properties, relationships and mechanisms.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">↻</div>
-            <h3>Provisional conclusions</h3>
-            <p>Conclusions are inspectable research products, not final verdicts. Evidence, limitations, alternative explanations and revision history remain visible.</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <section id="projects" style="background:var(--bg-soft); border-block:1px solid var(--line)">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">02 · Applied Research Projects</div>
-          <h2>Research that can be examined in the real world.</h2>
-          <p>We are developing focused demonstrators that apply the JPN method to defined problems. Each project states its scope, evidence base, limitations and validation needs.</p>
-        </div>
-        <article class="project-card">
-          <div>
-            <span class="status">Digital-first · In development</span>
-            <h3>Rural Systems &amp; Development Observatory</h3>
-            <p>A proposed digital ecosystem assessment connecting land, water, climate, agriculture, energy, infrastructure, markets, institutions and human-development conditions. The initial phase will use public datasets, geospatial information and remote research. It is a baseline investigation—not a field-verified diagnosis or a claim that a location has already been transformed.</p>
-            <div class="pill-row"><span class="pill">Open datasets</span><span class="pill">Geospatial analysis</span><span class="pill">AI-assisted research</span><span class="pill">Evidence mapping</span></div>
-            <p class="project-meta">Next validation needs: local data checks, domain-expert review, stakeholder input and field verification when resources permit.</p>
-          </div>
-          <a class="btn secondary" href="https://github.com/justicephysics/Nalanda" target="_blank" rel="noopener">Project repository ↗</a>
-        </article>
-        <div class="grid-3" style="margin-top:18px">
-          <article class="card"><div class="num">FUTURE PROJECT AREA</div><h3>Human cognition &amp; interpretation</h3><p>Investigate how biological processes, internal models, external feedback and human experience relate.</p></article>
-          <article class="card"><div class="num">FUTURE PROJECT AREA</div><h3>Institutional feedback &amp; inequality</h3><p>Investigate how information reach, decision influence, resource access and response mechanisms interact.</p></article>
-          <article class="card"><div class="num">FUTURE PROJECT AREA</div><h3>Planetary conditions &amp; civilization</h3><p>Investigate dependencies between Earth systems, resource use, technological capability and human activity.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="repository">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">03 · Open Research Repository</div>
-          <h2>Show how we reached a conclusion.</h2>
-          <p>JPN aims to publish the research path—not only the final statement. Where lawful, ethical and technically possible, we make methods, source references, code, data descriptions, assumptions and revision records available for inspection.</p>
-        </div>
         <div class="grid-2">
-          <div class="repository-list">
-            <div class="repo-item"><div><strong>JPN HumanOS 2.0 Research Protocol · v1.1</strong><span>Current working methodology · <a href="docs/archive/JPN_Justice_Physics_Nalanda_HumanOS_Research_Protocol_v1_0.docx" download>Version 1.0 archive</a> retained for research history</span></div><a href="docs/JPN_Justice_Physics_Nalanda_HumanOS_Research_Protocol_v1_1.docx" download>Download v1.1 ↓</a></div>
-            <div class="repo-item"><div><strong>Research documents</strong><span>Working papers, notes and provisional findings</span></div><a href="https://github.com/justicephysics/Nalanda" target="_blank" rel="noopener">Browse repository ↗</a></div>
-            <div class="repo-item"><div><strong>Code and interactive maps</strong><span>Three.js demonstrator and future reproducible research tools</span></div><a href="interactive-systems-explorer.html">Open 3D Explorer ↗</a></div>
-          </div>
-          <div class="card">
-            <h3>How to read JPN research</h3>
-            <p>We label the status of important claims so readers can distinguish evidence from interpretation.</p>
-            <div class="pill-row"><span class="pill" style="border-color:rgba(139,198,162,.5);color:#a8dfba">Established evidence</span><span class="pill">Observation</span><span class="pill" style="border-color:rgba(145,201,223,.5);color:#b6e2f2">Working concept</span><span class="pill" style="border-color:rgba(213,177,109,.5);color:#e8ca91">Hypothesis</span><span class="pill">Open question</span></div>
-            <p style="margin-top:17px">A conclusion is a provisional research product. It can be challenged, reproduced, revised, qualified or superseded.</p>
-          </div>
+          <article class="vertical-card human">
+            <div>
+              <span class="pill hypothesis">Vertical 1 · 100% Human-Centric (U[H&amp;HU-C | OB]F)</span>
+              <h2>Easily Observable &amp; Human-First</h2>
+              <p>Written for 100% of humanity in warm, plain language. Focuses on what happens in real households, livelihoods, education, and the next 40 years—with zero forced equations.</p>
+              <ul class="vertical-list">
+                <li>
+                  <strong>Books &amp; Manifestos</strong>
+                  <span>Long-form, unhurried essays and monographs—starting with <em>MOF: I→G · The Next 40 Years</em>.</span>
+                </li>
+                <li>
+                  <strong>Public Briefings &amp; Visual Stories</strong>
+                  <span>Source-verified data briefings on G20 living standards, trade, jobs, and everyday life.</span>
+                </li>
+                <li>
+                  <strong>Observable Real-World Outcomes</strong>
+                  <span>Judging every system by what improves in human capability and dignity—not headlines alone.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a class="btn" href="books/index.html">Enter Books Room →</a>
+              <a class="btn secondary" href="briefings/index.html">Read Public Briefings</a>
+            </div>
+          </article>
+
+          <article class="vertical-card academic">
+            <div>
+              <span class="pill concept">Vertical 2 · Academic &amp; Systems (AC)</span>
+              <h2>Medium to Complex Inquiry</h2>
+              <p>Built for scholars, scientists, engineers, and curious deep-divers who want formal variables, cross-disciplinary frameworks, interactive 3D architecture, and open audit trails.</p>
+              <ul class="vertical-list">
+                <li>
+                  <strong>The Living Knowledge Library</strong>
+                  <span>38 disciplinary interfaces across 5 groups (Physics to Governance) plus foundational Concept Desks.</span>
+                </li>
+                <li>
+                  <strong>Systems Programme &amp; 3D Lab</strong>
+                  <span>The <code>Conditionₙ(t)</code> framework, 8-stage Dot method, Rural Observatory, and Three.js 3D Explorer.</span>
+                </li>
+                <li>
+                  <strong>Open Repository &amp; Protocol</strong>
+                  <span>Downloadable HumanOS 2.0 research protocols, epistemic rules, and open collaboration.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <a class="btn secondary" href="library/index.html">Enter Knowledge Library →</a>
+              <a class="btn secondary" href="programme/index.html">Academic Lab &amp; 3D</a>
+            </div>
+          </article>
         </div>
-        <div class="callout" style="margin-top:20px"><strong>Research integrity:</strong> Never protect the framework from criticism. Protect the investigation from unsupported conclusions—and from limited external windows.</div>
       </div>
     </section>
 
-    <section id="briefings" style="background:var(--bg-soft); border-block:1px solid var(--line)">
+    <section class="section">
       <div class="wrap">
         <div class="section-head">
-          <div class="kicker">04 · Research Briefings &amp; Publications</div>
-          <h2>Research in depth. Explain simply. Visualize where it helps.</h2>
-          <p>JPN research will be developed and documented rigorously, then communicated in forms that make important relationships understandable to wider audiences. A reader should not need a PhD to grasp the central question, the mechanism being examined, who is affected and what the evidence does—or does not—show.</p>
+          <div class="eyebrow">Featured Reading Desks</div>
+          <h2>Start with one calm piece</h2>
+          <p>Each desk opens into its own quiet reading room with clear sources, honest uncertainty, and easy return paths.</p>
         </div>
 
-        <div class="briefing-principle">
-          <strong>Make the relationship easy to understand—without making the research simplistic.</strong>
-          <p>Text preserves definitions, reasoning, evidence and limitations. Visuals help people see structures, flows, changes, comparisons and consequences. Each publication should use the medium that genuinely improves understanding.</p>
-        </div>
-
-        <div class="publication-grid">
-          <article class="publication-card">
-            <div class="icon" aria-hidden="true">▤</div>
-            <h3>Research briefs</h3>
-            <p>Short, plain-language explanations of a bounded question, the connection being investigated, its possible mechanism and current evidence status.</p>
-          </article>
-          <article class="publication-card">
-            <div class="icon" aria-hidden="true">◈</div>
-            <h3>Visual explainers</h3>
-            <p>Infographics, diagrams, maps, charts, animations and interactive 3D models selected to make relationships and outcomes easier to grasp.</p>
-          </article>
-          <article class="publication-card">
-            <div class="icon" aria-hidden="true">▧</div>
-            <h3>Full research reports</h3>
-            <p>Detailed methods, definitions, sources, data, analysis, competing explanations, limitations, findings and revision history.</p>
-          </article>
-          <article class="publication-card">
-            <div class="icon" aria-hidden="true">↻</div>
-            <h3>Research updates &amp; discussions</h3>
-            <p>New questions, provisional interpretations, stakeholder observations, challenges, corrections and subsequent research developments.</p>
-          </article>
-        </div>
-
-        <article class="project-card" style="margin-top:24px">
-          <div>
-            <span class="status">15-point interactive briefing</span>
-            <h3>Trade access meets domestic human-capital constraints</h3>
-            <p>Examine Minister Piyush Goyal’s India–US trade deal pillars alongside 15 source-verified domestic data points on R&amp;D, education capacity, coaching costs, skilling, wages, child nutrition, and ration dependence.</p>
-            <div class="project-meta">Economic Survey 2025–26 · MoSPI (PLFS/NNI) · NTA · ASER 2024 · NFHS-5 · DFPD/PIB</div>
-          </div>
-          <div class="social-actions" style="margin-top:0">
-            <a class="btn" href="research-briefings/india-us-trade-deal-human-capital-briefing.html">Interactive briefing ↗</a>
-          </div>
-        </article>
-
-        <article class="project-card" style="margin-top:16px">
-          <div>
-            <span class="status">Two G20 presentations</span>
-            <h3>Growth and GDP per person</h3>
-            <p>Choose the full 19-country infographic or explore nominal, PPP and growth measures in the interactive chart.</p>
-            <div class="project-meta">IMF World Economic Outlook, October 2026 · India’s growth estimate uses a fiscal-year basis.</div>
-          </div>
-          <div class="social-actions" style="margin-top:0">
-            <a class="btn" href="research-briefings/g20-growth-vs-nominal-gdp-per-person.html">Infographic ↗</a>
-            <a class="btn secondary" href="research-briefings/g20-nominal-vs-ppp-and-growth.html">Interactive chart ↗</a>
-          </div>
-        </article>
-
-        <div class="section-head" style="margin-top:38px; margin-bottom:12px">
-          <div class="kicker">Illustrative visual explanation</div>
-          <h3>When a supply chain narrows, everyday life can feel the difference.</h3>
-          <p>A supply system with multiple sources, routes and providers may offer alternatives when one part is disrupted. If sources, routes or providers shrink and bottlenecks form, a system can move from broad availability and choice toward constrained supply, shortages, higher costs or service interruptions. These are risks to investigate, not automatic results. Actual effects depend on the product or service, inventories, substitution options, market conditions and the people affected.</p>
-        </div>
-
-        <div class="visual-compare">
-          <article class="visual-panel">
-            <h4>More distributed supply network</h4>
-            <p>Multiple sources and routes can provide options and resilience.</p>
-            <div class="chain-stages" role="img" aria-label="Illustration of a supply chain with several producers, processors, routes, markets and household connections">
-              <div class="chain-stage"><strong>Sources</strong><div class="chain-nodes"><i class="chain-node"></i><i class="chain-node"></i><i class="chain-node"></i><i class="chain-node"></i></div></div>
-              <div class="chain-stage"><strong>Processing</strong><div class="chain-nodes"><i class="chain-node"></i><i class="chain-node"></i><i class="chain-node"></i></div></div>
-              <div class="chain-stage"><strong>Routes</strong><div class="chain-nodes"><i class="chain-node"></i><i class="chain-node"></i><i class="chain-node"></i><i class="chain-node"></i></div></div>
-              <div class="chain-stage"><strong>Markets</strong><div class="chain-nodes"><i class="chain-node"></i><i class="chain-node"></i><i class="chain-node"></i></div></div>
-              <div class="chain-stage"><strong>People</strong><div class="chain-nodes"><i class="chain-node"></i><i class="chain-node"></i><i class="chain-node"></i><i class="chain-node"></i></div></div>
-            </div>
-            <p class="visual-caption">Conceptual illustration: several possible paths through the supply system.</p>
-          </article>
-          <article class="visual-panel">
-            <h4>Narrowing, bottlenecked supply network</h4>
-            <p>Fewer sources or routes can concentrate dependence and increase exposure to disruption.</p>
-            <div class="chain-stages" role="img" aria-label="Illustration of a shrinking supply chain with fewer sources, one processing hub, one bottlenecked route and limited market paths">
-              <div class="chain-stage"><strong>Sources</strong><div class="chain-nodes"><i class="chain-node warn"></i><i class="chain-node dim"></i></div></div>
-              <div class="chain-stage"><strong>Processing</strong><div class="chain-nodes"><i class="chain-node warn"></i></div></div>
-              <div class="chain-stage"><strong>Routes</strong><div class="chain-nodes"><i class="chain-node warn"></i></div></div>
-              <div class="chain-stage"><strong>Markets</strong><div class="chain-nodes"><i class="chain-node dim"></i></div></div>
-              <div class="chain-stage"><strong>People</strong><div class="chain-nodes"><i class="chain-node dim"></i><i class="chain-node dim"></i><i class="chain-node dim"></i><i class="chain-node dim"></i></div></div>
-            </div>
-            <p class="visual-caption">Conceptual illustration: fewer alternatives and a concentrated dependency.</p>
-          </article>
-        </div>
-        <p class="visual-caption" style="margin-top:12px">This comparison is a teaching illustration, not measured data or a finding about a particular economy or supply chain. It shows a possible structural pathway from a more distributed network toward a constrained, bottlenecked one. A publication using real-world claims must link the relevant evidence, scope, date and source data.</p>
-
-        <div class="section-head" style="margin-top:36px; margin-bottom:14px">
-          <h3>From research to public understanding</h3>
-          <p>Each public briefing will point readers back to the underlying research record so they can inspect the methods, sources and limitations.</p>
-        </div>
-        <div class="publication-flow" aria-label="JPN publication workflow">
-          <div><b>01 · INVESTIGATE</b><span>Question, evidence, mechanism and outcome</span></div>
-          <div><b>02 · DOCUMENT</b><span>Traceable research record and sources</span></div>
-          <div><b>03 · EXPLAIN</b><span>Plain language and suitable visuals</span></div>
-          <div><b>04 · PUBLISH</b><span>JPN repository and public briefings</span></div>
-          <div><b>05 · LISTEN</b><span>Stakeholder response and new questions</span></div>
-        </div>
-
-        <div class="callout" style="margin-top:22px"><strong>Publication standard:</strong> Every important connection should be explainable both mechanistically and through its real-world consequences for affected stakeholders. Visuals should clarify the relationship—not exaggerate it, hide uncertainty or replace evidence.</div>
-
-        <div class="social-actions">
-          <a class="btn" href="https://www.linkedin.com/in/jpn%E2%80%94justice-physics-nalanda-virtual-academy-for-physics-based-civilization-501b5a69/" target="_blank" rel="noopener">Follow JPN on LinkedIn ↗</a>
-          <a class="btn secondary" href="https://github.com/justicephysics/Nalanda" target="_blank" rel="noopener">Explore research on GitHub ↗</a>
-        </div>
-        <p class="hero-note">The linked G20 chart is a comparative data briefing. It describes GDP per capita, not household income, and includes source and period notes.</p>
-      </div>
-    </section>
-
-    <section id="collaborate" style="background:var(--bg-soft); border-top:1px solid var(--line)">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">05 · Collaborate with JPN</div>
-          <h2>Bring a discipline. Examine a connection. Build evidence together.</h2>
-          <p>JPN welcomes people and organizations who can review, challenge, validate or contribute to defined research activities. Collaboration requests should identify the relevant project and the contribution being offered.</p>
-        </div>
-        <div class="callout" style="margin-bottom:20px"><strong>Stakeholder relevance:</strong> JPN research should make complex connections understandable and useful to scientists, policymakers, administrators, farmers, communities, NGOs, businesses and citizens—not just theoretical researchers. Every important connection should be explainable both mechanistically and through its real-world consequences for affected stakeholders.</div>
         <div class="grid-3">
-          <article class="collab-card"><div class="icon" aria-hidden="true">⌕</div><h3>Researchers &amp; academics</h3><p>Review research questions, methods, disciplinary interfaces, evidence and alternative explanations.</p></article>
-          <article class="collab-card"><div class="icon" aria-hidden="true">⌘</div><h3>Technical contributors</h3><p>Contribute GIS, data science, software, visualization, AI, documentation or reproducibility expertise.</p></article>
-          <article class="collab-card"><div class="icon" aria-hidden="true">▦</div><h3>Universities &amp; institutions</h3><p>Explore a defined pilot, academic collaboration, data access, methodological review or research hosting.</p></article>
-          <article class="collab-card"><div class="icon" aria-hidden="true">◎</div><h3>NGOs &amp; community organizations</h3><p>Help identify a bounded public-interest question and the local evidence needed to investigate it.</p></article>
-          <article class="collab-card"><div class="icon" aria-hidden="true">↗</div><h3>Funders &amp; supporters</h3><p>Review a specific project scope, budget, outputs, governance and public-interest rationale.</p></article>
-          <article class="collab-card"><div class="icon" aria-hidden="true">文</div><h3>Writers &amp; translators</h3><p>Help make evidence-based research accessible across disciplines, languages and public audiences.</p></article>
-        </div>
-        <div class="hero-actions" style="margin-top:28px">
-          <a class="btn" href="mailto:mukesh.justicephysics@gmail.com?subject=JPN%20Research%20Collaboration">Contact JPN <span aria-hidden="true">↗</span></a>
-          <a class="btn secondary" href="https://www.linkedin.com/in/jpn%E2%80%94justice-physics-nalanda-virtual-academy-for-physics-based-civilization-501b5a69/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-        </div>
-        <p class="hero-note">When contacting JPN, please mention the project, your relevant experience and the specific collaboration you have in mind.</p>
-      </div>
-    </section>
-
-    <section id="knowledge">
-      <div class="wrap">
-        <div class="section-head knowledge-intro">
-          <div class="kicker">06 · Knowledge Library</div>
-          <h2>A growing library of knowledge across disciplines.</h2>
-          <p>We will organize JPN's research, principles, theories, concepts and models through a set of connected disciplinary interfaces. The library will help readers explore a subject within its field and follow its connections to other fields, research questions and real-world outcomes.</p>
-        </div>
-
-        <div class="callout" style="margin-bottom:22px">
-          <strong>How to read these groups:</strong> They are practical ways to organize knowledge—not hard boundaries in reality. A research question may connect several groups, and the same topic may be examined through different methods and perspectives.
-        </div>
-
-        <div class="discipline-grid">
-          <article class="discipline-card">
-            <div class="num">GROUP A · 6 INTERFACES</div>
-            <h3>Cosmic and physical interfaces</h3>
-            <p>Investigating fundamental physical reality.</p>
-            <ul>
-              <li>Physics</li>
-              <li>Chemistry</li>
-              <li>Astronomy, Astrophysics and Cosmology</li>
-              <li>Earth Sciences</li>
-              <li>Geology and Climate Science</li>
-              <li>Materials Science</li>
-            </ul>
+          <article class="card">
+            <span class="pill hypothesis">Book I · Research Proposition (v0.3)</span>
+            <h3>MOF: I→G — The Next 40 Years</h3>
+            <p>Could the next phase of civilization be shaped less by one invention—and more by how intelligence, energy, computation, and institutions connect across 2025–2065?</p>
+            <div class="card-footer">
+              <a class="btn" href="books/mof-next-40-years.html">Read Web Book →</a>
+              <a class="btn secondary" href="assets/pdfs/MOF_Next_40_Years_JPN_v03.pdf" target="_blank" rel="noopener">PDF ↓</a>
+            </div>
           </article>
 
-          <article class="discipline-card">
-            <div class="num">GROUP B · 8 INTERFACES</div>
-            <h3>Biological and human interfaces</h3>
-            <p>Investigating living systems and human beings.</p>
-            <ul>
-              <li>Biology</li>
-              <li>Ecology</li>
-              <li>Neuroscience</li>
-              <li>Cognitive Science</li>
-              <li>Psychology</li>
-              <li>Medicine and Health Sciences</li>
-              <li>Public Health</li>
-              <li>Human Mind and Consciousness Studies</li>
-            </ul>
+          <article class="card">
+            <span class="pill evidence">15-Point Briefing · Verified Data</span>
+            <h3>Trade Access &amp; Human Capital</h3>
+            <p>Examining headline trade announcements alongside 15 source-verified domestic indicators on R&amp;D, classrooms, coaching costs, wages, nutrition, and ration dependence.</p>
+            <div class="card-footer">
+              <a class="btn secondary" href="research-briefings/india-us-trade-deal-human-capital-briefing.html">Open Briefing ↗</a>
+              <a class="btn subtle" href="briefings/index.html">All Briefings →</a>
+            </div>
           </article>
 
-          <article class="discipline-card">
-            <div class="num">GROUP C · 12 INTERFACES</div>
-            <h3>Social and civilizational interfaces</h3>
-            <p>Investigating human relationships and collective organization.</p>
-            <ul>
-              <li>Social Science</li>
-              <li>Sociology</li>
-              <li>Anthropology</li>
-              <li>Economics</li>
-              <li>Political Science</li>
-              <li>Geopolitics and International Relations</li>
-              <li>Law</li>
-              <li>History</li>
-              <li>Linguistics</li>
-              <li>Education and Learning Sciences</li>
-              <li>Demography</li>
-              <li>Religious Studies</li>
-            </ul>
-          </article>
-
-          <article class="discipline-card">
-            <div class="num">GROUP D · 7 INTERFACES</div>
-            <h3>Formal, computational and systems interfaces</h3>
-            <p>Investigating structure, information, computation and relationships.</p>
-            <ul>
-              <li>Mathematics</li>
-              <li>Statistics and Probability</li>
-              <li>Computer Science</li>
-              <li>Information Science and Information Theory</li>
-              <li>Systems Science</li>
-              <li>Cybernetics and Control Theory</li>
-              <li>Complexity Science</li>
-            </ul>
-          </article>
-
-          <article class="discipline-card">
-            <div class="num">GROUP E · 7 INTERFACES</div>
-            <h3>Applied and capability interfaces</h3>
-            <p>Investigating how knowledge becomes practical capability.</p>
-            <ul>
-              <li>Engineering</li>
-              <li>Technology</li>
-              <li>Energy Systems</li>
-              <li>Agriculture and Food Systems</li>
-              <li>Operations Research</li>
-              <li>Management Science</li>
-              <li>Architecture and Urban Planning</li>
-            </ul>
+          <article class="card">
+            <span class="pill concept">Academic Desk · Protocol &amp; 3D</span>
+            <h3>HumanOS 2.0 &amp; 3D Explorer</h3>
+            <p>Inspect the underlying methodology (<code>v1.1</code>), the 8-question Dot decoding loop, and the interactive 3D model linking evolutionary streams to human outcomes.</p>
+            <div class="card-footer">
+              <a class="btn secondary" href="interactive-systems-explorer.html">3D Explorer ↗</a>
+              <a class="btn subtle" href="repository/index.html">Open Repository →</a>
+            </div>
           </article>
         </div>
 
-        <div class="section-head" style="margin-top:38px; margin-bottom:16px">
-          <h3>What the library will contain</h3>
-          <p>Each topic can grow into a traceable knowledge record, linked to its sources, related subjects and research history.</p>
+        <div class="bridge-strip">
+          <div>
+            <h3>Every discipline welcome. Every conclusion provisional.</h3>
+            <p>JPN never treats a hypothesis as an established law. Inspect our verification rules, download the open research protocol, or write to collaborate.</p>
+          </div>
+          <div class="nav-actions">
+            <a class="btn secondary" href="repository/index.html">How to Read JPN →</a>
+            <a class="btn secondary" href="repository/index.html#collaborate">Collaborate</a>
+          </div>
         </div>
-        <div class="knowledge-types">
-          <div class="knowledge-type"><strong>Research</strong><span>Questions, investigations and findings</span></div>
-          <div class="knowledge-type"><strong>Principles</strong><span>Core propositions and guiding rules</span></div>
-          <div class="knowledge-type"><strong>Theories &amp; models</strong><span>Explanations, structures and relationships</span></div>
-          <div class="knowledge-type"><strong>Concepts &amp; definitions</strong><span>Terms, meanings and distinctions</span></div>
-          <div class="knowledge-type"><strong>Evidence &amp; sources</strong><span>References, datasets and observations</span></div>
-          <div class="knowledge-type"><strong>Methods</strong><span>Analytical and validation approaches</span></div>
-          <div class="knowledge-type"><strong>Connections</strong><span>Links across disciplines and scales</span></div>
-          <div class="knowledge-type"><strong>Revision history</strong><span>Changes, challenges and open questions</span></div>
-        </div>
-
-        <p class="hero-note">This is the initial library structure. Individual knowledge records and discipline-specific collections will be added as they are researched, documented and reviewed.</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap footer-inner">
-      <div><strong style="color:var(--text)">JPN — Justice Physics, Nalanda</strong><br>Independent, open research initiative.</div>
-      <div>Research · Publications · Knowledge · Collaboration<br><a href="#briefings">Research Briefings</a> · <a href="#knowledge">Knowledge Library</a> · <a href="interactive-systems-explorer.html">3D Explorer</a> · <a href="docs/JPN_Justice_Physics_Nalanda_HumanOS_Research_Protocol_v1_1.docx" download>Research Protocol v1.1</a> · <a href="https://github.com/justicephysics/Nalanda" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:mukesh.justicephysics@gmail.com">Email</a></div>
+    <div class="wrap footer-grid">
+      <div><strong>JPN — Justice Physics, Nalanda</strong><br>Independent, open research sanctuary · Individual to Global.</div>
+      <div>
+        <a href="books/index.html">Books</a> ·
+        <a href="briefings/index.html">Briefings</a> ·
+        <a href="library/index.html">Knowledge Library</a> ·
+        <a href="programme/index.html">Academic Lab</a> ·
+        <a href="repository/index.html">Open Repo</a> ·
+        <a href="languages.html">Languages</a> ·
+        <a href="https://github.com/justicephysics/Nalanda" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="mailto:mukesh.justicephysics@gmail.com">Email</a>
+      </div>
       <div>© <span id="year"></span> JPN. Research conclusions remain open to review.</div>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      const toggle = document.getElementById('menuToggle');
-      const links = document.getElementById('navLinks');
-      toggle.addEventListener('click', function () {
-        const open = links.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.textContent = open ? 'Close' : 'Menu';
-      });
-      links.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          links.classList.remove('open');
-          toggle.setAttribute('aria-expanded', 'false');
-          toggle.textContent = 'Menu';
-        });
-      });
-      document.getElementById('year').textContent = new Date().getFullYear();
-    }());
-  </script>
-  <script>
-    (function () {
-      const root = document.documentElement;
-      const button = document.getElementById('themeToggle');
-      const label = document.getElementById('themeLabel');
-      const icon = document.getElementById('themeIcon');
-
-      function applyTheme(mode, save) {
-        const isDay = mode === 'day';
-        root.dataset.theme = isDay ? 'day' : 'night';
-        button.setAttribute('aria-pressed', String(isDay));
-        button.setAttribute('aria-label', isDay ? 'Switch to night mode' : 'Switch to day mode');
-        label.textContent = isDay ? 'Night' : 'Day';
-        icon.textContent = isDay ? '☾' : '☼';
-        if (save) {
-          try { localStorage.setItem('jpn-landing-theme', isDay ? 'day' : 'night'); } catch (_) {}
-        }
-      }
-
-      let saved = null;
-      try { saved = localStorage.getItem('jpn-landing-theme'); } catch (_) {}
-      applyTheme(saved === 'day' ? 'day' : 'night', false);
-      button.addEventListener('click', function () {
-        applyTheme(root.dataset.theme === 'day' ? 'night' : 'day', true);
-      });
-    }());
-  </script>
+  <script src="assets/js/nalanda-hub.js"></script>
 </body>
 </html>
