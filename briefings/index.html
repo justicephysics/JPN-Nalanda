@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Public Research Briefings — JPN Digital Hub</title>
+  <meta name="description" content="Easily observable, human-centric briefings and visual stories explaining real-world economic and social data without complex jargon.">
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jpn-hub-theme') || localStorage.getItem('jpn-landing-theme');
+        if (s === 'night') document.documentElement.setAttribute('data-theme', 'night');
+        var fs = parseInt(localStorage.getItem('jpn-hub-font-scale'), 10);
+        if ([90, 100, 115, 125, 140, 150].indexOf(fs) !== -1) document.documentElement.style.fontSize = fs + '%';
+      } catch (_) {}
+    }());
+  </script>
+  <link rel="stylesheet" href="../assets/css/nalanda-hub.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to briefings</a>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">JPN</span>
+        <span class="brand-text">
+          <span class="brand-name">JUSTICE PHYSICS, NALANDA</span>
+          <span class="brand-sub">Vertical 1 · Human-Centric Briefings</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="../books/index.html">Books</a>
+        <a href="index.html" class="active">Briefings</a>
+        <a href="../library/index.html">Knowledge Library</a>
+        <a href="../programme/index.html">Academic Lab</a>
+        <a href="../repository/index.html">Open Repo</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="font-control" role="group" aria-label="Adjust text size">
+          <button class="font-btn" id="fontDec" type="button" aria-label="Decrease text size">A−</button>
+          <button class="font-pct" id="fontReset" type="button" aria-label="Text size 100%, click to reset to 100%">100%</button>
+          <button class="font-btn" id="fontInc" type="button" aria-label="Increase text size">A+</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel" class="theme-label-text">Night Study</span></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Hub</a> / <span>Public Briefings</span></nav>
+        <span class="kicker-pill">Vertical 1 · 100% Human-Centric (U[H&amp;HU-C | OB]F)</span>
+        <h1>Research in depth. Explain simply.</h1>
+        <p>You should never need a PhD or a complex equation to understand why wages are tight, why headline percentages mislead, or what changes in everyday life.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sand-box">
+          <h4>Our Plain-Language Promise</h4>
+          <p>Every briefing here sticks to observable human reality and verified public data. If you ever want the deeper systems mechanics behind a topic, you can step into the Academic Wing with one click—never forced upon you while reading.</p>
+        </div>
+
+        <div class="grid-2" style="margin-top:24px;">
+          <article class="card">
+            <span class="pill evidence">15-Point Interactive Briefing</span>
+            <h3>Trade access meets domestic human-capital constraints</h3>
+            <p>Examines the India–US trade deal pillars alongside 15 source-verified domestic realities: R&amp;D spending, classroom capacity, coaching costs, skilling, wages, child nutrition, and ration dependence.</p>
+            <p style="margin-top:10px; font-size:0.84rem; color:var(--faint);">Sources: Economic Survey 2025–26 · MoSPI (PLFS/NNI) · NTA · ASER 2024 · NFHS-5 · DFPD/PIB</p>
+            <div class="card-footer">
+              <a class="btn" href="../research-briefings/india-us-trade-deal-human-capital-briefing.html">Open Interactive Briefing ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="pill evidence">Two G20 Visual Briefings</span>
+            <h3>Headline GDP growth vs. what reaches each person</h3>
+            <p>Contrasts 7% aggregate growth headlines against base size and actual nominal/PPP GDP per person across all 19 sovereign G20 economies—separating statistical momentum from household living standards.</p>
+            <p style="margin-top:10px; font-size:0.84rem; color:var(--faint);">Source: IMF World Economic Outlook (Oct 2026) · Note: GDP per capita ≠ median household income.</p>
+            <div class="card-footer">
+              <a class="btn" href="../research-briefings/g20-growth-vs-nominal-gdp-per-person.html">19-Country Infographic ↗</a>
+              <a class="btn secondary" href="../research-briefings/g20-nominal-vs-ppp-and-growth.html">Interactive Chart ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Everyday Visual Principle</div>
+          <h2>When a supply chain narrows, everyday life feels it first.</h2>
+          <p>A supply network with multiple producers and routes offers options if one link breaks. When bottlenecks shrink choices down to a narrow pipeline, households face shortages, higher costs, and fragility.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="paper-box">
+            <h4>Distributed Network (More Resilience)</h4>
+            <p>Multiple sources → multiple processors → multiple routes → broader market choice → steadier household access.</p>
+          </article>
+          <article class="paper-box">
+            <h4>Narrow, Bottlenecked Network (Higher Fragility)</h4>
+            <p>Few sources → single hub → single bottlenecked route → concentrated leverage → exposed households.</p>
+          </article>
+        </div>
+        <p style="font-size:0.86rem; color:var(--faint); margin-top:10px;">Conceptual teaching illustration—any real-world supply claim links directly to its dated empirical dataset.</p>
+
+        <div class="section-head" style="margin-top:38px;">
+          <h3>From investigation to public clarity</h3>
+          <p>Every public briefing traces back to an open record so readers can verify every claim themselves.</p>
+        </div>
+        <div class="flow-pills" aria-label="Publication workflow">
+          <span class="flow-pill highlight">01 · Investigate</span><span class="flow-arrow">→</span>
+          <span class="flow-pill">02 · Document Sources</span><span class="flow-arrow">→</span>
+          <span class="flow-pill">03 · Explain Simply</span><span class="flow-arrow">→</span>
+          <span class="flow-pill">04 · Publish Openly</span><span class="flow-arrow">→</span>
+          <span class="flow-pill">05 · Listen &amp; Revise</span>
+        </div>
+
+        <div class="bridge-strip">
+          <div>
+            <h3>Want the deeper equations or multi-scale models?</h3>
+            <p>Visit Vertical 2 (Academic &amp; Systems Lab) for the formal analytical tools behind JPN.</p>
+          </div>
+          <a class="btn secondary" href="../programme/index.html">Step into Academic Lab →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div><strong>JPN — Justice Physics, Nalanda</strong><br>Public Research Briefings Room.</div>
+      <div><a href="../index.html">Hub</a> · <a href="../books/index.html">Books</a> · <a href="../library/index.html">Library</a> · <a href="../programme/index.html">Academic Lab</a> · <a href="../repository/index.html">Open Repo</a></div>
+      <div>© <span id="year"></span> JPN.</div>
+    </div>
+  </footer>
+  <script src="../assets/js/nalanda-hub.js"></script>
+</body>
+</html>
