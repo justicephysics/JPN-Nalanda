@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academic Programme &amp; 3D Lab — JPN Digital Hub</title>
+  <meta name="description" content="JPN analytical framework Condition_n(t), 8-stage Dot research method, Three.js 3D Explorer, and Applied Projects.">
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jpn-hub-theme') || localStorage.getItem('jpn-landing-theme');
+        if (s === 'night') document.documentElement.setAttribute('data-theme', 'night');
+        var fs = parseInt(localStorage.getItem('jpn-hub-font-scale'), 10);
+        if ([90, 100, 115, 125, 140, 150].indexOf(fs) !== -1) document.documentElement.style.fontSize = fs + '%';
+      } catch (_) {}
+    }());
+  </script>
+  <link rel="stylesheet" href="../assets/css/nalanda-hub.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to programme</a>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">JPN</span>
+        <span class="brand-text">
+          <span class="brand-name">JUSTICE PHYSICS, NALANDA</span>
+          <span class="brand-sub">Vertical 2 · Academic Programme &amp; 3D Lab</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="../books/index.html">Books</a>
+        <a href="../briefings/index.html">Briefings</a>
+        <a href="../library/index.html">Knowledge Library</a>
+        <a href="index.html" class="active">Academic Lab</a>
+        <a href="../repository/index.html">Open Repo</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="font-control" role="group" aria-label="Adjust text size">
+          <button class="font-btn" id="fontDec" type="button" aria-label="Decrease text size">A−</button>
+          <button class="font-pct" id="fontReset" type="button" aria-label="Text size 100%, click to reset to 100%">100%</button>
+          <button class="font-btn" id="fontInc" type="button" aria-label="Increase text size">A+</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel" class="theme-label-text">Night Study</span></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Hub</a> / <span>Academic Lab &amp; Programme</span></nav>
+        <span class="kicker-pill">Vertical 2 · Systems Architecture (Medium to Complex)</span>
+        <h1>One connected investigation across scales.</h1>
+        <p>Where formal expressions, the 8-question Dot decoding method, the Three.js 3D Explorer, and applied real-world observatories live together cleanly.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sand-box">
+          <h4>Human Outcome Anchor (Why This Complexity Exists)</h4>
+          <p>Formal systems equations exist solely to diagnose structural bottlenecks, feedback delays, and unintended harm—never to obscure human reality. Every mechanism tested here must answer back to observable improvements in human life and capability.</p>
+        </div>
+
+        <div class="grid-2" style="margin-top:24px;">
+          <article class="card">
+            <span class="eyebrow">Unified Analytical Framework</span>
+            <h3>System Interaction Lens</h3>
+            <div class="equation-box">Conditionₙ(t) {<br>&nbsp;&nbsp;Interactionₙ[(M, E, S), (F<sub>intra</sub>, F<sub>cross</sub>, D, T)]<br>}</div>
+            <p>An organizing structure—not a universal physical law. Matter, Energy, Space, internal and cross-boundary feedback, distance, and time are investigated separately for each selected boundary.</p>
+            <div class="pill-row">
+              <span class="pill">Matter</span><span class="pill">Energy</span><span class="pill">Space</span>
+              <span class="pill">F<sub>intra</sub></span><span class="pill">F<sub>cross</sub></span>
+              <span class="pill">Distance</span><span class="pill">Time</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="eyebrow">Eight-Question Decoding Method</span>
+            <h3>How Every Dot Is Examined</h3>
+            <p>Every research entry point—from a wage gap to a cosmological hypothesis—passes through the same transparent sequence:</p>
+            <div class="stage-grid">
+              <div class="stage-item"><b>01 · DOT</b><span>What is it?</span></div>
+              <div class="stage-item"><b>02 · PROPERTIES</b><span>What does it possess?</span></div>
+              <div class="stage-item"><b>03 · CONDITION</b><span>Where &amp; when?</span></div>
+              <div class="stage-item"><b>04 · CONNECTION</b><span>What interacts?</span></div>
+              <div class="stage-item"><b>05 · MECHANISM</b><span>How does it work?</span></div>
+              <div class="stage-item"><b>06 · OUTCOME</b><span>What changes?</span></div>
+              <div class="stage-item"><b>07 · FEEDBACK</b><span>What changes next?</span></div>
+              <div class="stage-item"><b>08 · PROPOSAL</b><span>What improves it?</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="bridge-strip" style="background: var(--band); border-color: var(--band-border);">
+          <div>
+            <span class="eyebrow">Interactive Demonstrator 01 · Three.js</span>
+            <h3>3D Evolutionary Streams → Distributed Human Decision Network</h3>
+            <p>Rotate and inspect evolutionary streams, distributed decision nodes, M/E/S management, and feedback loops. Conceptual visualization only—not a validated causal simulation.</p>
+          </div>
+          <a class="btn" href="../interactive-systems-explorer.html">Open 3D Explorer ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="observatory" class="section section-soft">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Applied Research Projects</div>
+          <h2>Testing methods against real-world conditions</h2>
+          <p>Each applied project states its exact scope, public data inputs, limitations, and field-validation requirements.</p>
+        </div>
+
+        <article class="card">
+          <span class="pill concept">Digital-First · In Development</span>
+          <h3>Rural Systems &amp; Development Observatory</h3>
+          <p>A digital baseline connecting land, water, climate, agriculture, energy, infrastructure, markets, institutions, and human-development conditions using public datasets and geospatial analysis. Clearly marked as a baseline investigation—not a field-verified claim of transformation.</p>
+          <div class="pill-row">
+            <span class="pill">Open Datasets</span><span class="pill">Geospatial Analysis</span><span class="pill">Evidence Mapping</span>
+          </div>
+          <div class="card-footer">
+            <a class="btn secondary" href="https://github.com/justicephysics/Nalanda" target="_blank" rel="noopener">Project Repository ↗</a>
+          </div>
+        </article>
+
+        <div class="grid-3" style="margin-top:18px;">
+          <article class="card">
+            <span class="eyebrow">Future Area 01</span>
+            <h3>Human Cognition &amp; Interpretation</h3>
+            <p>How biological sensing, internal models, external feedback, and misinformation shape human judgment.</p>
+          </article>
+          <article class="card">
+            <span class="eyebrow">Future Area 02</span>
+            <h3>Institutional Feedback &amp; Inequality</h3>
+            <p>How interpretation reach (<code>IR</code>), feedback speed (<code>FS</code>), and correction capability (<code>CC</code>) govern equity.</p>
+          </article>
+          <article class="card">
+            <span class="eyebrow">Future Area 03</span>
+            <h3>Planetary Conditions &amp; Civilization</h3>
+            <p>Dependencies between Earth systems, resource conversion, technological scale, and human survival.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div><strong>JPN — Justice Physics, Nalanda</strong><br>Academic Programme &amp; 3D Lab.</div>
+      <div><a href="../index.html">Hub</a> · <a href="../books/index.html">Books</a> · <a href="../briefings/index.html">Briefings</a> · <a href="../library/index.html">Library</a> · <a href="../repository/index.html">Open Repo</a></div>
+      <div>© <span id="year"></span> JPN.</div>
+    </div>
+  </footer>
+  <script src="../assets/js/nalanda-hub.js"></script>
+</body>
+</html>
