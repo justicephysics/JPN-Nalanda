@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Repository &amp; Collaboration — JPN Digital Hub</title>
+  <meta name="description" content="Open research protocols, epistemic status standards, archive downloads, and collaboration pathways at Justice Physics, Nalanda.">
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jpn-hub-theme') || localStorage.getItem('jpn-landing-theme');
+        if (s === 'night') document.documentElement.setAttribute('data-theme', 'night');
+        var fs = parseInt(localStorage.getItem('jpn-hub-font-scale'), 10);
+        if ([90, 100, 115, 125, 140, 150].indexOf(fs) !== -1) document.documentElement.style.fontSize = fs + '%';
+      } catch (_) {}
+    }());
+  </script>
+  <link rel="stylesheet" href="../assets/css/nalanda-hub.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to repository</a>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">JPN</span>
+        <span class="brand-text">
+          <span class="brand-name">JUSTICE PHYSICS, NALANDA</span>
+          <span class="brand-sub">Open Repository · Standards · Collaboration</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="../books/index.html">Books</a>
+        <a href="../briefings/index.html">Briefings</a>
+        <a href="../library/index.html">Knowledge Library</a>
+        <a href="../programme/index.html">Academic Lab</a>
+        <a href="index.html" class="active">Open Repo</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="font-control" role="group" aria-label="Adjust text size">
+          <button class="font-btn" id="fontDec" type="button" aria-label="Decrease text size">A−</button>
+          <button class="font-pct" id="fontReset" type="button" aria-label="Text size 100%, click to reset to 100%">100%</button>
+          <button class="font-btn" id="fontInc" type="button" aria-label="Increase text size">A+</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel" class="theme-label-text">Night Study</span></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Hub</a> / <span>Open Repository &amp; Standards</span></nav>
+        <span class="kicker-pill">Open Science · Transparency &amp; Versioning</span>
+        <h1>Show how every conclusion was reached.</h1>
+        <p>JPN publishes the entire reasoning path—methods, source references, assumptions, negative findings, and revision records—never just a polished final slogan.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="grid-2">
+          <article class="card">
+            <span class="eyebrow">How to Read JPN Research</span>
+            <h3>Epistemic Status Discipline</h3>
+            <p>Every major claim carries an explicit status badge so readers never mistake a conjecture for validated science:</p>
+            <div class="pill-row">
+              <span class="pill evidence">Established Evidence</span>
+              <span class="pill">Observation</span>
+              <span class="pill concept">Working Concept</span>
+              <span class="pill hypothesis">Hypothesis</span>
+              <span class="pill open">Open Question</span>
+            </div>
+            <div class="callout" style="margin-bottom:0;"><strong>Research integrity:</strong> Never protect the framework from criticism. Protect the investigation from unsupported conclusions.</div>
+          </article>
+
+          <article class="card">
+            <span class="eyebrow">Downloads &amp; Source Archives</span>
+            <h3>Documents &amp; Code Repositories</h3>
+            <div style="display:grid; gap:10px; margin-top:8px;">
+              <div class="paper-box" style="margin:0; padding:14px 16px;">
+                <h4>JPN HumanOS 2.0 Research Protocol · v1.1</h4>
+                <p><a href="../docs/JPN_Justice_Physics_Nalanda_HumanOS_Research_Protocol_v1_1.docx" download>Download v1.1 (.docx) ↓</a> · <a href="../docs/archive/JPN_Justice_Physics_Nalanda_HumanOS_Research_Protocol_v1_0.docx" download>v1.0 Archive ↓</a></p>
+              </div>
+              <div class="paper-box" style="margin:0; padding:14px 16px;">
+                <h4>MOF: I→G — The Next 40 Years · v0.3</h4>
+                <p><a href="../books/mof-next-40-years.html">Read Interactive Edition →</a> · <a href="../assets/pdfs/MOF_Next_40_Years_JPN_v03.pdf" target="_blank" rel="noopener">PDF ↓</a></p>
+              </div>
+              <div class="paper-box" style="margin:0; padding:14px 16px;">
+                <h4>GitHub Source &amp; Multilingual Portal</h4>
+                <p><a href="https://github.com/justicephysics/Nalanda" target="_blank" rel="noopener">justicephysics/Nalanda ↗</a> · <a href="../languages.html">20+ Languages ↗</a></p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="collaborate" class="section section-soft">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Collaborate with JPN</div>
+          <h2>Bring a discipline. Challenge a link. Build openly.</h2>
+          <p>JPN welcomes scientists, engineers, educators, translators, community groups, and everyday observers who want to test, critique, or strengthen defined studies.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card"><h3>Researchers &amp; Academics</h3><p>Review mechanisms, disciplinary interfaces, competing explanations, and verification criteria.</p></article>
+          <article class="card"><h3>Technical Contributors</h3><p>Contribute GIS, data science, visualization, software, reproducibility, and AI-evaluation tools.</p></article>
+          <article class="card"><h3>Universities &amp; Institutions</h3><p>Co-host pilots, methodological reviews, open datasets, and cross-disciplinary research tracks.</p></article>
+          <article class="card"><h3>NGOs &amp; Community Groups</h3><p>Ground research in real local conditions and public-interest human outcomes.</p></article>
+          <article class="card"><h3>Funders &amp; Supporters</h3><p>Review bounded project scopes, governance transparency, and public-good milestones.</p></article>
+          <article class="card"><h3>Writers &amp; Translators</h3><p>Translate rigorous studies into clear Hindi, regional, and global languages without losing accuracy.</p></article>
+        </div>
+
+        <div class="hero-actions" style="margin-top:26px;">
+          <a class="btn" href="mailto:mukesh.justicephysics@gmail.com?subject=JPN%20Research%20Collaboration">Contact JPN via Email ↗</a>
+          <a class="btn secondary" href="https://www.linkedin.com/in/jpn%E2%80%94justice-physics-nalanda-virtual-academy-for-physics-based-civilization-501b5a69/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div><strong>JPN — Justice Physics, Nalanda</strong><br>Open Repository &amp; Collaboration.</div>
+      <div><a href="../index.html">Hub</a> · <a href="../books/index.html">Books</a> · <a href="../briefings/index.html">Briefings</a> · <a href="../library/index.html">Library</a> · <a href="../programme/index.html">Academic Lab</a></div>
+      <div>© <span id="year"></span> JPN.</div>
+    </div>
+  </footer>
+  <script src="../assets/js/nalanda-hub.js"></script>
+</body>
+</html>
