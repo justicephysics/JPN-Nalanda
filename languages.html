@@ -1,127 +1,183 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="warm">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google" content="notranslate">
-    <title>Languages – Justice Physics Nalanda</title>
-    <style>
-        body {
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            max-width: 700px;
-            margin: 2rem auto;
-            padding: 0 1.2rem;
-            background: #0B1A2F;
-            color: #fff;
-            /* Responsive font size: scales between 16px and 20px */
-            font-size: clamp(1rem, 2.5vw, 1.25rem);
-        }
-        h1 {
-            color: #7FDBFF;
-            font-size: clamp(1.6rem, 5vw, 2.2rem);
-            line-height: 1.2;
-        }
-        a {
-            color: #7FDBFF;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        .lang-section {
-            margin: 1.8rem 0;
-        }
-        .lang-section h2 {
-            border-bottom: 1px solid #7FDBFF;
-            padding-bottom: 0.25rem;
-            font-size: clamp(1.2rem, 3.5vw, 1.5rem);
-        }
-        ul {
-            list-style: none;
-            padding: 0;
-        }
-        li {
-            margin: 0.6rem 0;
-            line-height: 1.4;
-        }
-        .note {
-            font-size: 0.9rem;
-            color: #aaa;
-            margin-top: 2rem;
-        }
-        /* On very small screens, reduce the top margin a bit */
-        @media (max-width: 480px) {
-            body {
-                margin: 1rem auto;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Languages — JPN Digital Hub</title>
+  <meta name="description" content="Read Justice Physics, Nalanda in 22+ Indian, Asian, European, Middle Eastern, and African languages.">
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jpn-hub-theme') || localStorage.getItem('jpn-landing-theme');
+        if (s === 'night') document.documentElement.setAttribute('data-theme', 'night');
+        var fs = parseInt(localStorage.getItem('jpn-hub-font-scale'), 10);
+        if ([90, 100, 115, 125, 140, 150].indexOf(fs) !== -1) document.documentElement.style.fontSize = fs + '%';
+      } catch (_) {}
+    }());
+  </script>
+  <link rel="stylesheet" href="assets/css/nalanda-hub.css">
+  <style>
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .lang-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .lang-pill:hover {
+      border-color: var(--accent);
+      background: var(--band);
+      color: var(--accent-strong);
+      transform: translateY(-1px);
+    }
+    .lang-pill span.sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+  </style>
 </head>
 <body>
-    <h1>🌐 Languages – Justice Physics Nalanda in Every Tongue</h1>
-    <p><em>The Virtual Academy for HumanOS 2.0. Writing the code of a new civilisation — From scarcity to abundance.</em></p>
-    <p><em>Knowledge must flow without language barriers. Select a language below to read the entire campus in that language.</em></p>
+  <a class="skip" href="#main">Skip to languages</a>
 
-    <div class="lang-section">
-        <h2>Indian Languages</h2>
-        <ul>
-            <li><a href="#" onclick="openLang('hi')">हिन्दी (Hindi)</a></li>
-            <li><a href="#" onclick="openLang('bho')">भोजपुरी(Bhojpuri)</a></li>
-            <li><a href="#" onclick="openLang('mai')">मैथिली(Maithili)</a></li>
-            <li><a href="#" onclick="openLang('bn')">বাংলা (Bengali)</a></li>
-            <li><a href="#" onclick="openLang('te')">తెలుగు (Telugu)</a></li>
-            <li><a href="#" onclick="openLang('mr')">मराठी (Marathi)</a></li>
-            <li><a href="#" onclick="openLang('ta')">தமிழ் (Tamil)</a></li>
-            <li><a href="#" onclick="openLang('gu')">ગુજરાતી (Gujarati)</a></li>
-            <li><a href="#" onclick="openLang('kn')">ಕನ್ನಡ (Kannada)</a></li>
-            <li><a href="#" onclick="openLang('ml')">മലയാളം (Malayalam)</a></li>
-        </ul>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="JPN Justice Physics Nalanda home">
+        <span class="brand-mark">JPN</span>
+        <span class="brand-text">
+          <span class="brand-name">JUSTICE PHYSICS, NALANDA</span>
+          <span class="brand-sub">Multilingual Gateway · 22+ Languages</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="books/index.html">Books</a>
+        <a href="briefings/index.html">Briefings</a>
+        <a href="library/index.html">Knowledge Library</a>
+        <a href="programme/index.html">Academic Lab</a>
+        <a href="repository/index.html">Open Repo</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="font-control" role="group" aria-label="Adjust text size">
+          <button class="font-btn" id="fontDec" type="button" aria-label="Decrease text size">A−</button>
+          <button class="font-pct" id="fontReset" type="button" aria-label="Text size 100%, click to reset to 100%">100%</button>
+          <button class="font-btn" id="fontInc" type="button" aria-label="Increase text size">A+</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to Night Study mode">
+          <span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel" class="theme-label-text">Night Study</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
     </div>
+  </header>
 
-    <div class="lang-section">
-        <h2>Asian Languages</h2>
-        <ul>
-            <li><a href="#" onclick="openLang('zh-CN')">中文 (Chinese)</a></li>
-            <li><a href="#" onclick="openLang('ja')">日本語 (Japanese)</a></li>
-            <li><a href="#" onclick="openLang('ko')">한국어 (Korean)</a></li>
-        </ul>
+  <main id="main">
+    <section class="page-header">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Hub</a> / <span>Languages</span></nav>
+        <span class="kicker-pill">Justice Physics, Nalanda in Every Tongue</span>
+        <h1>Knowledge without language barriers.</h1>
+        <p>Select your preferred language below to read the Justice Physics, Nalanda digital sanctuary in a clean, fresh translation session—with no nested URLs and no confusion.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="grid-2">
+          <article class="card">
+            <span class="eyebrow">10 Languages</span>
+            <h3>Indian Languages</h3>
+            <p>Read the Hub across major Indian languages.</p>
+            <div class="lang-grid">
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=hi&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>हिन्दी</span><span class="sub">Hindi ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=bho&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>भोजपुरी</span><span class="sub">Bhojpuri ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=mai&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>मैथिली</span><span class="sub">Maithili ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=bn&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>বাংলা</span><span class="sub">Bengali ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=te&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>తెలుగు</span><span class="sub">Telugu ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=mr&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>मराठी</span><span class="sub">Marathi ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=ta&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>தமிழ்</span><span class="sub">Tamil ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=gu&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>ગુજરાતી</span><span class="sub">Gujarati ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=kn&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>ಕನ್ನಡ</span><span class="sub">Kannada ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=ml&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>മലയാളം</span><span class="sub">Malayalam ↗</span></a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="eyebrow">6 Languages</span>
+            <h3>European Languages</h3>
+            <p>Read the Hub in major European languages.</p>
+            <div class="lang-grid">
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=ru&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>Русский</span><span class="sub">Russian ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=de&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>Deutsch</span><span class="sub">German ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=fr&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>Français</span><span class="sub">French ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>Español</span><span class="sub">Spanish ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=pt&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>Português</span><span class="sub">Portuguese ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=it&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>Italiano</span><span class="sub">Italian ↗</span></a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="eyebrow">3 Languages</span>
+            <h3>Asian Languages</h3>
+            <p>East Asian language editions.</p>
+            <div class="lang-grid">
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=zh-CN&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>中文</span><span class="sub">Chinese ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=ja&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>日本語</span><span class="sub">Japanese ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=ko&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>한국어</span><span class="sub">Korean ↗</span></a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="eyebrow">3 Languages</span>
+            <h3>Middle Eastern &amp; African Languages</h3>
+            <p>Regional editions across West Asia and Africa.</p>
+            <div class="lang-grid">
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=ar&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>العربية</span><span class="sub">Arabic ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=fa&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>فارسی</span><span class="sub">Persian ↗</span></a>
+              <a class="lang-pill" href="https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=sw&_x_tr_hl=en-US&_x_tr_pto=wapp" target="_blank" rel="noopener"><span>Kiswahili</span><span class="sub">Swahili ↗</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="bridge-strip">
+          <div>
+            <h3>Original English Edition (Default)</h3>
+            <p>Each link above opens a clean translation session without nesting URLs. You can always return directly to the original English sanctuary.</p>
+          </div>
+          <a class="btn" href="index.html">← Return to English Hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div><strong>JPN — Justice Physics, Nalanda</strong><br>Multilingual Gateway · Individual to Global.</div>
+      <div>
+        <a href="index.html">Hub</a> ·
+        <a href="books/index.html">Books</a> ·
+        <a href="briefings/index.html">Briefings</a> ·
+        <a href="library/index.html">Knowledge Library</a> ·
+        <a href="programme/index.html">Academic Lab</a> ·
+        <a href="repository/index.html">Open Repo</a>
+      </div>
+      <div>© <span id="year"></span> JPN.</div>
     </div>
-
-    <div class="lang-section">
-        <h2>European Languages</h2>
-        <ul>
-            <li><a href="#" onclick="openLang('ru')">Русский (Russian)</a></li>
-            <li><a href="#" onclick="openLang('de')">Deutsch (German)</a></li>
-            <li><a href="#" onclick="openLang('fr')">Français (French)</a></li>
-            <li><a href="#" onclick="openLang('es')">Español (Spanish)</a></li>
-            <li><a href="#" onclick="openLang('pt')">Português (Portuguese)</a></li>
-            <li><a href="#" onclick="openLang('it')">Italiano (Italian)</a></li>
-        </ul>
-    </div>
-
-    <div class="lang-section">
-        <h2>Middle Eastern & African Languages</h2>
-        <ul>
-            <li><a href="#" onclick="openLang('ar')">العربية (Arabic)</a></li>
-            <li><a href="#" onclick="openLang('fa')">فارسی (Persian)</a></li>
-            <li><a href="#" onclick="openLang('sw')">Kiswahili (Swahili)</a></li>
-        </ul>
-    </div>
-
-    <div class="lang-section">
-        <h2>Original</h2>
-        <ul>
-            <li><a href="https://justicephysics.github.io/Nalanda/">English (Default)</a></li>
-        </ul>
-    </div>
-
-    <p class="note">✨ This page is not translated. Every link opens a fresh translation session. No nested URLs. No confusion.</p>
-
-    <script>
-        function openLang(langCode) {
-            const url = 'https://justicephysics-github-io.translate.goog/Nalanda/?_x_tr_sl=en&_x_tr_tl=' + langCode + '&_x_tr_hl=en-US&_x_tr_pto=wapp';
-            window.open(url, '_blank');
-        }
-    </script>
+  </footer>
+  <script src="assets/js/nalanda-hub.js"></script>
 </body>
 </html>
