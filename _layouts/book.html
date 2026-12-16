@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: "Book — JPN Digital Hub" }}</title>
+  <meta name="description" content="{{ page.description | default: 'A long-form monograph inside the Justice Physics, Nalanda digital reading sanctuary.' }}">
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jpn-hub-theme') || localStorage.getItem('jpn-landing-theme');
+        if (s === 'night') document.documentElement.setAttribute('data-theme', 'night');
+        var fs = parseInt(localStorage.getItem('jpn-hub-font-scale'), 10);
+        if ([90, 100, 115, 125, 140, 150].indexOf(fs) !== -1) document.documentElement.style.fontSize = fs + '%';
+      } catch (_) {}
+    }());
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/nalanda-hub.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to book</a>
+  <div class="read-progress" aria-hidden="true"><div class="read-progress-bar" id="readProgressBar"></div></div>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="{{ '/index.html' | relative_url }}">
+        <span class="brand-mark">JPN</span>
+        <span class="brand-text">
+          <span class="brand-name">JUSTICE PHYSICS, NALANDA</span>
+          <span class="brand-sub">Reading Room · Books &amp; Monographs</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="{{ '/books/index.html' | relative_url }}" class="active">Books</a>
+        <a href="{{ '/briefings/index.html' | relative_url }}">Briefings</a>
+        <a href="{{ '/library/index.html' | relative_url }}">Knowledge Library</a>
+        <a href="{{ '/programme/index.html' | relative_url }}">Academic Lab</a>
+        <a href="{{ '/repository/index.html' | relative_url }}">Open Repo</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="font-control" role="group" aria-label="Adjust text size">
+          <button class="font-btn" id="fontDec" type="button" aria-label="Decrease text size">A−</button>
+          <button class="font-pct" id="fontReset" type="button" aria-label="Text size 100%, click to reset to 100%">100%</button>
+          <button class="font-btn" id="fontInc" type="button" aria-label="Increase text size">A+</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel" class="theme-label-text">Night Study</span></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="book-wrap book-body">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ '/index.html' | relative_url }}">Hub</a> / <a href="{{ '/books/index.html' | relative_url }}">Books</a> / <span>{{ page.title }}</span>
+    </nav>
+    <header class="book-header">
+      <span class="kicker-pill">{{ page.kicker | default: "JPN Monograph" }}</span>
+      <h1>{{ page.title }}</h1>
+      {% if page.subtitle %}<p class="book-subtitle">{{ page.subtitle }}</p>{% endif %}
+      <div class="book-meta-bar">
+        {% if page.version %}<span>Version {{ page.version }}</span>{% endif %}
+        {% if page.date_label %}<span>{{ page.date_label }}</span>{% endif %}
+        {% if page.status %}<span class="pill hypothesis">{{ page.status }}</span>{% endif %}
+      </div>
+    </header>
+    {{ content }}
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div><strong>JPN — Justice Physics, Nalanda</strong><br>Reading Room · Warm Study Edition.</div>
+      <div><a href="{{ '/books/index.html' | relative_url }}">All Books</a> · <a href="{{ '/index.html' | relative_url }}">Return to Hub</a></div>
+      <div>© <span id="year"></span> JPN.</div>
+    </div>
+  </footer>
+  <script src="{{ '/assets/js/nalanda-hub.js' | relative_url }}"></script>
+</body>
+</html>
