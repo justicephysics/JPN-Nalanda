@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="warm">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -129,12 +129,31 @@
       .bar-track{background:#eee}
     }
   </style>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('jpn-hub-theme') || localStorage.getItem('jpn-landing-theme');
+        if (s === 'night') document.documentElement.setAttribute('data-theme', 'night');
+        var fs = parseInt(localStorage.getItem('jpn-hub-font-scale'), 10);
+        if ([90, 100, 115, 125, 140, 150].indexOf(fs) !== -1) document.documentElement.style.fontSize = fs + '%';
+      } catch (_) {}
+    }());
+  </script>
+  <link rel="stylesheet" href="../assets/css/briefings-theme.css">
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="../">JPN — JUSTICE PHYSICS, NALANDA</a>
-      <a class="back" href="../#briefings">← Research Briefings</a>
+      <a class="brand" href="../index.html">JPN — JUSTICE PHYSICS, NALANDA</a>
+      <div class="nav-right">
+        <a class="back" href="../briefings/index.html">← Research Briefings</a>
+        <div class="font-control" role="group" aria-label="Adjust text size">
+          <button class="font-btn" id="fontDec" type="button" aria-label="Decrease text size">A−</button>
+          <button class="font-pct" id="fontReset" type="button" aria-label="Text size 100%, click to reset to 100%">100%</button>
+          <button class="font-btn" id="fontInc" type="button" aria-label="Increase text size">A+</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to Night Study mode"><span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel" class="theme-label-text">Night Study</span></button>
+      </div>
     </div>
   </header>
 
@@ -791,5 +810,6 @@
       });
     })();
   </script>
+  <script src="../assets/js/nalanda-hub.js"></script>
 </body>
 </html>
