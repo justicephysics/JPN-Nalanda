@@ -23,7 +23,8 @@
 
   let initial = 'warm';
   try {
-    const saved = localStorage.getItem('jpn-hub-theme') || localStorage.getItem('jpn-landing-theme');
+    const paramTheme = new URLSearchParams(window.location.search).get('theme');
+    const saved = paramTheme || localStorage.getItem('jpn-hub-theme') || localStorage.getItem('jpn-landing-theme');
     if (saved === 'night') initial = 'night';
   } catch (_) {}
   applyTheme(initial, false);
