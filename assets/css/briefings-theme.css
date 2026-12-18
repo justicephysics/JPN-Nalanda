@@ -1,0 +1,145 @@
+/* Shared Warm Study / Night Study bridge for JPN Research Briefings */
+html { font-size: 100%; }
+body { font-size: 1rem; }
+h1, h2, h3, h4 { color: var(--text); }
+
+/* Hub-synced topbar controls inside briefings */
+header .nav,
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-height: 64px; }
+.nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.font-control {
+  display: inline-flex; align-items: center;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--panel); overflow: hidden;
+}
+.font-btn, .font-pct {
+  border: 0; background: transparent; color: var(--text);
+  font: 650 12.5px/1 Inter, ui-sans-serif, system-ui, sans-serif; padding: 7px 9px; cursor: pointer;
+}
+.font-btn:hover, .font-pct:hover { background: rgba(154, 102, 17, 0.14); color: var(--gold); }
+.font-btn:disabled { opacity: 0.4; cursor: not-allowed; background: transparent; }
+.font-pct {
+  border-inline: 1px solid var(--line); color: var(--muted);
+  min-width: 46px; text-align: center; font-variant-numeric: tabular-nums;
+}
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--panel);
+  color: var(--text); font: 600 13px/1 Inter, ui-sans-serif, system-ui, sans-serif; cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--gold); }
+
+/* Warm Study (Day) Theme synced with Hub */
+:root[data-theme="warm"] {
+  color-scheme: light;
+  --bg: #f7f3ea;
+  --bg2: #efe8d8;
+  --panel: #ffffff;
+  --panel2: #fbf8f1;
+  --panel-open: #fffdf7;
+  --text: #222a35;
+  --muted: #525d6b;
+  --faint: #6e7885;
+  --line: #ded6c4;
+  --gold: #9a6611;
+  --blue: #165d83;
+  --bar: #2b6e91;
+  --country: #222a35;
+  --number: #222a35;
+  --highlight-ink: #7d5008;
+  --track: rgba(34, 42, 53, 0.08);
+  --alert: #9b3d4b;
+  --negative: #9b3d4b;
+  --zero: rgba(34, 42, 53, 0.42);
+  --dek: #435060;
+  --story-copy: #2f3845;
+}
+
+:root[data-theme="warm"] header {
+  background: rgba(247, 243, 234, 0.94);
+  border-bottom: 1px solid #ded6c4;
+}
+:root[data-theme="warm"] .kpi.gold {
+  background: #f4e6c2;
+  border-color: #e3cc92;
+}
+:root[data-theme="warm"] .detail-box {
+  background: #fbf8f1;
+  border-color: #ded6c4;
+}
+:root[data-theme="warm"] .stat-pill {
+  background: rgba(22, 93, 131, 0.1);
+  border-color: rgba(22, 93, 131, 0.28);
+  color: #165d83;
+}
+:root[data-theme="warm"] .stat-pill.gold {
+  background: #f4e6c2;
+  border-color: #e3cc92;
+  color: #7d5008;
+}
+:root[data-theme="warm"] .stat-pill.alert {
+  background: rgba(155, 61, 75, 0.1);
+  border-color: rgba(155, 61, 75, 0.34);
+  color: #8c2d3b;
+}
+:root[data-theme="warm"] .point-num {
+  background: #f4e6c2;
+  border-color: #e3cc92;
+  color: #7d5008;
+}
+:root[data-theme="warm"] .point-card.is-open {
+  border-color: #c89d47;
+}
+:root[data-theme="warm"] .filter-btn[aria-pressed="true"],
+:root[data-theme="warm"] .presentation-switch a[aria-current="page"],
+:root[data-theme="warm"] .presentation-switch a:hover {
+  background: #f4e6c2;
+  border-color: #9a6611;
+  color: #7d5008;
+}
+:root[data-theme="warm"] .detail-btn {
+  background: #fbf8f1;
+  border-color: #c8bda6;
+  color: #7d5008;
+}
+:root[data-theme="warm"] .detail-btn:hover {
+  background: #f4e6c2;
+  border-color: #9a6611;
+}
+:root[data-theme="warm"] .detail-btn[aria-expanded="true"] {
+  background: #9a6611;
+  color: #ffffff;
+  border-color: #9a6611;
+}
+:root[data-theme="warm"] .story {
+  background: linear-gradient(110deg, #f4e6c2 0%, #fbf8f1 100%);
+  border-color: #e3cc92;
+}
+
+/* Interactive Chart & Table (g20-nominal-vs-ppp-and-growth.html) */
+:root[data-theme="warm"] .intro { color: #435060; }
+:root[data-theme="warm"] .gridline { stroke: rgba(34, 42, 53, 0.11); }
+:root[data-theme="warm"] .refline { stroke: rgba(154, 102, 17, 0.48); }
+:root[data-theme="warm"] .axisline { stroke: rgba(34, 42, 53, 0.38); }
+:root[data-theme="warm"] .quadrant-label { fill: rgba(154, 102, 17, 0.82); }
+:root[data-theme="warm"] .point { stroke: #ffffff; }
+:root[data-theme="warm"] .point:hover,
+:root[data-theme="warm"] .point:focus,
+:root[data-theme="warm"] .point.india { stroke: #222a35; }
+:root[data-theme="warm"] .annotation { fill: #7d5008; }
+:root[data-theme="warm"] .anchor-label { fill: #3f4b59; }
+:root[data-theme="warm"] .tooltip {
+  background: #ffffff;
+  border-color: #9a6611;
+  color: #222a35;
+  box-shadow: 0 8px 24px rgba(34, 42, 53, 0.16);
+}
+:root[data-theme="warm"] td { color: #222a35; }
+
+@media (max-width: 640px) {
+  .theme-label-text { display: none; }
+  .font-btn, .font-pct { padding: 6px 7px; font-size: 11.5px; }
+  .font-pct { min-width: 40px; }
+  .theme-toggle { padding: 6px 9px; font-size: 12px; }
+}
