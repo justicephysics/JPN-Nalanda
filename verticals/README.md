@@ -82,3 +82,8 @@ Existing Books, Briefings, Knowledge Library, Academic Lab, Open Repository, lan
 ## 8. Future extension rule
 
 New pages and modules should be added under the responsible vertical, retain the common navigation and design system, and identify their owner, language, status, and relationship to source material. Existing approved material should be migrated only through a separately reviewed change.
+
+
+## 9. Shared visual design charter
+
+All five vertical landing pages inherit the JPN ecosystem colour system from [DESIGN_SYSTEM.md](../DESIGN_SYSTEM.md) and the canonical tokens in `assets/css/jpn-design-tokens.css`. Do not create vertical-specific colour palettes. Layout and component treatments may vary while semantic colour roles remain shared.
