@@ -20,6 +20,10 @@
   --blue-soft: rgba(22, 93, 131, 0.1);
   --green: #256f4b;
   --green-soft: rgba(37, 111, 75, 0.1);
+  --sage: #71877b;
+  --sage-surface: #f0f3ef;
+  --sage-line: #d5ded6;
+  --sage-soft: rgba(113, 135, 123, 0.12);
   --rose: #9b3d4b;
   --rose-soft: rgba(155, 61, 75, 0.1);
   --topbar-bg: rgba(247, 243, 234, 0.92);
@@ -55,6 +59,10 @@
   --blue-soft: rgba(145, 201, 223, 0.14);
   --green: #8bc6a2;
   --green-soft: rgba(139, 198, 162, 0.14);
+  --sage: #a8c1b0;
+  --sage-surface: #172a2a;
+  --sage-line: rgba(168, 193, 176, 0.28);
+  --sage-soft: rgba(168, 193, 176, 0.14);
   --rose: #e39aa5;
   --rose-soft: rgba(227, 154, 165, 0.14);
   --topbar-bg: rgba(11, 20, 33, 0.9);
@@ -248,6 +256,20 @@ h1, h2, h3, h4 {
 .card h3 { font-size: 1.24rem; margin: 10px 0 8px; }
 .card p { color: var(--muted); font-size: 0.95rem; margin: 0; }
 .card-footer { margin-top: auto; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* Supporting sage palette for research- and academy-facing cards.
+   The warm cream / navy / gold palette remains the primary JPN identity. */
+.card.academic-card {
+  background: var(--sage-surface);
+  border-color: var(--sage-line);
+  border-top: 3px solid var(--sage);
+}
+.card.academic-card .pill.concept {
+  background: var(--sage-soft);
+  border-color: var(--sage-line);
+  color: var(--sage);
+}
+.card.academic-card h3 { color: var(--text); }
 
 .vertical-card {
   background: var(--surface); border: 1px solid var(--line);
