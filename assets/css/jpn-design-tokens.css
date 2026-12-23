@@ -1,0 +1,73 @@
+/* JPN Unified Visual Design Tokens
+ * Version: 1.0
+ * Shared contract for justicephysics/Nalanda and justicephysics/JPN-Research-Lab.
+ * Keep this file functionally identical in both repositories.
+ */
+:root,
+:root[data-theme="warm"],
+:root[data-theme="day"] {
+  color-scheme: light;
+  --jpn-bg: #f7f3ea;
+  --jpn-bg-soft: #efe8d8;
+  --jpn-surface: #ffffff;
+  --jpn-surface-soft: #fbf8f1;
+  --jpn-research-surface: #f0f3ef;
+  --jpn-research-soft: #e9eeea;
+  --jpn-text: #222a35;
+  --jpn-text-muted: #525d6b;
+  --jpn-text-faint: #6e7885;
+  --jpn-accent: #9a6611;
+  --jpn-accent-hover: #7d5008;
+  --jpn-accent-contrast: #ffffff;
+  --jpn-accent-soft: rgba(154, 102, 17, 0.10);
+  --jpn-accent-line: #e3cc92;
+  --jpn-link: #165d83;
+  --jpn-link-soft: rgba(22, 93, 131, 0.10);
+  --jpn-sage: #71877b;
+  --jpn-sage-line: #d5ded6;
+  --jpn-sage-soft: rgba(113, 135, 123, 0.12);
+  --jpn-success: #256f4b;
+  --jpn-success-soft: rgba(37, 111, 75, 0.10);
+  --jpn-warning: #8a641d;
+  --jpn-warning-soft: rgba(138, 100, 29, 0.10);
+  --jpn-danger: #9b3d4b;
+  --jpn-danger-soft: rgba(155, 61, 75, 0.10);
+  --jpn-line: #ded6c4;
+  --jpn-line-strong: #c8bda6;
+  --jpn-topbar: rgba(247, 243, 234, 0.92);
+  --jpn-shadow: 0 12px 34px rgba(45, 36, 18, 0.06);
+  --jpn-shadow-soft: 0 4px 16px rgba(45, 36, 18, 0.04);
+}
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --jpn-bg: #0b1421;
+  --jpn-bg-soft: #101d2d;
+  --jpn-surface: #142337;
+  --jpn-surface-soft: #182a40;
+  --jpn-research-surface: #172a2a;
+  --jpn-research-soft: #1c3330;
+  --jpn-text: #f1f4f8;
+  --jpn-text-muted: #b6c2cf;
+  --jpn-text-faint: #8796a8;
+  --jpn-accent: #d5b16d;
+  --jpn-accent-hover: #ebd09b;
+  --jpn-accent-contrast: #0b1421;
+  --jpn-accent-soft: rgba(213, 177, 109, 0.14);
+  --jpn-accent-line: rgba(213, 177, 109, 0.34);
+  --jpn-link: #91c9df;
+  --jpn-link-soft: rgba(145, 201, 223, 0.14);
+  --jpn-sage: #a8c1b0;
+  --jpn-sage-line: rgba(168, 193, 176, 0.28);
+  --jpn-sage-soft: rgba(168, 193, 176, 0.14);
+  --jpn-success: #8bc6a2;
+  --jpn-success-soft: rgba(139, 198, 162, 0.14);
+  --jpn-warning: #d5b16d;
+  --jpn-warning-soft: rgba(213, 177, 109, 0.14);
+  --jpn-danger: #e39aa5;
+  --jpn-danger-soft: rgba(227, 154, 165, 0.14);
+  --jpn-line: rgba(188, 205, 222, 0.18);
+  --jpn-line-strong: rgba(188, 205, 222, 0.32);
+  --jpn-topbar: rgba(11, 20, 33, 0.90);
+  --jpn-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
+  --jpn-shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
