@@ -1,32 +1,28 @@
 <!doctype html>
-<html lang="en" data-theme="warm">
+<html lang="en" data-theme="day">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f3ea">
-  <title>JPN — Justice Physics, Nalanda | Five-Vertical Architecture</title>
-  <meta name="description" content="Justice Physics, Nalanda (JPN) connects five complementary verticals: Humanity Framework, Research, न्याय भौतिक नालंदा, JPN-Technology, and JPN Media & Communication.">
+  <meta name="theme-color" content="#f3f1eb">
+  <meta name="description" content="JPN Research Lab — the research architecture of Justice Physics, Nalanda. Explore its master architecture, three workspaces, shared methods, governance, and deployment path.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="JPN — Justice Physics, Nalanda">
-  <meta property="og:description" content="Choose one room, one book, or one study at a time—without confusion or pressure.">
-  <meta property="og:url" content="https://justicephysics.github.io/Nalanda/">
+  <meta property="og:title" content="JPN Research Lab — Justice Physics, Nalanda">
+  <meta property="og:description" content="A traceable research architecture connecting source management, investigation, validation, production, and delivery.">
+  <meta property="og:url" content="https://justicephysics.github.io/JPN-Research-Lab/">
+  <title>JPN Research Lab — Justice Physics, Nalanda</title>
   <script>
     (function () {
-      try {
-        var s = localStorage.getItem('jpn-hub-theme') || localStorage.getItem('jpn-landing-theme');
-        if (s === 'night') document.documentElement.setAttribute('data-theme', 'night');
-        var fs = parseInt(localStorage.getItem('jpn-hub-font-scale'), 10);
-        if ([90, 100, 115, 125, 140, 150].indexOf(fs) !== -1) document.documentElement.style.fontSize = fs + '%';
-      } catch (_) {}
+      try { if (localStorage.getItem("jpn-rl-theme") === "night") document.documentElement.setAttribute("data-theme", "night"); }
+      catch (_) {}
     }());
   </script>
-  <link rel="stylesheet" href="assets/css/nalanda-hub.css">
+  <link rel="stylesheet" href="assets/css/jpn-rl.css">
+  <script src="assets/js/jpn-rl.js" defer></script>
 
-  <!-- Scoped styles for JPN Interactive Campus Landing Hero (zero conflict with nalanda-hub.css) -->
+  <!-- Scoped styles for JPN Interactive Campus Landing Hero (zero conflict with jpn-rl.css) -->
   <style>
     .jpn-ex-hero {
       --ex-bg: #12100e;
-      --ex-panel: rgba(20, 17, 14, 0.92);
       --ex-border: rgba(212, 175, 90, 0.36);
       --ex-border-strong: rgba(212, 175, 90, 0.78);
       --ex-gold: #d8b464;
@@ -37,7 +33,7 @@
       width: 100%;
       height: 100vh;
       min-height: 560px;
-            background: var(--ex-bg);
+      background: var(--ex-bg);
       color: var(--ex-text);
       font-family: "Noto Sans Devanagari", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
       display: flex;
@@ -154,7 +150,6 @@
       color: #120e09;
     }
 
-    /* Stage container */
     .jpn-ex-stage {
       position: relative;
       flex: 1;
@@ -307,6 +302,7 @@
       min-height: 0;
       overflow: hidden;
       background: #0d0b09;
+      cursor: default;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -314,12 +310,10 @@
     }
 
     .jpn-ex-frame img {
-      width: 100%;
-      height: 100%;
+      width: auto;
+      height: auto;
       max-width: 100%;
       max-height: 100%;
-      object-fit: contain;
-      object-position: center center;
       display: block;
       opacity: 1;
       filter: drop-shadow(0 24px 60px rgba(0, 0, 0, 0.75));
@@ -336,13 +330,6 @@
       filter: brightness(0.72) drop-shadow(0 12px 30px rgba(0, 0, 0, 0.9));
     }
 
-    .jpn-ex-cap-text {
-      transition: opacity 0.48s ease;
-    }
-    .jpn-ex-cap-text.jpn-fading {
-      opacity: 0;
-    }
-
     .jpn-ex-caption {
       position: relative;
       flex: 0 0 auto;
@@ -356,7 +343,12 @@
       border-top: 1px solid rgba(216, 180, 100, 0.28);
     }
 
-    .jpn-ex-cap-text { min-width: 0; }
+    .jpn-ex-cap-text {
+      min-width: 0;
+      transition: opacity 0.48s ease;
+    }
+    .jpn-ex-cap-text.jpn-fading { opacity: 0; }
+
     .jpn-ex-cap-title {
       font-size: 14px;
       font-weight: 700;
@@ -401,8 +393,8 @@
       background: rgba(216, 180, 100, 0.25);
       transform: translateY(-50%) scale(1.08);
     }
-    .jpn-ex-arrow.prev { left: 14px; }
-    .jpn-ex-arrow.next { right: 14px; }
+    .jpn-ex-arrow.prev { left: 14px; bottom: 72px; top: auto; transform: none; }
+    .jpn-ex-arrow.next { right: 14px; bottom: 72px; top: auto; transform: none; }
 
     /* Bilingual Bottom Navigator (Hindi TOP, English BELOW) */
     .jpn-ex-footer {
@@ -443,17 +435,8 @@
       transition: all 0.2s ease;
     }
 
-    .jpn-ex-pill .hi {
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .jpn-ex-pill .en {
-      font-size: 9.5px;
-      font-weight: 500;
-      color: var(--ex-gold-bright);
-      margin-top: 2px;
-    }
+    .jpn-ex-pill .hi { font-size: 12px; font-weight: 700; }
+    .jpn-ex-pill .en { font-size: 9.5px; font-weight: 500; color: var(--ex-gold-bright); margin-top: 2px; }
 
     .jpn-ex-pill:hover:not(.active) {
       border-color: var(--ex-gold);
@@ -487,18 +470,19 @@
     /* Holographic Virtual Screen Node & Overlay (inspired by virtual screen.jpeg) */
     .jpn-vs-node {
       position: absolute;
-      top: 14px;
-      right: 16px;
-      z-index: 12;
-      width: 96px;
-      height: 96px;
+      top: 50%;
+      right: clamp(14px, 2.6vw, 38px);
+      transform: translateY(-50%);
+      z-index: 22;
+      width: clamp(128px, 12.5vw, 184px);
+      height: clamp(128px, 12.5vw, 184px);
       padding: 0;
       border-radius: 50%;
-      border: 2px solid rgba(103, 232, 249, 0.85);
+      border: 2.5px solid rgba(103, 232, 249, 0.9);
       background: #06121b;
       overflow: hidden;
       cursor: pointer;
-      box-shadow: 0 0 22px rgba(34, 211, 238, 0.55), 0 8px 26px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.6), 0 10px 30px rgba(0, 0, 0, 0.72);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
 
@@ -507,13 +491,15 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      cursor: pointer;
+      pointer-events: none;
       transition: transform 0.45s ease;
     }
 
     .jpn-vs-node:hover {
-      transform: scale(1.1);
+      transform: translateY(-50%) scale(1.08);
       border-color: #ecfeff;
-      box-shadow: 0 0 36px rgba(56, 217, 245, 0.88), 0 10px 30px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 0 42px rgba(56, 217, 245, 0.92), 0 12px 34px rgba(0, 0, 0, 0.78);
     }
 
     .jpn-vs-node:hover img {
@@ -689,64 +675,64 @@
     }
 
     @media (max-width: 720px) {
-      .jpn-vs-node { top: 10px; right: 10px; width: 68px; height: 68px; }
+      .jpn-vs-node { top: 12px; right: 10px; transform: none; width: 84px; height: 84px; } .jpn-vs-node:hover { transform: scale(1.06); }
       .jpn-vs-screen { padding: 16px 16px 14px; }
     }
 
   </style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-  <!-- NEW: Interactive JPN Nalanda Campus Hero (Opens on Gate 01 — Humanity Framework) -->
-  <section class="jpn-ex-hero" id="jpnCampusHero" aria-label="JPN न्याय भौतिकी, नालंदा कैंपस प्रवेश">
-    <div class="jpn-ex-topbar">
-      <div class="jpn-ex-brand">
-        <div class="jpn-ex-crest">JPN</div>
-        <div>
-          <div class="jpn-ex-brand-hi">JPN - न्याय भौतिकी, नालंदा</div>
-          <div class="jpn-ex-brand-en">Humanity Framework (Gate 01) · Five-Vertical Campus</div>
-        </div>
+<!-- NEW: Interactive JPN Nalanda Campus Hero (Opens on Gate 02 — Research) -->
+<section class="jpn-ex-hero" id="jpnCampusHero" aria-label="JPN न्याय भौतिकी, नालंदा — अनुसंधान द्वार">
+  <div class="jpn-ex-topbar">
+    <div class="jpn-ex-brand">
+      <div class="jpn-ex-crest">JPN</div>
+      <div>
+        <div class="jpn-ex-brand-hi">JPN - न्याय भौतिकी, नालंदा</div>
+        <div class="jpn-ex-brand-en">Research Lab (Gate 02) · Five-Vertical Campus</div>
       </div>
-      <div class="jpn-ex-actions">
-        <button class="jpn-ex-btn active jpn-ex-hide-sm" id="jpnTiltBtn" type="button" title="कर्सर से 3D झुकाव चालू/बंद करें">3D झुकाव</button>
-        <button class="jpn-ex-btn jpn-ex-hide-sm" id="jpnZoomOutBtn" type="button" title="एरियल मैप ज़ूम आउट">−</button>
-        <button class="jpn-ex-btn jpn-ex-hide-sm" id="jpnZoomInBtn" type="button" title="एरियल मैप ज़ूम इन">+</button>
-        <a class="jpn-ex-btn enter" href="#jpnSiteStart">अंदर प्रवेश करें / Enter ↓</a>
+    </div>
+    <div class="jpn-ex-actions">
+      <button class="jpn-ex-btn active jpn-ex-hide-sm" id="jpnTiltBtn" type="button" title="कर्सर से 3D झुकाव चालू/बंद करें">3D झुकाव</button>
+      <button class="jpn-ex-btn jpn-ex-hide-sm" id="jpnZoomOutBtn" type="button" title="एरियल मैप ज़ूम आउट">−</button>
+      <button class="jpn-ex-btn jpn-ex-hide-sm" id="jpnZoomInBtn" type="button" title="एरियल मैप ज़ूम इन">+</button>
+      <a class="jpn-ex-btn enter" href="#jpnSiteStart">अंदर प्रवेश करें / Enter ↓</a>
+    </div>
+  </div>
+
+  <div class="jpn-ex-stage">
+    <!-- 0: Interactive Aerial Master Map -->
+    <div class="jpn-ex-aerial" id="jpnAerialStage">
+      <div class="jpn-ex-tilt" id="jpnTiltLayer">
+        <div class="jpn-ex-camera" id="jpnMapCamera">
+          <img class="jpn-ex-map-img" id="jpnMapImg" src="assets/gates/aerial-map.jpg" alt="JPN न्याय भौतिकी, नालंदा — 16:9 एरियल मास्टर मैप">
+        </div>
       </div>
     </div>
 
-    <div class="jpn-ex-stage">
-      <!-- 0: Interactive Aerial Master Map -->
-      <div class="jpn-ex-aerial" id="jpnAerialStage">
-        <div class="jpn-ex-tilt" id="jpnTiltLayer">
-          <div class="jpn-ex-camera" id="jpnMapCamera">
-            <img class="jpn-ex-map-img" id="jpnMapImg" src="assets/gates/aerial-map.jpg" alt="JPN न्याय भौतिकी, नालंदा — 16:9 एरियल मास्टर मैप">
-          </div>
-        </div>
-      </div>
-
-      <!-- 1–5: Original Front View Showcase -->
-      <div class="jpn-ex-gateview active" id="jpnGateStage">
-        <button class="jpn-ex-arrow prev" id="jpnPrevBtn" type="button" aria-label="पिछला द्वार">‹</button>
-        <div class="jpn-ex-frame">
+    <!-- 1–5: Original Front View Showcase -->
+    <div class="jpn-ex-gateview active" id="jpnGateStage">
+      <button class="jpn-ex-arrow prev" id="jpnPrevBtn" type="button" aria-label="पिछला द्वार">‹</button>
+      <div class="jpn-ex-frame">
       <button class="jpn-vs-node" id="jpnVsOpenBtn" type="button" title="वर्चुअल प्रवेश / Virtual Entry" aria-label="वर्चुअल प्रवेश — Virtual Entry">
         <img src="assets/gates/virtual-entry.jpg" alt="वर्चुअल प्रवेश · Virtual Entry" />
       </button>
-          <img id="jpnGateImg" src="assets/gates/gate-01.jpg" alt="Gate 01 — Humanity Framework">
-        </div>
-        <div class="jpn-ex-caption">
-          <div class="jpn-ex-cap-text">
-            <div class="jpn-ex-cap-title" id="jpnCapTitle">द्वार 01 · मानवता रूपरेखा <span>Humanity Framework</span></div>
-            <div class="jpn-ex-cap-sub" id="jpnCapSub">Defines human-centred purpose, principles, system models, and desired outcomes.</div>
-          </div>
-          <a class="jpn-ex-btn enter" id="jpnCapLink" href="verticals/v1-humanity-framework/index.html">Explore Humanity Framework ↗</a>
-        </div>
-        <button class="jpn-ex-arrow next" id="jpnNextBtn" type="button" aria-label="अगला द्वार">›</button>
+        <img id="jpnGateImg" src="assets/gates/gate-02.jpg" alt="Gate 02 — Research">
       </div>
+      <div class="jpn-ex-caption">
+        <div class="jpn-ex-cap-text">
+          <div class="jpn-ex-cap-title" id="jpnCapTitle">द्वार 02 · अनुसंधान <span>Research</span></div>
+          <div class="jpn-ex-cap-sub" id="jpnCapSub">Investigates, tests, and validates claims, mechanisms, evidence, and models.</div>
+        </div>
+        <a class="jpn-ex-btn enter" id="jpnCapLink" href="#jpnSiteStart">Explore Research ↗</a>
+      </div>
+      <button class="jpn-ex-arrow next" id="jpnNextBtn" type="button" aria-label="अगला द्वार">›</button>
     </div>
+  </div>
 
-        <!-- Holographic 2-Page Virtual Screen Overlay -->
+      <!-- Holographic 2-Page Virtual Screen Overlay -->
     <div class="jpn-vs-overlay" id="jpnVsOverlay" role="dialog" aria-modal="true" aria-label="Virtual Screen">
       <div class="jpn-vs-screen">
         <div class="jpn-vs-head">
@@ -789,524 +775,355 @@
     </div>
 
     <!-- Bilingual Navigator: Hindi TOP, English BELOW -->
-    <div class="jpn-ex-footer">
-      <div class="jpn-ex-dock" role="tablist" aria-label="द्वार एवं एरियल व्यू नेविगेटर">
-        <button class="jpn-ex-pill" type="button" data-jpn-view="all">
-          <span class="hi">0 · एरियल व्यू</span>
-          <span class="en">Aerial View</span>
-        </button>
-        <button class="jpn-ex-pill active" type="button" data-jpn-view="gate-1">
-          <span class="hi">1 · मानवता रूपरेखा</span>
-          <span class="en">Humanity Framework</span>
-        </button>
-        <button class="jpn-ex-pill" type="button" data-jpn-view="gate-2">
-          <span class="hi">2 · अनुसंधान</span>
-          <span class="en">Research</span>
-        </button>
-        <button class="jpn-ex-pill" type="button" data-jpn-view="gate-3">
-          <span class="hi">3 · न्याय भौतिकी</span>
-          <span class="en">Justice Physics</span>
-        </button>
-        <button class="jpn-ex-pill" type="button" data-jpn-view="gate-4">
-          <span class="hi">4 · प्रौद्योगिकी</span>
-          <span class="en">Technology</span>
-        </button>
-        <button class="jpn-ex-pill" type="button" data-jpn-view="gate-5">
-          <span class="hi">5 · मीडिया एवं संचार</span>
-          <span class="en">Media &amp; Comm.</span>
-        </button>
-      </div>
+  <div class="jpn-ex-footer">
+    <div class="jpn-ex-dock" role="tablist" aria-label="द्वार एवं एरियल व्यू नेविगेटर">
+      <button class="jpn-ex-pill" type="button" data-jpn-view="all">
+        <span class="hi">0 · एरियल व्यू</span>
+        <span class="en">Aerial View</span>
+      </button>
+      <button class="jpn-ex-pill" type="button" data-jpn-view="gate-1">
+        <span class="hi">1 · मानवता रूपरेखा</span>
+        <span class="en">Humanity Framework</span>
+      </button>
+      <button class="jpn-ex-pill active" type="button" data-jpn-view="gate-2">
+        <span class="hi">2 · अनुसंधान</span>
+        <span class="en">Research</span>
+      </button>
+      <button class="jpn-ex-pill" type="button" data-jpn-view="gate-3">
+        <span class="hi">3 · न्याय भौतिकी</span>
+        <span class="en">Justice Physics</span>
+      </button>
+      <button class="jpn-ex-pill" type="button" data-jpn-view="gate-4">
+        <span class="hi">4 · प्रौद्योगिकी</span>
+        <span class="en">Technology</span>
+      </button>
+      <button class="jpn-ex-pill" type="button" data-jpn-view="gate-5">
+        <span class="hi">5 · मीडिया एवं संचार</span>
+        <span class="en">Media &amp; Comm.</span>
+      </button>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- EXISTING NALANDA WEBSITE — PRESERVED VERBATIM BELOW -->
-  <div id="jpnSiteStart"></div>
-  <header class="topbar">
-    <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="JPN Justice Physics Nalanda home">
-        <span class="brand-mark">JPN</span>
-        <span class="brand-text">
-          <span class="brand-name">JUSTICE PHYSICS, NALANDA</span>
-          <span class="brand-sub">Digital Sanctuary · Books · Open Library</span>
-        </span>
-      </a>
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="books/index.html">Books</a>
-        <a href="briefings/index.html">Briefings</a>
-        <a href="library/index.html">Knowledge Library</a>
-        <a href="programme/index.html">Academic Lab</a>
-        <a href="repository/index.html">Open Repo</a>
+<!-- EXISTING JPN RESEARCH LAB WEBSITE — PRESERVED VERBATIM BELOW -->
+<div id="jpnSiteStart"></div>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="identity" href="index.html" aria-label="JPN Research Lab home" target="_blank" rel="noopener noreferrer">
+      <span class="mark">JPN</span>
+      <span><strong>JUSTICE PHYSICS, NALANDA</strong><small>JPN Research Lab · Research architecture</small></span>
+    </a>
+    <div class="top-actions">
+      <nav class="top-links" aria-label="Main navigation">
+        <a href="index.html" aria-current="page" target="_blank" rel="noopener noreferrer">Overview</a>
+        <a href="languages.html" target="_blank" rel="noopener noreferrer">Languages</a>
+        <a href="https://justicephysics.github.io/Nalanda/" target="_blank" rel="noopener noreferrer">Nalanda ↗</a>
       </nav>
-      <div class="nav-actions">
-        <div class="font-control" role="group" aria-label="Adjust text size">
-          <button class="font-btn" id="fontDec" type="button" aria-label="Decrease text size">A−</button>
-          <button class="font-pct" id="fontReset" type="button" aria-label="Text size 100%, click to reset to 100%">100%</button>
-          <button class="font-btn" id="fontInc" type="button" aria-label="Increase text size">A+</button>
-        </div>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to Night Study mode">
-          <span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel" class="theme-label-text">Night Study</span>
-        </button>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
-      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to Night Study mode">
+        <span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel">Night Study</span>
+      </button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main id="main">
-    <section class="hero">
-      <div class="wrap">
-        <span class="kicker-pill">Individual to Global · Open Research Sanctuary</span>
-        <h1>From the Cosmos to one human life—<span>read slowly, without pressure.</span></h1>
-        <p class="hero-lead">Justice Physics, Nalanda (JPN) connects human-centred purpose, research, public problem-solving, technology, and communication. Explore the five complementary verticals, then access the existing books, briefings, library, and open research resources.</p>
-        <div class="hero-actions">
-          <a class="btn" href="books/mof-next-40-years.html">Read Featured Book: The Next 40 Years →</a>
-          <a class="btn secondary" href="#verticals">Explore Five Verticals ↓</a>
-          <a class="btn secondary" href="languages.html">Read in 20+ Languages ↗</a>
-        </div>
-        <p class="hero-note">Choose one room, one desk, or one book at a time. Hypotheses are always labeled as hypotheses.</p>
-      </div>
-    </section>
-
-    <section id="verticals" class="section section-soft">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">JPN · Five Connected Verticals</div>
-          <h2>One architecture. Five complementary responsibilities.</h2>
-          <p>JPN brings together human-centred purpose, research, public problem-solving, technology, and communication. Each vertical has a distinct responsibility and a dedicated landing page. Together they form one connected learning and feedback system.</p>
-        </div>
-
-        <div class="grid-3">
-          <article class="card">
-            <span class="pill concept">V01 · English</span>
-            <h3>Humanity Framework</h3>
-            <p>Defines human-centred purpose, principles, system models, and desired outcomes.</p>
-            <div class="card-footer"><a class="btn" href="verticals/v1-humanity-framework/index.html">Explore Humanity Framework ↗</a></div>
-          </article>
-          <article class="card academic-card">
-            <span class="pill concept">V02 · English</span>
-            <h3>Research</h3>
-            <p>Investigates, tests, and validates claims, mechanisms, evidence, and models.</p>
-            <div class="card-footer"><a class="btn" href="verticals/v2-research/index.html">Explore V02 →</a></div>
-          </article>
-          <article class="card">
-            <span class="pill concept">V03 · हिन्दी</span>
-            <h3>न्याय भौतिक नालंदा</h3>
-            <p>जन-मुद्दों को सरल भाषा में समझना, मूल कारणों की जांच करना और व्यावहारिक समाधान प्रस्तावित करना।</p>
-            <div class="card-footer"><a class="btn" href="verticals/v3-nyay-bhautik-nalanda/index.html">V03 देखें →</a></div>
-          </article>
-          <article class="card">
-            <span class="pill concept">V04 · English</span>
-            <h3>JPN-Technology</h3>
-            <p>Builds software, shared platforms, and validated hardware solutions that support JPN workflows.</p>
-            <div class="card-footer"><a class="btn" href="verticals/v4-jpn-technology/index.html">Explore V04 →</a></div>
-          </article>
-          <article class="card">
-            <span class="pill concept">V05 · English + हिन्दी</span>
-            <h3>JPN Media &amp; Communication</h3>
-            <p>Turns validated knowledge into accessible media, publishes, engages audiences, and measures meaningful impact.</p>
-            <div class="card-footer"><a class="btn" href="verticals/v5-jpn-media-communication/index.html">Explore V05 →</a></div>
-          </article>
-        </div>
-
-        <div class="section-head">
-          <div class="eyebrow">Two Complementary Working Modes</div>
-          <h2>Where would you like to begin today?</h2>
-          <p>Under JPN’s governing framework, U[H&amp;HU-C | OB, AC]F — the Unified [Human &amp; Humanity-Centric | Outcome-Based, Academy-Centric] Framework — everyday human reality should remain understandable without requiring a mathematical equation. Begin with clear, outcome-based human realities, or explore formal variables and deeper academic inquiry. These are two complementary modes across the five verticals, not additional verticals.</p>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <span class="pill concept">Human &amp; Humanity-Centric · Outcome-Based</span>
-            <h3>Easily observable &amp; human-first</h3>
-            <p>Written for 100% of humanity in warm, plain language. Focuses on what happens in real households, livelihoods, education, and everyday life.</p>
-            <p>Looks toward the next 40 years, with zero forced equations. Judge every system by observable improvements in human capability and dignity—not headlines alone.</p>
-            <div class="card-footer">
-              <a class="btn secondary" href="books/index.html">Books &amp; Manifestos →</a>
-              <a class="btn subtle" href="briefings/index.html">Public Briefings &amp; Visual Stories →</a>
-            </div>
-          </article>
-          <article class="card academic-card">
-            <span class="pill concept">Academy-Centric · Deeper Inquiry</span>
-            <h3>From formal variables to auditable models</h3>
-            <p>Built for scholars, scientists, engineers, and curious deep-divers who want formal variables, cross-disciplinary frameworks, interactive 3D architecture, and open audit trails.</p>
-            <p>Connects the Living Knowledge Library’s 38 disciplinary interfaces across five groups (Physics to Governance), foundational Concept Desks, the Conditionₙ(t) framework, eight-stage Dot method, Rural Observatory, and Three.js 3D Explorer.</p>
-            <p>Supports downloadable HumanOS 2.0 research protocols, epistemic rules, and open collaboration.</p>
-            <div class="card-footer">
-              <a class="btn secondary" href="library/uhhuc-ob-ac-framework.html">U[H&amp;HU-C | OB, AC]F →</a>
-              <a class="btn subtle" href="library/index.html">Knowledge Library →</a>
-              <a class="btn subtle" href="programme/index.html">Academic Lab &amp; 3D →</a>
-              <a class="btn subtle" href="repository/index.html">Open Protocol →</a>
-            </div>
-          </article>
-        </div>
-
-        <div class="section-head">
-          <div class="eyebrow">Existing Nalanda Resources</div>
-          <h2>Explore the existing knowledge spaces</h2>
-          <p>These established resources remain part of Nalanda. The five-vertical architecture connects and organises this work without removing or replacing it.</p>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <span class="pill concept">Knowledge resource</span>
-            <h3>Books &amp; Manifestos</h3>
-            <p>Long-form essays and monographs, including the existing MOF: I→G reading room and featured book collection.</p>
-            <div class="card-footer"><a class="btn secondary" href="books/index.html">Explore Books →</a></div>
-          </article>
-          <article class="card">
-            <span class="pill concept">Public resource</span>
-            <h3>Public Briefings</h3>
-            <p>Source-verified briefings and visual stories covering trade, jobs, living standards, and everyday life.</p>
-            <div class="card-footer"><a class="btn secondary" href="briefings/index.html">Explore Briefings →</a></div>
-          </article>
-          <article class="card">
-            <span class="pill concept">Knowledge resource</span>
-            <h3>The Living Knowledge Library</h3>
-            <p>38 disciplinary interfaces across five groups, from Physics to Governance, alongside foundational Concept Desks.</p>
-            <div class="card-footer">
-              <a class="btn secondary" href="library/index.html">Knowledge Library →</a>
-              <a class="btn subtle" href="library/uhhuc-ob-ac-framework.html">U[H&amp;HU-C | OB, AC]F →</a>
-            </div>
-          </article>
-          <article class="card academic-card">
-            <span class="pill concept">Academic resource</span>
-            <h3>Systems Programme &amp; 3D Lab</h3>
-            <p>Conditionₙ(t) framework, eight-stage Dot method, Rural Observatory, and Three.js 3D Explorer.</p>
-            <div class="card-footer">
-              <a class="btn secondary" href="programme/index.html">Academic Lab →</a>
-              <a class="btn subtle" href="interactive-systems-explorer.html">3D Explorer ↗</a>
-            </div>
-          </article>
-          <article class="card">
-            <span class="pill concept">Open resource</span>
-            <h3>Open Repository &amp; Protocol</h3>
-            <p>Downloadable HumanOS 2.0 research protocols, epistemic rules, and open collaboration resources.</p>
-            <div class="card-footer"><a class="btn secondary" href="repository/index.html">Open Repository →</a></div>
-          </article>
-        </div>
-
-        <div class="bridge-strip">
-          <div>
-            <h3>Distinct responsibilities. Shared standards.</h3>
-            <p>Research owns the evidence and conclusions. Technology builds supporting capabilities. Media communicates validated knowledge. Public-facing proposals retain their originating evidence and review trail.</p>
-          </div>
-          <div class="nav-actions">
-            <a class="btn secondary" href="#verticals">Explore the five verticals ↑</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Featured Reading Desks</div>
-          <h2>Start with one calm piece</h2>
-          <p>Each desk opens into its own quiet reading room with clear sources, honest uncertainty, and easy return paths.</p>
-        </div>
-
-        <div class="grid-3">
-          <article class="card">
-            <span class="pill hypothesis">Book I · Research Proposition (v0.3)</span>
-            <h3>MOF: I→G — The Next 40 Years</h3>
-            <p>Could the next phase of civilization be shaped less by one invention—and more by how intelligence, energy, computation, and institutions connect across 2025–2065?</p>
-            <div class="card-footer">
-              <a class="btn" href="books/mof-next-40-years.html">Read Web Book →</a>
-              <a class="btn secondary" href="assets/pdfs/MOF_Next_40_Years_JPN_v03.pdf" target="_blank" rel="noopener">PDF ↓</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <span class="pill evidence">15-Point Briefing · Verified Data</span>
-            <h3>Trade Access &amp; Human Capital</h3>
-            <p>Examining headline trade announcements alongside 15 source-verified domestic indicators on R&amp;D, classrooms, coaching costs, wages, nutrition, and ration dependence.</p>
-            <div class="card-footer">
-              <a class="btn secondary" href="research-briefings/india-us-trade-deal-human-capital-briefing.html">Open Briefing ↗</a>
-              <a class="btn subtle" href="briefings/index.html">All Briefings →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <span class="pill concept">Academic Desk · Protocol &amp; 3D</span>
-            <h3>HumanOS 2.0 &amp; 3D Explorer</h3>
-            <p>Inspect the underlying methodology (<code>v1.1</code>), the 8-question Dot decoding loop, and the interactive 3D model linking evolutionary streams to human outcomes.</p>
-            <div class="card-footer">
-              <a class="btn secondary" href="interactive-systems-explorer.html">3D Explorer ↗</a>
-              <a class="btn subtle" href="repository/index.html">Open Repository →</a>
-            </div>
-          </article>
-        </div>
-
-        <div class="bridge-strip">
-          <div>
-            <h3>Every discipline welcome. Every conclusion provisional.</h3>
-            <p>JPN never treats a hypothesis as an established law. Inspect our verification rules, download the open research protocol, or write to collaborate.</p>
-          </div>
-          <div class="nav-actions">
-            <a class="btn secondary" href="repository/index.html">How to Read JPN →</a>
-            <a class="btn secondary" href="repository/index.html#collaborate">Collaborate</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-grid">
-      <div><strong>JPN — Justice Physics, Nalanda</strong><br>Independent, open research sanctuary · Individual to Global.</div>
-      <div>
-        <a href="books/index.html">Books</a> ·
-        <a href="briefings/index.html">Briefings</a> ·
-        <a href="library/index.html">Knowledge Library</a> ·
-        <a href="programme/index.html">Academic Lab</a> ·
-        <a href="repository/index.html">Open Repo</a> ·
-        <a href="languages.html">Languages</a> ·
-        <a href="https://github.com/justicephysics/Nalanda" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="mailto:mukesh.justicephysics@gmail.com">Email</a>
-      </div>
-      <div>© <span id="year"></span> JPN. Research conclusions remain open to review.</div>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">MOF: I→G · Manifesto of Flourish: Individual to Global</p>
+    <h1>JPN Research Lab</h1>
+    <p class="intro">The research architecture of Justice Physics, Nalanda. JPN-RL connects source and asset management, research investigation, validation, knowledge production, and delivery through three distinct but coordinated workspaces.</p>
+    <div class="meta">
+      <span class="tag current">Architecture v0.1 · Working baseline</span>
+      <span class="tag">Open-method research</span>
+      <span class="tag">Individual to Global</span>
     </div>
-  </footer>
+    <div class="lifecycle" aria-label="Research lifecycle">
+      <span>SOURCE</span><b>→</b><span>REGISTER</span><b>→</b><span>INVESTIGATE</span><b>→</b><span>VALIDATE</span><b>→</b><span>PRODUCE</span><b>→</b><span>DELIVER</span>
+    </div>
+  </div>
+</section>
 
-  <script src="assets/js/nalanda-hub.js"></script>
+<main id="main">
+  <div class="wrap">
+    <section aria-labelledby="workspace-heading">
+      <div class="section-heading">
+        <h2 id="workspace-heading">Three research workspaces</h2>
+        <p>Each workspace has its own responsibility and supporting documents. Open a module to explore its structure and procedures.</p>
+      </div>
+      <div class="agents">
+        <article class="agent"><span class="role">AGENT 01 · SOURCE → REGISTER</span><h3>JPN-RD&amp;A</h3><p>Raw Data &amp; Assets. Acquires or generates, identifies, classifies, registers, preserves, organizes, and retrieves research assets.</p><a href="workspaces/jpn-rda.html" target="_blank" rel="noopener noreferrer">Explore JPN-RD&amp;A →</a></article>
+        <article class="agent"><span class="role">AGENT 02 · INVESTIGATE → VALIDATE</span><h3>JPN-ROS</h3><p>Research Operating System. Examines questions, variables, connections, mechanisms, evidence, competing explanations, and outcomes.</p><a href="workspaces/jpn-ros.html" target="_blank" rel="noopener noreferrer">Explore JPN-ROS →</a></article>
+        <article class="agent"><span class="role">AGENT 03 · PRODUCE → DELIVER</span><h3>JPN-FO&amp;D</h3><p>Final Output &amp; Delivery. Produces clear, traceable research reports, books, briefings, presentations, and publication packages.</p><a href="workspaces/jpn-fo-and.html" target="_blank" rel="noopener noreferrer">Explore JPN-FO&amp;D →</a></article>
+      </div>
+    </section>
 
-  <!-- Scoped JS for JPN Campus Landing Hero (DEFAULT: gate-1 Humanity Framework) -->
-  <script>
-  (() => {
-    const DEFAULT_VIEW = "gate-1";
-    const GATES = [
-      {
-        id: "gate-1", num: "01",
-        titleHi: "मानवता रूपरेखा", titleEn: "Humanity Framework",
-        sub: "Defines human-centred purpose, principles, system models, and desired outcomes.",
-        link: "verticals/v1-humanity-framework/index.html", cta: "Explore Humanity Framework ↗",
-        img: "assets/gates/gate-01.jpg", badgeX: 11.4, badgeY: 80.2
-      },
-      {
-        id: "gate-2", num: "02",
-        titleHi: "अनुसंधान", titleEn: "Research",
-        sub: "Investigates, tests, and validates claims, mechanisms, evidence, and models.",
-        link: "verticals/v2-research/index.html", cta: "Explore Research ↗",
-        img: "assets/gates/gate-02.jpg", badgeX: 21.8, badgeY: 16.0
-      },
-      {
-        id: "gate-3", num: "03",
-        titleHi: "न्याय भौतिकी, नालंदा", titleEn: "Justice Physics, Nalanda",
-        sub: "जन-मुद्दों को सरल भाषा में समझना, मूल कारणों की जांच करना और व्यावहारिक समाधान प्रस्तावित करना।",
-        link: "verticals/v3-nyay-bhautik-nalanda/index.html", cta: "Explore Justice Physics ↗",
-        img: "assets/gates/gate-03.jpg", badgeX: 50.0, badgeY: 95.0
-      },
-      {
-        id: "gate-4", num: "04",
-        titleHi: "प्रौद्योगिकी", titleEn: "Technology",
-        sub: "Builds software, shared platforms, and validated hardware solutions that support JPN workflows.",
-        link: "verticals/v4-jpn-technology/index.html", cta: "Explore Technology ↗",
-        img: "assets/gates/gate-04.jpg", badgeX: 77.5, badgeY: 16.0
-      },
-      {
-        id: "gate-5", num: "05",
-        titleHi: "मीडिया एवं संचार", titleEn: "Media & Communication",
-        sub: "Turns validated knowledge into accessible media, publishes, engages audiences, and measures meaningful impact.",
-        link: "verticals/v5-jpn-media-communication/index.html", cta: "Explore Media & Comn. ↗",
-        img: "assets/gates/gate-05.jpg", badgeX: 87.9, badgeY: 79.8
-      }
-    ];
+    <section aria-labelledby="architecture-heading" style="margin-top:42px">
+      <div class="section-heading">
+        <h2 id="architecture-heading">Explore the architecture</h2>
+        <p>Focused entry points to the shared rules and supporting systems. Detailed material stays in its own topic page.</p>
+      </div>
+      <div class="card-grid">
+        <a class="card" href="architecture/master-architecture.html" target="_blank" rel="noopener noreferrer"><span class="number">00 · FOUNDATIONS</span><h3>Master Architecture</h3><p>Identity, Core Charter, architecture map, governance, approval status, and version history.</p><span class="open">Open foundation documents →</span></a>
+        <a class="card" href="architecture/shared-protocols.html" target="_blank" rel="noopener noreferrer"><span class="number">04 · COORDINATION</span><h3>Shared Protocols</h3><p>Agent interaction, asset handoffs, change requests, and version-control rules.</p><span class="open">Open shared protocols →</span></a>
+        <a class="card" href="architecture/research-principles.html" target="_blank" rel="noopener noreferrer"><span class="number">05 · RESEARCH INTEGRITY</span><h3>Research Principles</h3><p>Source fidelity, evidence discipline, open methods, traceability, uncertainty, and revision.</p><span class="open">Read research principles →</span></a>
+        <a class="card" href="architecture/decision-register.html" target="_blank" rel="noopener noreferrer"><span class="number">06 · ARCHITECTURE REVIEW</span><h3>Decision Register</h3><p>Proposals, unresolved design questions, review outcomes, and approval status.</p><span class="open">Review open decisions →</span></a>
+        <a class="card" href="architecture/deployment-plan.html" target="_blank" rel="noopener noreferrer"><span class="number">07 · IMPLEMENTATION</span><h3>Deployment Plan</h3><p>Stage 1 Version Upgrade, Stage 2 Architecture Deployment, and Stage 3 Start Work.</p><span class="open">View deployment stages →</span></a>
+        <a class="card" href="architecture/nalanda-integration.html" target="_blank" rel="noopener noreferrer"><span class="number">08 · JPN ECOSYSTEM</span><h3>Nalanda Integration</h3><p>How the research laboratory relates to the public knowledge hub, with reciprocal-link notes.</p><span class="open">Explore the connection →</span></a>
+      </div>
+    </section>
 
-    const aerialStage = document.getElementById("jpnAerialStage");
-    const gateStage = document.getElementById("jpnGateStage");
-    const tiltLayer = document.getElementById("jpnTiltLayer");
-    const mapCamera = document.getElementById("jpnMapCamera");
-    const mapImg = document.getElementById("jpnMapImg");
-    const gateImg = document.getElementById("jpnGateImg");
-    const capTitle = document.getElementById("jpnCapTitle");
-    const capSub = document.getElementById("jpnCapSub");
-    const capLink = document.getElementById("jpnCapLink");
-    const prevBtn = document.getElementById("jpnPrevBtn");
-    const nextBtn = document.getElementById("jpnNextBtn");
-    const tiltBtn = document.getElementById("jpnTiltBtn");
-    const zoomInBtn = document.getElementById("jpnZoomInBtn");
-    const zoomOutBtn = document.getElementById("jpnZoomOutBtn");
-    const pills = document.querySelectorAll("[data-jpn-view]");
+    <div class="note"><strong>Current boundary:</strong> JPN-RL v0.1 is a consolidated working baseline. Category 13 — STATEMENT / VIEW remains proposed, not approved. The repository package does not authorize asset acquisition or registration; those begin only after the required Stage 1 and Stage 2 gates have been completed and approved.</div>
+    <nav class="bottom-links" aria-label="Additional resources">
+      <a href="languages.html" target="_blank" rel="noopener noreferrer">Language gateway</a>
+      <a href="https://justicephysics.github.io/Nalanda/" target="_blank" rel="noopener noreferrer">Nalanda public hub</a>
+      <a href="architecture/master-architecture.html#status" target="_blank" rel="noopener noreferrer">Architecture status</a>
+      <a href="architecture/deployment-plan.html#stage-gates" target="_blank" rel="noopener noreferrer">Deployment stage gates</a>
+      <a href="architecture/baseline-records.html#manifest" target="_blank" rel="noopener noreferrer">Package manifest</a>
+      <a href="architecture/baseline-records.html#changelog" target="_blank" rel="noopener noreferrer">Changelog</a>
+    </nav>
+  </div>
+</main>
 
-    let activeView = DEFAULT_VIEW;
-    let tiltEnabled = true;
-    let scale = 1, tx = 0, ty = 0, baseW = 0, baseH = 0, gateZoom = 1;
-    let isDragging = false, dragStartX = 0, dragStartY = 0, startTx = 0, startTy = 0;
-    let transitionTimer = null;
-    const capTextWrap = document.querySelector(".jpn-ex-cap-text");
+<footer class="footer"><div class="wrap footer-inner">
+  <span>JPN — Justice Physics, Nalanda · JPN-RL v0.1</span>
+  <span><a href="languages.html" target="_blank" rel="noopener noreferrer">Languages</a> · <a href="https://justicephysics.github.io/JPN-Research-Lab/" target="_blank" rel="noopener noreferrer">JPN-RL Website ↗</a></span>
+  <span>Research in depth. Explain simply. Visualize where it helps.</span>
+</div></footer>
 
-    // Preload all gate images silently so slow-motion transitions never flicker
-    GATES.forEach(g => { const im = new Image(); im.src = g.img; });
+<!-- Scoped JS for JPN Campus Landing Hero (DEFAULT: gate-2 Research) -->
+<script>
+(() => {
+  const DEFAULT_VIEW = "gate-2";
+  const GATES = [
+    {
+      id: "gate-1", num: "01",
+      titleHi: "मानवता रूपरेखा", titleEn: "Humanity Framework",
+      sub: "Defines human-centred purpose, principles, system models, and desired outcomes.",
+      link: "https://justicephysics.github.io/Nalanda/verticals/v1-humanity-framework/index.html", cta: "Explore Humanity Framework ↗",
+      img: "assets/gates/gate-01.jpg", badgeX: 11.4, badgeY: 80.2
+    },
+    {
+      id: "gate-2", num: "02",
+      titleHi: "अनुसंधान", titleEn: "Research",
+      sub: "Investigates, tests, and validates claims, mechanisms, evidence, and models.",
+      link: "#jpnSiteStart", cta: "Explore Research ↗",
+      img: "assets/gates/gate-02.jpg", badgeX: 21.8, badgeY: 16.0
+    },
+    {
+      id: "gate-3", num: "03",
+      titleHi: "न्याय भौतिकी, नालंदा", titleEn: "Justice Physics, Nalanda",
+      sub: "जन-मुद्दों को सरल भाषा में समझना, मूल कारणों की जांच करना और व्यावहारिक समाधान प्रस्तावित करना।",
+      link: "https://justicephysics.github.io/Nalanda/verticals/v3-nyay-bhautik-nalanda/index.html", cta: "Explore Justice Physics ↗",
+      img: "assets/gates/gate-03.jpg", badgeX: 50.0, badgeY: 95.0
+    },
+    {
+      id: "gate-4", num: "04",
+      titleHi: "प्रौद्योगिकी", titleEn: "Technology",
+      sub: "Builds software, shared platforms, and validated hardware solutions that support JPN workflows.",
+      link: "https://justicephysics.github.io/Nalanda/verticals/v4-jpn-technology/index.html", cta: "Explore Technology ↗",
+      img: "assets/gates/gate-04.jpg", badgeX: 77.5, badgeY: 16.0
+    },
+    {
+      id: "gate-5", num: "05",
+      titleHi: "मीडिया एवं संचार", titleEn: "Media & Communication",
+      sub: "Turns validated knowledge into accessible media, publishes, engages audiences, and measures meaningful impact.",
+      link: "https://justicephysics.github.io/Nalanda/verticals/v5-jpn-media-communication/index.html", cta: "Explore Media & Comn. ↗",
+      img: "assets/gates/gate-05.jpg", badgeX: 87.9, badgeY: 79.8
+    }
+  ];
 
-    function sizeMap() {
-      const vw = aerialStage.clientWidth, vh = aerialStage.clientHeight;
-      if (!vw || !vh) return;
-      const ratio = 1344 / 756;
-      if (vw / vh > ratio) { baseH = vh * 0.94; baseW = baseH * ratio; }
-      else { baseW = vw * 0.96; baseH = baseW / ratio; }
-      mapCamera.style.width = Math.round(baseW) + "px";
-      mapCamera.style.height = Math.round(baseH) + "px";
-      clampPan();
-      applyMapTransform(true);
+  const aerialStage = document.getElementById("jpnAerialStage");
+  const gateStage = document.getElementById("jpnGateStage");
+  const tiltLayer = document.getElementById("jpnTiltLayer");
+  const mapCamera = document.getElementById("jpnMapCamera");
+  const gateImg = document.getElementById("jpnGateImg");
+  const capTitle = document.getElementById("jpnCapTitle");
+  const capSub = document.getElementById("jpnCapSub");
+  const capLink = document.getElementById("jpnCapLink");
+  const capTextWrap = document.querySelector(".jpn-ex-cap-text");
+  const prevBtn = document.getElementById("jpnPrevBtn");
+  const nextBtn = document.getElementById("jpnNextBtn");
+  const tiltBtn = document.getElementById("jpnTiltBtn");
+  const zoomInBtn = document.getElementById("jpnZoomInBtn");
+  const zoomOutBtn = document.getElementById("jpnZoomOutBtn");
+  const pills = document.querySelectorAll("[data-jpn-view]");
+
+  let activeView = DEFAULT_VIEW;
+  let tiltEnabled = true;
+  let scale = 1, tx = 0, ty = 0, baseW = 0, baseH = 0, gateZoom = 1;
+  let isDragging = false, dragStartX = 0, dragStartY = 0, startTx = 0, startTy = 0;
+  let transitionTimer = null;
+
+  // Preload all gate images for seamless slow-motion transitions
+  GATES.forEach(g => { const im = new Image(); im.src = g.img; });
+
+  function sizeMap() {
+    const vw = aerialStage.clientWidth, vh = aerialStage.clientHeight;
+    if (!vw || !vh) return;
+    const ratio = 1344 / 756;
+    if (vw / vh > ratio) { baseH = vh * 0.94; baseW = baseH * ratio; }
+    else { baseW = vw * 0.96; baseH = baseW / ratio; }
+    mapCamera.style.width = Math.round(baseW) + "px";
+    mapCamera.style.height = Math.round(baseH) + "px";
+    clampPan();
+    applyMapTransform(true);
+  }
+
+  function clampPan() {
+    if (scale <= 1.02) { tx = 0; ty = 0; return; }
+    const maxTx = Math.max(0, (baseW * scale - aerialStage.clientWidth) / 2 + 80);
+    const maxTy = Math.max(0, (baseH * scale - aerialStage.clientHeight) / 2 + 80);
+    tx = Math.max(-maxTx, Math.min(maxTx, tx));
+    ty = Math.max(-maxTy, Math.min(maxTy, ty));
+  }
+
+  function applyMapTransform(instant) {
+    mapCamera.classList.toggle("instant", !!instant);
+    mapCamera.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+  }
+
+  function zoomAt(target, cx, cy, instant) {
+    const prev = scale;
+    scale = Math.max(1, Math.min(4.2, target));
+    if (cx !== undefined && cy !== undefined) {
+      const r = aerialStage.getBoundingClientRect();
+      const ox = cx - r.left - r.width / 2, oy = cy - r.top - r.height / 2;
+      const k = scale / prev;
+      tx = ox - (ox - tx) * k; ty = oy - (oy - ty) * k;
+    }
+    clampPan();
+    applyMapTransform(instant);
+  }
+
+  function setView(viewId, instant) {
+    const prevView = activeView;
+    activeView = viewId;
+    gateZoom = 1;
+    clearTimeout(transitionTimer);
+    pills.forEach(p => p.classList.toggle("active", p.dataset.jpnView === activeView));
+
+    if (viewId === "all") {
+      gateStage.classList.remove("active");
+      aerialStage.classList.add("active");
+      scale = 1; tx = 0; ty = 0;
+      sizeMap();
+      return;
     }
 
-    function clampPan() {
-      if (scale <= 1.02) { tx = 0; ty = 0; return; }
-      const maxTx = Math.max(0, (baseW * scale - aerialStage.clientWidth) / 2 + 80);
-      const maxTy = Math.max(0, (baseH * scale - aerialStage.clientHeight) / 2 + 80);
-      tx = Math.max(-maxTx, Math.min(maxTx, tx));
-      ty = Math.max(-maxTy, Math.min(maxTy, ty));
+    const g = GATES.find(x => x.id === viewId) || GATES[1];
+    const comingFromAerial = !gateStage.classList.contains("active");
+
+    const applyGateContent = () => {
+      gateImg.src = g.img;
+      gateImg.alt = `Gate ${g.num} — ${g.titleEn}`;
+      capTitle.innerHTML = `द्वार ${g.num} · ${g.titleHi} <span>${g.titleEn}</span>`;
+      capSub.textContent = g.sub;
+      capLink.href = g.link;
+      capLink.textContent = g.cta;
+      gateImg.style.transform = "";
+      requestAnimationFrame(() => {
+        gateImg.classList.remove("jpn-fading");
+        if (capTextWrap) capTextWrap.classList.remove("jpn-fading");
+      });
+    };
+
+    if (instant || (comingFromAerial && prevView === viewId)) {
+      aerialStage.classList.remove("active");
+      gateStage.classList.add("active");
+      applyGateContent();
+    } else {
+      aerialStage.classList.remove("active");
+      gateStage.classList.add("active");
+      gateImg.classList.add("jpn-fading");
+      if (capTextWrap) capTextWrap.classList.add("jpn-fading");
+      transitionTimer = setTimeout(applyGateContent, 240);
     }
+  }
 
-    function applyMapTransform(instant) {
-      mapCamera.classList.toggle("instant", !!instant);
-      mapCamera.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+  function stepGate(dir) {
+    const idx = GATES.findIndex(g => g.id === activeView);
+    const next = idx === -1 ? (dir > 0 ? 0 : GATES.length - 1) : (idx + dir + GATES.length) % GATES.length;
+    setView(GATES[next].id);
+  }
+
+  GATES.forEach(g => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "jpn-ex-hotspot";
+    b.style.left = g.badgeX + "%";
+    b.style.top = g.badgeY + "%";
+    b.setAttribute("aria-label", `Gate ${g.num}: ${g.titleEn}`);
+    b.innerHTML = `<span class="jpn-ex-tip">द्वार ${g.num}: ${g.titleHi}<small>${g.titleEn}</small></span>`;
+    b.addEventListener("click", (e) => { e.stopPropagation(); setView(g.id); });
+    mapCamera.appendChild(b);
+  });
+
+  pills.forEach(p => p.addEventListener("click", () => setView(p.dataset.jpnView)));
+  prevBtn.addEventListener("click", () => stepGate(-1));
+  nextBtn.addEventListener("click", () => stepGate(1));
+  tiltBtn.addEventListener("click", () => {
+    tiltEnabled = !tiltEnabled;
+    tiltBtn.classList.toggle("active", tiltEnabled);
+    if (!tiltEnabled) tiltLayer.style.transform = "rotateX(0deg) rotateY(0deg)";
+  });
+  zoomInBtn.addEventListener("click", () => {
+    if (activeView !== "all") setView("all");
+    zoomAt(scale * 1.35, undefined, undefined, false);
+  });
+  zoomOutBtn.addEventListener("click", () => {
+    if (activeView === "all") zoomAt(scale / 1.35, undefined, undefined, false);
+  });
+
+  gateImg.addEventListener("click", () => {
+    gateZoom = gateZoom > 1.2 ? 1 : 1.9;
+    gateImg.style.transform = `scale(${gateZoom})`;
+    gateImg.style.cursor = gateZoom > 1.2 ? "zoom-out" : "zoom-in";
+  });
+
+  aerialStage.addEventListener("wheel", (e) => {
+    if (activeView !== "all") return;
+    e.preventDefault();
+    zoomAt(scale * (e.deltaY < 0 ? 1.18 : 0.85), e.clientX, e.clientY, true);
+  }, { passive: false });
+
+  aerialStage.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".jpn-ex-hotspot")) return;
+    isDragging = true; dragStartX = e.clientX; dragStartY = e.clientY;
+    startTx = tx; startTy = ty;
+    aerialStage.classList.add("dragging");
+    aerialStage.setPointerCapture(e.pointerId);
+  });
+
+  aerialStage.addEventListener("pointermove", (e) => {
+    if (tiltEnabled && !isDragging && scale < 2.2) {
+      const r = aerialStage.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      tiltLayer.style.transform = `rotateX(${(-ny * 6.5).toFixed(2)}deg) rotateY(${(nx * 8.5).toFixed(2)}deg)`;
     }
+    if (!isDragging) return;
+    tx = startTx + (e.clientX - dragStartX);
+    ty = startTy + (e.clientY - dragStartY);
+    clampPan();
+    applyMapTransform(true);
+  });
 
-    function zoomAt(target, cx, cy, instant) {
-      const prev = scale;
-      scale = Math.max(1, Math.min(4.2, target));
-      if (cx !== undefined && cy !== undefined) {
-        const r = aerialStage.getBoundingClientRect();
-        const ox = cx - r.left - r.width / 2, oy = cy - r.top - r.height / 2;
-        const k = scale / prev;
-        tx = ox - (ox - tx) * k; ty = oy - (oy - ty) * k;
-      }
-      clampPan();
-      applyMapTransform(instant);
-    }
+  aerialStage.addEventListener("pointerup", () => { isDragging = false; aerialStage.classList.remove("dragging"); });
+  aerialStage.addEventListener("pointerleave", () => {
+    isDragging = false; aerialStage.classList.remove("dragging");
+    tiltLayer.style.transform = "rotateX(0deg) rotateY(0deg)";
+  });
 
-    function setView(viewId, instant) {
-      const prevView = activeView;
-      activeView = viewId;
-      gateZoom = 1;
-      clearTimeout(transitionTimer);
-      pills.forEach(p => p.classList.toggle("active", p.dataset.jpnView === activeView));
+  window.addEventListener("keydown", (e) => {
+    if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+    if (e.key === "0") setView("all");
+    else if (["1", "2", "3", "4", "5"].includes(e.key)) setView(GATES[Number(e.key) - 1].id);
+    else if (e.key === "ArrowRight") stepGate(1);
+    else if (e.key === "ArrowLeft") stepGate(-1);
+  });
 
-      if (viewId === "all") {
-        gateStage.classList.remove("active");
-        aerialStage.classList.add("active");
-        scale = 1; tx = 0; ty = 0;
-        sizeMap();
-        return;
-      }
-
-      const g = GATES.find(x => x.id === viewId) || GATES[0];
-      const comingFromAerial = !gateStage.classList.contains("active");
-
-      const applyGateContent = () => {
-        gateImg.src = g.img;
-        gateImg.alt = `Gate ${g.num} — ${g.titleEn}`;
-        capTitle.innerHTML = `द्वार ${g.num} · ${g.titleHi} <span>${g.titleEn}</span>`;
-        capSub.textContent = g.sub;
-        capLink.href = g.link;
-        capLink.textContent = g.cta;
-        gateImg.style.transform = "";
-        requestAnimationFrame(() => {
-          gateImg.classList.remove("jpn-fading");
-          if (capTextWrap) capTextWrap.classList.remove("jpn-fading");
-        });
-      };
-
-      if (instant || (comingFromAerial && prevView === viewId)) {
-        aerialStage.classList.remove("active");
-        gateStage.classList.add("active");
-        applyGateContent();
-      } else {
-        aerialStage.classList.remove("active");
-        gateStage.classList.add("active");
-        gateImg.classList.add("jpn-fading");
-        if (capTextWrap) capTextWrap.classList.add("jpn-fading");
-        transitionTimer = setTimeout(applyGateContent, 240);
-      }
-    }
-
-    function stepGate(dir) {
-      const idx = GATES.findIndex(g => g.id === activeView);
-      const next = idx === -1 ? (dir > 0 ? 0 : GATES.length - 1) : (idx + dir + GATES.length) % GATES.length;
-      setView(GATES[next].id);
-    }
-
-    // Build clickable hotspots on aerial map
-    GATES.forEach(g => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "jpn-ex-hotspot";
-      b.style.left = g.badgeX + "%";
-      b.style.top = g.badgeY + "%";
-      b.setAttribute("aria-label", `Gate ${g.num}: ${g.titleEn}`);
-      b.innerHTML = `<span class="jpn-ex-tip">द्वार ${g.num}: ${g.titleHi}<small>${g.titleEn}</small></span>`;
-      b.addEventListener("click", (e) => { e.stopPropagation(); setView(g.id); });
-      mapCamera.appendChild(b);
-    });
-
-    // Interactions
-    pills.forEach(p => p.addEventListener("click", () => setView(p.dataset.jpnView)));
-    prevBtn.addEventListener("click", () => stepGate(-1));
-    nextBtn.addEventListener("click", () => stepGate(1));
-    tiltBtn.addEventListener("click", () => {
-      tiltEnabled = !tiltEnabled;
-      tiltBtn.classList.toggle("active", tiltEnabled);
-      if (!tiltEnabled) tiltLayer.style.transform = "rotateX(0deg) rotateY(0deg)";
-    });
-    zoomInBtn.addEventListener("click", () => {
-      if (activeView !== "all") setView("all");
-      zoomAt(scale * 1.35, undefined, undefined, false);
-    });
-    zoomOutBtn.addEventListener("click", () => {
-      if (activeView === "all") zoomAt(scale / 1.35, undefined, undefined, false);
-    });
-
-    gateImg.addEventListener("click", () => {
-      gateZoom = gateZoom > 1.2 ? 1 : 1.9;
-      gateImg.style.transform = `scale(${gateZoom})`;
-      gateImg.style.cursor = gateZoom > 1.2 ? "zoom-out" : "zoom-in";
-    });
-
-    aerialStage.addEventListener("wheel", (e) => {
-      if (activeView !== "all") return;
-      e.preventDefault();
-      zoomAt(scale * (e.deltaY < 0 ? 1.18 : 0.85), e.clientX, e.clientY, true);
-    }, { passive: false });
-
-    aerialStage.addEventListener("pointerdown", (e) => {
-      if (e.target.closest(".jpn-ex-hotspot")) return;
-      isDragging = true; dragStartX = e.clientX; dragStartY = e.clientY;
-      startTx = tx; startTy = ty;
-      aerialStage.classList.add("dragging");
-      aerialStage.setPointerCapture(e.pointerId);
-    });
-
-    aerialStage.addEventListener("pointermove", (e) => {
-      if (tiltEnabled && !isDragging && scale < 2.2) {
-        const r = aerialStage.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / r.width - 0.5;
-        const ny = (e.clientY - r.top) / r.height - 0.5;
-        tiltLayer.style.transform = `rotateX(${(-ny * 6.5).toFixed(2)}deg) rotateY(${(nx * 8.5).toFixed(2)}deg)`;
-      }
-      if (!isDragging) return;
-      tx = startTx + (e.clientX - dragStartX);
-      ty = startTy + (e.clientY - dragStartY);
-      clampPan();
-      applyMapTransform(true);
-    });
-
-    aerialStage.addEventListener("pointerup", () => { isDragging = false; aerialStage.classList.remove("dragging"); });
-    aerialStage.addEventListener("pointerleave", () => {
-      isDragging = false; aerialStage.classList.remove("dragging");
-      tiltLayer.style.transform = "rotateX(0deg) rotateY(0deg)";
-    });
-
-    // Keyboard shortcuts (0 = Aerial, 1–5 = Gates, arrows = switch)
-    window.addEventListener("keydown", (e) => {
-      if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
-      if (e.key === "0") setView("all");
-      else if (["1", "2", "3", "4", "5"].includes(e.key)) setView(GATES[Number(e.key) - 1].id);
-      else if (e.key === "ArrowRight") stepGate(1);
-      else if (e.key === "ArrowLeft") stepGate(-1);
-    });
-
-    window.addEventListener("resize", sizeMap);
-    // Support optional URL query ?view=gate-2 or ?view=all
-    const qp = new URLSearchParams(window.location.search).get("view");
-    setView(qp && (qp === "all" || GATES.some(g => g.id === qp)) ? qp : DEFAULT_VIEW, true);
+  window.addEventListener("resize", sizeMap);
+  const qp = new URLSearchParams(window.location.search).get("view");
+  setView(qp && (qp === "all" || GATES.some(g => g.id === qp)) ? qp : DEFAULT_VIEW, true);
 
     // Holographic Virtual Screen controller (Page 1 & Page 2)
     const vsOpenBtn = document.getElementById("jpnVsOpenBtn");
@@ -1339,7 +1156,7 @@
       vsOverlay.classList.remove("open");
     }
 
-    if (vsOpenBtn) vsOpenBtn.addEventListener("click", openVs);
+    if (vsOpenBtn) vsOpenBtn.addEventListener("click", (e) => { e.stopPropagation(); openVs(); });
     if (vsCloseBtn) vsCloseBtn.addEventListener("click", closeVs);
     if (vsOverlay) vsOverlay.addEventListener("click", (e) => { if (e.target === vsOverlay) closeVs(); });
     if (vsPrev) vsPrev.addEventListener("click", () => showVsPage(1));
@@ -1349,7 +1166,7 @@
       if (e.key === "Escape" && vsOverlay && vsOverlay.classList.contains("open")) closeVs();
     });
 
-  })();
-  </script>
+})();
+</script>
 </body>
 </html>
