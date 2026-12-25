@@ -553,6 +553,105 @@
     .os-head { padding: 10px 12px; }
     .os-body { padding: 16px; }
   }
+
+  /* Hybrid Audio Control Popover */
+  .audio-popover {
+    position: fixed;
+    top: 58px;
+    right: 16px;
+    z-index: 55;
+    width: min(calc(100vw - 24px), 340px);
+    background: linear-gradient(180deg, rgba(7, 28, 40, 0.97), rgba(4, 15, 22, 0.99));
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(92, 225, 246, 0.55);
+    border-radius: 16px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 28px rgba(92, 225, 246, 0.14);
+    padding: 14px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .audio-popover.is-open { display: flex; }
+  .ap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(92, 225, 246, 0.22);
+  }
+  .ap-title { font-size: 0.86rem; font-weight: 700; color: #fff; }
+  .ap-status { font-size: 0.68rem; color: var(--cyan); font-weight: 600; }
+  .ap-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ap-vol {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .ap-vol input[type="range"] { flex: 1; min-width: 70px; accent-color: var(--cyan); cursor: pointer; }
+  .ap-group-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+  }
+  .ap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 230px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .ap-track {
+    appearance: none;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    background: rgba(8, 34, 48, 0.7);
+    border: 1px solid rgba(92, 225, 246, 0.24);
+    border-radius: 10px;
+    padding: 7px 10px;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .ap-track:hover { border-color: rgba(92, 225, 246, 0.6); background: rgba(14, 48, 66, 0.9); }
+  .ap-track.active { border-color: var(--cyan); background: rgba(92, 225, 246, 0.16); color: #fff; }
+  .ap-track .t-main { font-size: 0.78rem; font-weight: 600; line-height: 1.25; }
+  .ap-track .t-sub { font-size: 0.66rem; color: var(--muted); }
+  .ap-track .t-badge {
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--cyan);
+    border: 1px solid rgba(92, 225, 246, 0.35);
+    padding: 2px 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .ap-err {
+    font-size: 0.72rem;
+    color: #fca5a5;
+    display: none;
+    line-height: 1.35;
+  }
+  .ap-err.is-visible { display: block; }
+  @media (max-width: 720px) {
+    .audio-popover { top: auto; bottom: 72px; right: 12px; left: 12px; width: auto; }
+  }
+
 </style>
 </head>
 <body>
@@ -573,6 +672,7 @@
         <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
         <button type="button" class="lang-btn" data-lang="en">English</button>
       </div>
+      <button type="button" class="pill-btn" id="btnAudio" aria-expanded="false">🎵 संगीत</button>
       <button type="button" class="pill-btn active" id="btnParticles">✨ Glow</button>
       <button type="button" class="pill-btn" id="btnManifesto"></button>
       <a class="pill-btn" href="index.html" id="btnGateways"></a>
@@ -1644,5 +1744,285 @@ const startHash = (location.hash || "").replace(/^#/, "");
 applyLanguageUI();
 goToScene(SCENES[startHash] ? startHash : "room-atrium");
 </script>
+
+<!-- Hybrid Audio Control Popover (Real MP3 Journeys + 0 KB Web Audio Focus Tracks) -->
+<aside class="audio-popover" id="jpnAudioPopover" aria-label="Ambient Audio Player">
+  <div class="ap-head">
+    <div>
+      <div class="ap-title" id="apTitle">ध्वनि एवं संगीत</div>
+      <div class="ap-status" id="apStatus">रुका हुआ</div>
+    </div>
+    <button type="button" class="pill-btn" id="apClose" aria-label="Close">✕</button>
+  </div>
+  <div class="ap-controls">
+    <button type="button" class="pill-btn active" id="apPlay">▶ चलाएँ</button>
+    <button type="button" class="pill-btn" id="apMute">🔊</button>
+    <label class="ap-vol">
+      <input type="range" id="apVol" min="0" max="100" value="45" />
+      <span id="apVolPct">45%</span>
+    </label>
+  </div>
+  <div class="ap-err" id="apErr"></div>
+  <div class="ap-group-label" id="apGrpMp3"></div>
+  <div class="ap-list" id="apListMp3"></div>
+  <div class="ap-group-label" id="apGrpWeb"></div>
+  <div class="ap-list" id="apListWeb"></div>
+</aside>
+
+<script>
+/* =====================================================================
+   JPN HYBRID AUDIO ENGINE
+   - 2 Real lightweight MP3 journeys (assets/audio/*.mp3, lazy-loaded on Play)
+   - 4 Zero-KB Web Audio Focus tracks (built-in, instant loop)
+   ===================================================================== */
+(function() {
+  const AUDIO_TRACKS = [
+    {
+      id: "mp3-entrance", kind: "mp3", src: "assets/audio/entrance-journey.mp3", badge: "MP3 · 3m",
+      hi: { name: "नालंदा स्वागत यात्रा", sub: "मुख्य प्रवेश / केंद्रीय प्रांगण" },
+      en: { name: "Nalanda Welcome Journey", sub: "Entrance / Central Atrium" }
+    },
+    {
+      id: "mp3-study", kind: "mp3", src: "assets/audio/study-concentration.mp3", badge: "MP3 · 5m",
+      hi: { name: "गहन एकाग्रता यात्रा", sub: "पुस्तकालय / कक्षा / प्रयोगशाला" },
+      en: { name: "Deep Concentration Journey", sub: "Library / Classroom / Lab" }
+    },
+    {
+      id: "web-alpha", kind: "web", badge: "0 KB",
+      hi: { name: "गहन एकाग्रता (Alpha)", sub: "पढ़ाई और सोच के लिए 10 Hz बीट" },
+      en: { name: "Deep Focus (Alpha)", sub: "Soft 10 Hz warmth for study" }
+    },
+    {
+      id: "web-rain", kind: "web", badge: "0 KB",
+      hi: { name: "आँगन की हल्की बारिश", sub: "शांत रेन साउंडस्केप" },
+      en: { name: "Quiet Courtyard Rain", sub: "Filtered soft rain ambience" }
+    },
+    {
+      id: "web-warmpad", kind: "web", badge: "0 KB",
+      hi: { name: "शांत अध्ययन पैड", sub: "लगातार स्थिर लो-फ़िल्टर पैड" },
+      en: { name: "Calm Study Pad", sub: "Warm steady reading atmosphere" }
+    },
+    {
+      id: "web-deepspace", kind: "web", badge: "0 KB",
+      hi: { name: "रात्रि चिंतन", sub: "गहरे शोध के लिए न्यूनतम ध्वनि" },
+      en: { name: "Midnight Contemplation", sub: "Minimal deep hum for research" }
+    }
+  ];
+
+  const A_UI = {
+    hi: {
+      btn: "🎵 संगीत", btnOn: "🔊 संगीत",
+      title: "ध्वनि एवं संगीत",
+      mp3Grp: "असली MP3 यात्राएँ (3–5 मिनट लूप)",
+      webGrp: "0 KB फ़ोकस ट्रैक (तुरंत लोड)",
+      play: "▶ चलाएँ", stop: "■ रोकें",
+      playing: "चल रहा है ●", paused: "रुका हुआ",
+      errMp3: "MP3 फ़ाइल नहीं मिली। कृपया assets/audio/ फ़ोल्डर अपलोड करें या नीचे से 0 KB ट्रैक चुनें।"
+    },
+    en: {
+      btn: "🎵 Audio", btnOn: "🔊 Audio",
+      title: "Ambient Sound & Music",
+      mp3Grp: "Real MP3 Journeys (3–5 min loop)",
+      webGrp: "0 KB Focus Tracks (Instant load)",
+      play: "▶ Play", stop: "■ Stop",
+      playing: "Playing ●", paused: "Paused",
+      errMp3: "MP3 not found yet. Upload assets/audio/ or pick a 0 KB focus track below."
+    }
+  };
+
+  let curId = "mp3-entrance";
+  let isPlaying = false;
+  let isMuted = false;
+  let mp3El = new Audio();
+  mp3El.loop = true;
+  mp3El.preload = "none";
+
+  let actx = null, masterGain = null, webNodes = [];
+
+  const pop = document.getElementById("jpnAudioPopover");
+  const btnAudio = document.getElementById("btnAudio");
+  const apPlay = document.getElementById("apPlay");
+  const apMute = document.getElementById("apMute");
+  const apVol = document.getElementById("apVol");
+  const apVolPct = document.getElementById("apVolPct");
+  const apErr = document.getElementById("apErr");
+
+  function curLang() {
+    return (typeof lang !== "undefined" && lang === "en") ? "en" : "hi";
+  }
+
+  function getVol() {
+    return isMuted ? 0 : (parseInt(apVol.value, 10) || 0) / 100;
+  }
+
+  function stopWeb() {
+    if (actx && masterGain) {
+      masterGain.gain.cancelScheduledValues(actx.currentTime);
+      masterGain.gain.setTargetAtTime(0.0001, actx.currentTime, 0.14);
+    }
+    const old = webNodes; webNodes = [];
+    setTimeout(() => old.forEach(n => { try { n.stop && n.stop(); } catch(_){} try { n.disconnect(); } catch(_){} }), 360);
+  }
+
+  function stopAll() {
+    isPlaying = false;
+    mp3El.pause();
+    stopWeb();
+    renderAudioUI();
+  }
+
+  function ensureWebCtx() {
+    if (!actx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      actx = new AC();
+      masterGain = actx.createGain();
+      masterGain.gain.value = 0.0001;
+      masterGain.connect(actx.destination);
+    }
+    if (actx.state === "suspended") actx.resume();
+  }
+
+  function startWeb(id) {
+    ensureWebCtx();
+    stopWeb();
+    const t = actx.currentTime;
+    masterGain.gain.cancelScheduledValues(t);
+    masterGain.gain.setValueAtTime(0.0001, t);
+    masterGain.gain.setTargetAtTime(Math.max(0.0001, getVol() * 0.55), t, 0.35);
+
+    const addOsc = (f, type, gVal) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type; o.frequency.value = f; g.gain.value = gVal;
+      o.connect(g); g.connect(masterGain); o.start();
+      webNodes.push(o, g);
+    };
+
+    if (id === "web-alpha") {
+      const l = actx.createOscillator(), r = actx.createOscillator();
+      const lp = actx.createStereoPanner(), rp = actx.createStereoPanner();
+      const gl = actx.createGain(), gr = actx.createGain();
+      l.frequency.value = 210; r.frequency.value = 220;
+      lp.pan.value = -0.6; rp.pan.value = 0.6;
+      gl.gain.value = 0.12; gr.gain.value = 0.12;
+      l.connect(gl); gl.connect(lp); lp.connect(masterGain);
+      r.connect(gr); gr.connect(rp); rp.connect(masterGain);
+      l.start(); r.start();
+      webNodes.push(l, r, lp, rp, gl, gr);
+    } else if (id === "web-rain") {
+      const len = actx.sampleRate * 3;
+      const buf = actx.createBuffer(1, len, actx.sampleRate);
+      const d = buf.getChannelData(0);
+      let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+      for (let i=0;i<len;i++) {
+        const w = Math.random()*2-1;
+        b0=0.99886*b0+w*0.0555179; b1=0.99332*b1+w*0.0750759;
+        b2=0.96900*b2+w*0.1538520; b3=0.86650*b3+w*0.3104856;
+        b4=0.55000*b4+w*0.5329522; b5=-0.7616*b5-w*0.0168980;
+        d[i]=(b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.045; b6=w*0.115926;
+      }
+      const src = actx.createBufferSource(); src.buffer = buf; src.loop = true;
+      const fl = actx.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = 1350;
+      src.connect(fl); fl.connect(masterGain); src.start();
+      webNodes.push(src, fl);
+    } else if (id === "web-warmpad") {
+      const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 460;
+      lp.connect(masterGain); webNodes.push(lp);
+      [146.83, 220.0, 293.66, 369.99].forEach(f => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = "triangle"; o.frequency.value = f; g.gain.value = 0.075;
+        o.connect(g); g.connect(lp); o.start();
+        webNodes.push(o, g);
+      });
+    } else {
+      addOsc(65.41, "sine", 0.16);
+      addOsc(98.0, "sine", 0.08);
+      addOsc(130.81, "sine", 0.05);
+    }
+  }
+
+  function playTrack(id) {
+    const tr = AUDIO_TRACKS.find(t => t.id === id);
+    if (!tr) return;
+    curId = id;
+    apErr.classList.remove("is-visible");
+    if (tr.kind === "mp3") {
+      stopWeb();
+      if (mp3El.getAttribute("src") !== tr.src) mp3El.src = tr.src;
+      mp3El.volume = getVol();
+      mp3El.play().then(() => {
+        isPlaying = true;
+        renderAudioUI();
+      }).catch(() => {
+        isPlaying = false;
+        apErr.textContent = A_UI[curLang()].errMp3;
+        apErr.classList.add("is-visible");
+        renderAudioUI();
+      });
+    } else {
+      mp3El.pause();
+      startWeb(id);
+      isPlaying = true;
+      renderAudioUI();
+    }
+  }
+
+  function renderAudioUI() {
+    const L = curLang(), u = A_UI[L];
+    btnAudio.textContent = isPlaying ? u.btnOn : u.btn;
+    btnAudio.classList.toggle("active", isPlaying || pop.classList.contains("is-open"));
+    document.getElementById("apTitle").textContent = u.title;
+    document.getElementById("apStatus").textContent = isPlaying ? u.playing : u.paused;
+    apPlay.textContent = isPlaying ? u.stop : u.play;
+    apMute.textContent = isMuted ? "🔇" : "🔊";
+    document.getElementById("apGrpMp3").textContent = u.mp3Grp;
+    document.getElementById("apGrpWeb").textContent = u.webGrp;
+
+    const listMp3 = document.getElementById("apListMp3");
+    const listWeb = document.getElementById("apListWeb");
+    listMp3.innerHTML = ""; listWeb.innerHTML = "";
+    AUDIO_TRACKS.forEach(tr => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ap-track" + (tr.id === curId ? " active" : "");
+      b.innerHTML = `<div><div class="t-main">${tr[L].name}</div><div class="t-sub">${tr[L].sub}</div></div><span class="t-badge">${tr.badge}</span>`;
+      b.addEventListener("click", () => playTrack(tr.id));
+      (tr.kind === "mp3" ? listMp3 : listWeb).appendChild(b);
+    });
+  }
+
+  btnAudio.addEventListener("click", () => {
+    const open = pop.classList.toggle("is-open");
+    btnAudio.setAttribute("aria-expanded", String(open));
+    renderAudioUI();
+  });
+  document.getElementById("apClose").addEventListener("click", () => {
+    pop.classList.remove("is-open");
+    btnAudio.setAttribute("aria-expanded", "false");
+    renderAudioUI();
+  });
+  apPlay.addEventListener("click", () => isPlaying ? stopAll() : playTrack(curId));
+  apMute.addEventListener("click", () => {
+    isMuted = !isMuted;
+    mp3El.volume = getVol();
+    if (actx && masterGain && isPlaying) masterGain.gain.setTargetAtTime(Math.max(0.0001, getVol() * 0.55), actx.currentTime, 0.08);
+    renderAudioUI();
+  });
+  apVol.addEventListener("input", () => {
+    apVolPct.textContent = apVol.value + "%";
+    mp3El.volume = getVol();
+    if (actx && masterGain && isPlaying && !isMuted) {
+      masterGain.gain.setTargetAtTime(Math.max(0.0001, getVol() * 0.55), actx.currentTime, 0.06);
+    }
+  });
+
+  // Sync labels when the user switches Hindi <-> English
+  document.querySelectorAll(".lang-btn").forEach(b => {
+    b.addEventListener("click", () => setTimeout(renderAudioUI, 0));
+  });
+
+  renderAudioUI();
+})();
+</script>
+
 </body>
 </html>
