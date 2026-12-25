@@ -273,6 +273,67 @@
     pointer-events: none;
   }
 
+  /* Permanent Dead-Center Circular Read Button (no cursor icon, zero drift across rooms) */
+  .read-orb {
+    position: absolute;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 9;
+    width: clamp(78px, 8.2vw, 106px);
+    height: clamp(78px, 8.2vw, 106px);
+    border-radius: 50%;
+    appearance: none;
+    cursor: pointer;
+    border: 5px solid rgba(232, 246, 252, 0.88);
+    background: radial-gradient(circle at 38% 32%, #38bdf8 0%, #0284c7 68%, #0369a1 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: clamp(0.96rem, 1.35vw, 1.18rem);
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow:
+      0 10px 28px rgba(0, 0, 0, 0.52),
+      0 0 0 2px rgba(92, 225, 246, 0.42),
+      0 0 26px rgba(56, 189, 248, 0.48),
+      inset 0 2px 10px rgba(255, 255, 255, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .read-orb:hover, .read-orb:focus-visible {
+    transform: translate(-50%, -50%) scale(1.08) !important;
+    box-shadow:
+      0 12px 34px rgba(0, 0, 0, 0.58),
+      0 0 0 3px rgba(165, 243, 252, 0.72),
+      0 0 38px rgba(56, 189, 248, 0.72),
+      inset 0 2px 12px rgba(255, 255, 255, 0.45);
+    outline: none;
+  }
+  .read-orb:active {
+    transform: translate(-50%, -50%) scale(0.96) !important;
+  }
+  .read-orb::after {
+    content: "";
+    position: absolute;
+    inset: -11px;
+    border-radius: 50%;
+    border: 2px solid rgba(92, 225, 246, 0.45);
+    animation: pulseRing 2.6s ease-out infinite;
+    pointer-events: none;
+  }
+
+  @media (max-width: 720px) {
+    .read-orb {
+      width: 68px;
+      height: 68px;
+      border-width: 4px;
+      font-size: 0.9rem;
+    }
+  }
+
   @keyframes pulseRing {
     0% { opacity: 0.85; transform: scale(0.96); }
     100% { opacity: 0; transform: scale(1.16); }
@@ -557,19 +618,20 @@
   /* Hybrid Audio Control Popover */
   .audio-popover {
     position: fixed;
-    top: 58px;
-    right: 16px;
+    top: 62px;
+    right: 10px;
     z-index: 55;
-    width: min(calc(100vw - 24px), 340px);
-    background: linear-gradient(180deg, rgba(7, 28, 40, 0.97), rgba(4, 15, 22, 0.99));
+    width: min(calc(100vw - 24px), 260px);
+    background: linear-gradient(180deg, rgba(7, 28, 40, 0.96), rgba(4, 15, 22, 0.98));
     backdrop-filter: blur(14px);
     border: 1px solid rgba(92, 225, 246, 0.55);
-    border-radius: 16px;
-    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 28px rgba(92, 225, 246, 0.14);
-    padding: 14px;
+    border-radius: 14px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65), 0 0 24px rgba(92, 225, 246, 0.14);
+    padding: 11px;
     display: none;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    transition: opacity 0.28s ease, transform 0.28s ease;
   }
   .audio-popover.is-open { display: flex; }
   .ap-head {
@@ -607,7 +669,7 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
-    max-height: 230px;
+    max-height: 150px;
     overflow-y: auto;
     scrollbar-width: thin;
   }
@@ -751,7 +813,7 @@ const UI = {
     brandSub: "शांत, हल्का एवं संवादात्मक परिसर",
     manifestoBtn: "📜 घोषणापत्र",
     gatewaysBtn: "← मुख्य द्वार",
-    openScreenBtn: "स्क्रीन खोलें · पढ़ें",
+    openScreenBtn: "पढ़ें",
     backBtn: "← वापस",
     closeBtn: "✕ बंद करें",
     themeBtn: "🎨 थीम",
@@ -764,7 +826,7 @@ const UI = {
     brandSub: "Calm, lightweight & interactive campus",
     manifestoBtn: "📜 Manifesto",
     gatewaysBtn: "← Main Gates",
-    openScreenBtn: "Open Screen · Read",
+    openScreenBtn: "Read",
     backBtn: "← Back",
     closeBtn: "✕ Close",
     themeBtn: "🎨 Theme",
@@ -1570,13 +1632,12 @@ function renderSceneOverlay(sceneId) {
     });
   }
 
-  // Single clean trigger button on the glowing hologram (ZERO mismatched dark box!)
-  if (scene.screen && scene.trigger) {
+  // Permanent dead-center circular Read button (ZERO jumping between rooms!)
+  if (scene.screen) {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "hotspot primary-trigger";
-    btn.style.left = scene.trigger.x + "%";
-    btn.style.top = scene.trigger.y + "%";
+    btn.className = "read-orb";
+    btn.setAttribute("aria-label", UI[lang].openScreenBtn);
     btn.textContent = UI[lang].openScreenBtn;
     btn.addEventListener("click", () => openScreenStack([{ inline: scene.screen, wing: scene.wing }]));
     hotspotsLayer.appendChild(btn);
@@ -1765,45 +1826,73 @@ goToScene(SCENES[startHash] ? startHash : "room-atrium");
   <div class="ap-err" id="apErr"></div>
   <div class="ap-group-label" id="apGrpMp3"></div>
   <div class="ap-list" id="apListMp3"></div>
+  <div class="ap-group-label" id="apGrpCampus"></div>
+  <div class="ap-list" id="apListCampus"></div>
   <div class="ap-group-label" id="apGrpWeb"></div>
   <div class="ap-list" id="apListWeb"></div>
 </aside>
 
 <script>
 /* =====================================================================
-   JPN HYBRID AUDIO ENGINE
+   JPN HYBRID AUDIO ENGINE (10 Copyright-Free Options!)
    - 2 Real lightweight MP3 journeys (assets/audio/*.mp3, lazy-loaded on Play)
-   - 4 Zero-KB Web Audio Focus tracks (built-in, instant loop)
+   - 4 Zero-KB Entrance / Campus Ambient tracks (Breeze, Tanpura, Crystal, Chimes)
+   - 4 Zero-KB Focus / Study tracks (Alpha, Rain, Warm Pad, Deep Hum)
    ===================================================================== */
 (function() {
   const AUDIO_TRACKS = [
+    // Real MP3 Journeys (2)
     {
-      id: "mp3-entrance", kind: "mp3", src: "assets/audio/entrance-journey.mp3", badge: "MP3 · 3m",
+      id: "mp3-entrance", group: "mp3", kind: "mp3", src: "assets/audio/entrance-journey.mp3", badge: "MP3 · 3m",
       hi: { name: "नालंदा स्वागत यात्रा", sub: "मुख्य प्रवेश / केंद्रीय प्रांगण" },
       en: { name: "Nalanda Welcome Journey", sub: "Entrance / Central Atrium" }
     },
     {
-      id: "mp3-study", kind: "mp3", src: "assets/audio/study-concentration.mp3", badge: "MP3 · 5m",
+      id: "mp3-study", group: "mp3", kind: "mp3", src: "assets/audio/study-concentration.mp3", badge: "MP3 · 5m",
       hi: { name: "गहन एकाग्रता यात्रा", sub: "पुस्तकालय / कक्षा / प्रयोगशाला" },
       en: { name: "Deep Concentration Journey", sub: "Library / Classroom / Lab" }
     },
+
+    // Entrance & Campus Ambient (4 x 0 KB)
     {
-      id: "web-alpha", kind: "web", badge: "0 KB",
+      id: "web-breeze", group: "campus", kind: "web", badge: "0 KB",
+      hi: { name: "नालंदा प्रातः समीर", sub: "हल्की हवा और शांत सुबह का वातावरण" },
+      en: { name: "Nalanda Morning Breeze", sub: "Soft filtered air and calm dawn mood" }
+    },
+    {
+      id: "web-tanpura", group: "campus", kind: "web", badge: "0 KB",
+      hi: { name: "शांत तानपुरा ड्रोन", sub: "गहरा भारतीय हार्मोनिक सुर (C / G)" },
+      en: { name: "Warm Tanpura Drone", sub: "Gentle harmonic root drone (C / G)" }
+    },
+    {
+      id: "web-crystal", group: "campus", kind: "web", badge: "0 KB",
+      hi: { name: "क्रिस्टल होलोग्राम पैड", sub: "फ्यूचरिस्टिक शांत ग्लास कॉर्ड" },
+      en: { name: "Crystal Hologram Pad", sub: "Soft futuristic glass synth chord" }
+    },
+    {
+      id: "web-chimes", group: "campus", kind: "web", badge: "0 KB",
+      hi: { name: "मृदु घंटियाँ", sub: "धीमे अंतराल पर शांत झंकार" },
+      en: { name: "Gentle Temple Chimes", sub: "Sparse serene bell harmonics" }
+    },
+
+    // Focus & Study (4 x 0 KB)
+    {
+      id: "web-alpha", group: "study", kind: "web", badge: "0 KB",
       hi: { name: "गहन एकाग्रता (Alpha)", sub: "पढ़ाई और सोच के लिए 10 Hz बीट" },
       en: { name: "Deep Focus (Alpha)", sub: "Soft 10 Hz warmth for study" }
     },
     {
-      id: "web-rain", kind: "web", badge: "0 KB",
+      id: "web-rain", group: "study", kind: "web", badge: "0 KB",
       hi: { name: "आँगन की हल्की बारिश", sub: "शांत रेन साउंडस्केप" },
       en: { name: "Quiet Courtyard Rain", sub: "Filtered soft rain ambience" }
     },
     {
-      id: "web-warmpad", kind: "web", badge: "0 KB",
+      id: "web-warmpad", group: "study", kind: "web", badge: "0 KB",
       hi: { name: "शांत अध्ययन पैड", sub: "लगातार स्थिर लो-फ़िल्टर पैड" },
       en: { name: "Calm Study Pad", sub: "Warm steady reading atmosphere" }
     },
     {
-      id: "web-deepspace", kind: "web", badge: "0 KB",
+      id: "web-deepspace", group: "study", kind: "web", badge: "0 KB",
       hi: { name: "रात्रि चिंतन", sub: "गहरे शोध के लिए न्यूनतम ध्वनि" },
       en: { name: "Midnight Contemplation", sub: "Minimal deep hum for research" }
     }
@@ -1812,21 +1901,23 @@ goToScene(SCENES[startHash] ? startHash : "room-atrium");
   const A_UI = {
     hi: {
       btn: "🎵 संगीत", btnOn: "🔊 संगीत",
-      title: "ध्वनि एवं संगीत",
+      title: "ध्वनि एवं संगीत (10 विकल्प)",
       mp3Grp: "असली MP3 यात्राएँ (3–5 मिनट लूप)",
-      webGrp: "0 KB फ़ोकस ट्रैक (तुरंत लोड)",
+      campusGrp: "परिसर भ्रमण / प्रवेश (4 × 0 KB)",
+      webGrp: "अध्ययन एवं एकाग्रता (4 × 0 KB)",
       play: "▶ चलाएँ", stop: "■ रोकें",
       playing: "चल रहा है ●", paused: "रुका हुआ",
-      errMp3: "MP3 फ़ाइल नहीं मिली। कृपया assets/audio/ फ़ोल्डर अपलोड करें या नीचे से 0 KB ट्रैक चुनें।"
+      errMp3: "MP3 फ़ाइल नहीं मिली। कृपया assets/audio/ अपलोड करें या नीचे से 0 KB ट्रैक चुनें।"
     },
     en: {
       btn: "🎵 Audio", btnOn: "🔊 Audio",
-      title: "Ambient Sound & Music",
+      title: "Ambient Audio (10 Tracks)",
       mp3Grp: "Real MP3 Journeys (3–5 min loop)",
-      webGrp: "0 KB Focus Tracks (Instant load)",
+      campusGrp: "Campus & Entrance (4 × 0 KB)",
+      webGrp: "Focus & Study (4 × 0 KB)",
       play: "▶ Play", stop: "■ Stop",
       playing: "Playing ●", paused: "Paused",
-      errMp3: "MP3 not found yet. Upload assets/audio/ or pick a 0 KB focus track below."
+      errMp3: "MP3 not found yet. Upload assets/audio/ or pick a 0 KB track below."
     }
   };
 
@@ -1837,7 +1928,46 @@ goToScene(SCENES[startHash] ? startHash : "room-atrium");
   mp3El.loop = true;
   mp3El.preload = "none";
 
-  let actx = null, masterGain = null, webNodes = [];
+  let actx = null, masterGain = null, webNodes = [], chimeTimer = null;
+  let autoHideTimer = null;
+  let isHoveringPop = false;
+
+  function fitPopoverToRightPanel() {
+    if (window.innerWidth <= 720) {
+      pop.style.width = "";
+      pop.style.right = "";
+      return;
+    }
+    const frame = document.getElementById("sceneFrame");
+    if (!frame) return;
+    const rect = frame.getBoundingClientRect();
+    const rightSpace = Math.floor(window.innerWidth - rect.right - 20);
+    if (rightSpace >= 170) {
+      // Fit cleanly inside the right dark/black margin without overlapping the room image
+      pop.style.width = Math.min(300, rightSpace) + "px";
+      pop.style.right = "10px";
+    } else {
+      // Fallback compact overlay when viewport leaves little side margin
+      pop.style.width = "256px";
+      pop.style.right = "12px";
+    }
+  }
+
+  function closePopover() {
+    if (autoHideTimer) { clearTimeout(autoHideTimer); autoHideTimer = null; }
+    pop.classList.remove("is-open");
+    btnAudio.setAttribute("aria-expanded", "false");
+    renderAudioUI();
+  }
+
+  function scheduleAutoHide(delayMs = 4000) {
+    if (autoHideTimer) clearTimeout(autoHideTimer);
+    autoHideTimer = setTimeout(() => {
+      if (!isHoveringPop && pop.classList.contains("is-open")) {
+        closePopover();
+      }
+    }, delayMs);
+  }
 
   const pop = document.getElementById("jpnAudioPopover");
   const btnAudio = document.getElementById("btnAudio");
@@ -1856,6 +1986,7 @@ goToScene(SCENES[startHash] ? startHash : "room-atrium");
   }
 
   function stopWeb() {
+    if (chimeTimer) { clearInterval(chimeTimer); chimeTimer = null; }
     if (actx && masterGain) {
       masterGain.gain.cancelScheduledValues(actx.currentTime);
       masterGain.gain.setTargetAtTime(0.0001, actx.currentTime, 0.14);
@@ -1882,6 +2013,31 @@ goToScene(SCENES[startHash] ? startHash : "room-atrium");
     if (actx.state === "suspended") actx.resume();
   }
 
+  function makeNoiseBuffer(type) {
+    const len = actx.sampleRate * 3;
+    const buf = actx.createBuffer(1, len, actx.sampleRate);
+    const d = buf.getChannelData(0);
+    if (type === "pink") {
+      let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+      for (let i=0;i<len;i++) {
+        const w = Math.random()*2-1;
+        b0=0.99886*b0+w*0.0555179; b1=0.99332*b1+w*0.0750759;
+        b2=0.96900*b2+w*0.1538520; b3=0.86650*b3+w*0.3104856;
+        b4=0.55000*b4+w*0.5329522; b5=-0.7616*b5-w*0.0168980;
+        d[i]=(b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.045; b6=w*0.115926;
+      }
+    } else {
+      let last = 0;
+      for (let i=0;i<len;i++) {
+        const w = Math.random()*2-1;
+        d[i] = (last + 0.02*w) / 1.02;
+        last = d[i];
+        d[i] *= 1.8;
+      }
+    }
+    return buf;
+  }
+
   function startWeb(id) {
     ensureWebCtx();
     stopWeb();
@@ -1897,7 +2053,59 @@ goToScene(SCENES[startHash] ? startHash : "room-atrium");
       webNodes.push(o, g);
     };
 
-    if (id === "web-alpha") {
+    if (id === "web-breeze" || id === "web-rain") {
+      const src = actx.createBufferSource();
+      src.buffer = makeNoiseBuffer(id === "web-rain" ? "pink" : "brown");
+      src.loop = true;
+      const fl = actx.createBiquadFilter();
+      fl.type = "lowpass";
+      fl.frequency.value = id === "web-rain" ? 1350 : 420;
+      const lfo = actx.createOscillator();
+      const lfoG = actx.createGain();
+      lfo.frequency.value = id === "web-rain" ? 0.12 : 0.07;
+      lfoG.gain.value = id === "web-rain" ? 260 : 180;
+      lfo.connect(lfoG); lfoG.connect(fl.frequency);
+      src.connect(fl); fl.connect(masterGain);
+      src.start(); lfo.start();
+      webNodes.push(src, fl, lfo, lfoG);
+      if (id === "web-breeze") addOsc(130.81, "sine", 0.06);
+    } else if (id === "web-tanpura") {
+      const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 620;
+      lp.connect(masterGain); webNodes.push(lp);
+      [130.81, 196.0, 261.63, 262.1].forEach((fr, i) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = i % 2 === 0 ? "triangle" : "sawtooth";
+        o.frequency.value = fr; g.gain.value = i % 2 === 0 ? 0.11 : 0.025;
+        o.connect(g); g.connect(lp); o.start();
+        webNodes.push(o, g);
+      });
+    } else if (id === "web-crystal") {
+      const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1100;
+      lp.connect(masterGain); webNodes.push(lp);
+      [261.63, 329.63, 392.0, 493.88].forEach(fr => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = "sine"; o.frequency.value = fr; g.gain.value = 0.08;
+        o.connect(g); g.connect(lp); o.start();
+        webNodes.push(o, g);
+      });
+    } else if (id === "web-chimes") {
+      addOsc(130.81, "sine", 0.05);
+      const notes = [523.25, 587.33, 659.25, 783.99, 1046.5];
+      const ping = () => {
+        if (!isPlaying || !actx) return;
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = "sine";
+        o.frequency.value = notes[Math.floor(Math.random() * notes.length)];
+        const now = actx.currentTime;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.11, now + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+        o.connect(g); g.connect(masterGain);
+        o.start(now); o.stop(now + 3.5);
+      };
+      ping();
+      chimeTimer = setInterval(ping, 3600);
+    } else if (id === "web-alpha") {
       const l = actx.createOscillator(), r = actx.createOscillator();
       const lp = actx.createStereoPanner(), rp = actx.createStereoPanner();
       const gl = actx.createGain(), gr = actx.createGain();
@@ -1908,22 +2116,6 @@ goToScene(SCENES[startHash] ? startHash : "room-atrium");
       r.connect(gr); gr.connect(rp); rp.connect(masterGain);
       l.start(); r.start();
       webNodes.push(l, r, lp, rp, gl, gr);
-    } else if (id === "web-rain") {
-      const len = actx.sampleRate * 3;
-      const buf = actx.createBuffer(1, len, actx.sampleRate);
-      const d = buf.getChannelData(0);
-      let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
-      for (let i=0;i<len;i++) {
-        const w = Math.random()*2-1;
-        b0=0.99886*b0+w*0.0555179; b1=0.99332*b1+w*0.0750759;
-        b2=0.96900*b2+w*0.1538520; b3=0.86650*b3+w*0.3104856;
-        b4=0.55000*b4+w*0.5329522; b5=-0.7616*b5-w*0.0168980;
-        d[i]=(b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.045; b6=w*0.115926;
-      }
-      const src = actx.createBufferSource(); src.buffer = buf; src.loop = true;
-      const fl = actx.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = 1350;
-      src.connect(fl); fl.connect(masterGain); src.start();
-      webNodes.push(src, fl);
     } else if (id === "web-warmpad") {
       const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 460;
       lp.connect(masterGain); webNodes.push(lp);
@@ -1975,31 +2167,47 @@ goToScene(SCENES[startHash] ? startHash : "room-atrium");
     apPlay.textContent = isPlaying ? u.stop : u.play;
     apMute.textContent = isMuted ? "🔇" : "🔊";
     document.getElementById("apGrpMp3").textContent = u.mp3Grp;
+    document.getElementById("apGrpCampus").textContent = u.campusGrp;
     document.getElementById("apGrpWeb").textContent = u.webGrp;
 
-    const listMp3 = document.getElementById("apListMp3");
-    const listWeb = document.getElementById("apListWeb");
-    listMp3.innerHTML = ""; listWeb.innerHTML = "";
+    const containers = {
+      mp3: document.getElementById("apListMp3"),
+      campus: document.getElementById("apListCampus"),
+      study: document.getElementById("apListWeb"),
+    };
+    Object.values(containers).forEach(el => { el.innerHTML = ""; });
     AUDIO_TRACKS.forEach(tr => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "ap-track" + (tr.id === curId ? " active" : "");
       b.innerHTML = `<div><div class="t-main">${tr[L].name}</div><div class="t-sub">${tr[L].sub}</div></div><span class="t-badge">${tr.badge}</span>`;
-      b.addEventListener("click", () => playTrack(tr.id));
-      (tr.kind === "mp3" ? listMp3 : listWeb).appendChild(b);
+      b.addEventListener("click", () => { playTrack(tr.id); scheduleAutoHide(1100); });
+      containers[tr.group].appendChild(b);
     });
   }
 
-  btnAudio.addEventListener("click", () => {
-    const open = pop.classList.toggle("is-open");
-    btnAudio.setAttribute("aria-expanded", String(open));
-    renderAudioUI();
+  btnAudio.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const willOpen = !pop.classList.contains("is-open");
+    if (willOpen) {
+      fitPopoverToRightPanel();
+      pop.classList.add("is-open");
+      btnAudio.setAttribute("aria-expanded", "true");
+      renderAudioUI();
+      scheduleAutoHide(4500);
+    } else {
+      closePopover();
+    }
   });
-  document.getElementById("apClose").addEventListener("click", () => {
-    pop.classList.remove("is-open");
-    btnAudio.setAttribute("aria-expanded", "false");
-    renderAudioUI();
+  document.getElementById("apClose").addEventListener("click", closePopover);
+  pop.addEventListener("mouseenter", () => { isHoveringPop = true; if (autoHideTimer) clearTimeout(autoHideTimer); });
+  pop.addEventListener("mouseleave", () => { isHoveringPop = false; if (pop.classList.contains("is-open")) scheduleAutoHide(2600); });
+  pop.addEventListener("touchstart", () => { if (autoHideTimer) clearTimeout(autoHideTimer); }, { passive: true });
+  document.addEventListener("click", (e) => {
+    if (pop.classList.contains("is-open") && !pop.contains(e.target) && e.target !== btnAudio) closePopover();
   });
+  window.addEventListener("resize", () => { if (pop.classList.contains("is-open")) fitPopoverToRightPanel(); });
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape" && pop.classList.contains("is-open")) closePopover(); });
   apPlay.addEventListener("click", () => isPlaying ? stopAll() : playTrack(curId));
   apMute.addEventListener("click", () => {
     isMuted = !isMuted;
@@ -2015,7 +2223,6 @@ goToScene(SCENES[startHash] ? startHash : "room-atrium");
     }
   });
 
-  // Sync labels when the user switches Hindi <-> English
   document.querySelectorAll(".lang-btn").forEach(b => {
     b.addEventListener("click", () => setTimeout(renderAudioUI, 0));
   });
