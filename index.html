@@ -483,6 +483,211 @@
       .jpn-ex-pill .hi { font-size: 11px; }
       .jpn-ex-pill .en { font-size: 9px; }
     }
+
+    /* Holographic Virtual Screen Node & Overlay (inspired by virtual screen.jpeg) */
+    .jpn-vs-node {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(110, 231, 255, 0.72);
+      background: rgba(8, 28, 38, 0.62);
+      color: #c9f7ff;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 0 18px rgba(56, 217, 245, 0.35), inset 0 0 14px rgba(56, 217, 245, 0.16);
+      transition: all 0.25s ease;
+    }
+
+    .jpn-vs-node:hover {
+      background: rgba(12, 42, 58, 0.85);
+      border-color: #a5f3fc;
+      box-shadow: 0 0 28px rgba(56, 217, 245, 0.65), inset 0 0 18px rgba(56, 217, 245, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .jpn-vs-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #67e8f9;
+      box-shadow: 0 0 10px #22d3ee, 0 0 20px #22d3ee;
+      animation: jpnCyanPulse 2.1s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes jpnCyanPulse {
+      0%, 100% { transform: scale(0.9); opacity: 0.8; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    .jpn-vs-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(4, 14, 22, 0.56);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .jpn-vs-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .jpn-vs-screen {
+      position: relative;
+      width: min(680px, 94%);
+      border-radius: 16px;
+      border: 1.5px solid rgba(103, 232, 249, 0.72);
+      background: linear-gradient(155deg, rgba(8, 30, 42, 0.84), rgba(6, 18, 28, 0.9));
+      box-shadow: 0 0 42px rgba(34, 211, 238, 0.28), inset 0 0 36px rgba(34, 211, 238, 0.14);
+      padding: 20px 24px 18px;
+      color: #ecfeff;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .jpn-vs-overlay.open .jpn-vs-screen {
+      transform: translateY(0) scale(1);
+    }
+
+    .jpn-vs-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(103, 232, 249, 0.28);
+    }
+
+    .jpn-vs-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #67e8f9;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .jpn-vs-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(103, 232, 249, 0.5);
+      background: rgba(8, 32, 46, 0.75);
+      color: #cffafe;
+      font-size: 17px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .jpn-vs-close:hover {
+      background: rgba(34, 211, 238, 0.25);
+      border-color: #a5f3fc;
+    }
+
+    .jpn-vs-body {
+      min-height: 185px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 22px 10px;
+      transition: opacity 0.38s ease;
+    }
+
+    .jpn-vs-body.fading { opacity: 0; }
+
+    .jpn-vs-page {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .jpn-vs-page.active { display: flex; }
+
+    .jpn-vs-line-hi {
+      font-size: clamp(19px, 2.8vw, 26px);
+      font-weight: 700;
+      color: #ecfeff;
+      text-shadow: 0 0 18px rgba(56, 217, 245, 0.45);
+      line-height: 1.4;
+    }
+
+    .jpn-vs-line-en {
+      font-size: clamp(15px, 2vw, 19px);
+      font-weight: 500;
+      color: #a5f3fc;
+      line-height: 1.45;
+    }
+
+    .jpn-vs-divider {
+      width: 90px;
+      height: 1px;
+      margin: 2px auto;
+      background: linear-gradient(90deg, transparent, rgba(103, 232, 249, 0.8), transparent);
+    }
+
+    .jpn-vs-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(103, 232, 249, 0.25);
+    }
+
+    .jpn-vs-nav {
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(103, 232, 249, 0.48);
+      background: rgba(12, 42, 58, 0.65);
+      color: #cffafe;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .jpn-vs-nav:hover, .jpn-vs-nav.active {
+      background: rgba(34, 211, 238, 0.28);
+      border-color: #a5f3fc;
+      color: #ffffff;
+    }
+
+    .jpn-vs-pages {
+      display: flex;
+      gap: 6px;
+    }
+
+    @media (max-width: 720px) {
+      .jpn-vs-node { top: 10px; right: 10px; padding: 6px 10px; font-size: 10.5px; }
+      .jpn-vs-screen { padding: 16px 16px 14px; }
+    }
+
   </style>
 </head>
 <body>
@@ -520,6 +725,10 @@
       <div class="jpn-ex-gateview active" id="jpnGateStage">
         <button class="jpn-ex-arrow prev" id="jpnPrevBtn" type="button" aria-label="पिछला द्वार">‹</button>
         <div class="jpn-ex-frame">
+      <button class="jpn-vs-node" id="jpnVsOpenBtn" type="button" title="Open 21st-Century Virtual Screen">
+        <span class="jpn-vs-dot"></span>
+        <span>वर्चुअल स्क्रीन · Virtual Screen</span>
+      </button>
           <img id="jpnGateImg" src="assets/gates/gate-01.jpg" alt="Gate 01 — Humanity Framework">
         </div>
         <div class="jpn-ex-caption">
@@ -530,6 +739,48 @@
           <a class="jpn-ex-btn enter" id="jpnCapLink" href="verticals/v1-humanity-framework/index.html">Explore Humanity Framework ↗</a>
         </div>
         <button class="jpn-ex-arrow next" id="jpnNextBtn" type="button" aria-label="अगला द्वार">›</button>
+      </div>
+    </div>
+
+        <!-- Holographic 2-Page Virtual Screen Overlay -->
+    <div class="jpn-vs-overlay" id="jpnVsOverlay" role="dialog" aria-modal="true" aria-label="Virtual Screen">
+      <div class="jpn-vs-screen">
+        <div class="jpn-vs-head">
+          <span class="jpn-vs-tag"><span class="jpn-vs-dot"></span> VIRTUAL SCREEN · <span id="jpnVsPageNum">PAGE 1 / 2</span></span>
+          <button class="jpn-vs-close" id="jpnVsCloseBtn" type="button" aria-label="Close Virtual Screen">×</button>
+        </div>
+        <div class="jpn-vs-body" id="jpnVsBody">
+          <div class="jpn-vs-page active" data-vs-page="1">
+            <div>
+              <div class="jpn-vs-line-hi">इक्कीसवीं सदी में आपका स्वागत है,</div>
+              <div class="jpn-vs-line-en">Welcome to the 21st century:</div>
+            </div>
+            <div class="jpn-vs-divider"></div>
+            <div>
+              <div class="jpn-vs-line-hi">JPN - न्याय भौतिकी, नालंदा</div>
+              <div class="jpn-vs-line-en">JPN - Justice Physics, Nalanda</div>
+            </div>
+          </div>
+          <div class="jpn-vs-page" data-vs-page="2">
+            <div>
+              <div class="jpn-vs-line-hi">आर्किटेक्ट: MOF: I→G</div>
+              <div class="jpn-vs-line-en">फलने-फूलने का घोषणापत्र: व्यक्तिगत से वैश्विक</div>
+            </div>
+            <div class="jpn-vs-divider"></div>
+            <div>
+              <div class="jpn-vs-line-en" style="font-weight:700; color:#ecfeff;">Architect of: MOF: I→G</div>
+              <div class="jpn-vs-line-en">Manifesto of Flourish: Individual to Global</div>
+            </div>
+          </div>
+        </div>
+        <div class="jpn-vs-foot">
+          <button class="jpn-vs-nav" id="jpnVsPrev" type="button">← Page 1</button>
+          <div class="jpn-vs-pages">
+            <button class="jpn-vs-nav active" type="button" data-vs-go="1">1</button>
+            <button class="jpn-vs-nav" type="button" data-vs-go="2">2</button>
+          </div>
+          <button class="jpn-vs-nav" id="jpnVsNext" type="button">Page 2 →</button>
+        </div>
       </div>
     </div>
 
@@ -1052,6 +1303,48 @@
     // Support optional URL query ?view=gate-2 or ?view=all
     const qp = new URLSearchParams(window.location.search).get("view");
     setView(qp && (qp === "all" || GATES.some(g => g.id === qp)) ? qp : DEFAULT_VIEW, true);
+
+    // Holographic Virtual Screen controller (Page 1 & Page 2)
+    const vsOpenBtn = document.getElementById("jpnVsOpenBtn");
+    const vsOverlay = document.getElementById("jpnVsOverlay");
+    const vsCloseBtn = document.getElementById("jpnVsCloseBtn");
+    const vsBody = document.getElementById("jpnVsBody");
+    const vsPageNum = document.getElementById("jpnVsPageNum");
+    const vsPrev = document.getElementById("jpnVsPrev");
+    const vsNext = document.getElementById("jpnVsNext");
+    const vsGoBtns = document.querySelectorAll("[data-vs-go]");
+    const vsPages = document.querySelectorAll("[data-vs-page]");
+    let vsCurrent = 1;
+
+    function showVsPage(num) {
+      vsCurrent = num;
+      vsBody.classList.add("fading");
+      setTimeout(() => {
+        vsPages.forEach(p => p.classList.toggle("active", Number(p.dataset.vsPage) === vsCurrent));
+        vsGoBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.vsGo) === vsCurrent));
+        vsPageNum.textContent = `PAGE ${vsCurrent} / 2`;
+        vsBody.classList.remove("fading");
+      }, 170);
+    }
+
+    function openVs() {
+      vsOverlay.classList.add("open");
+      showVsPage(1);
+    }
+    function closeVs() {
+      vsOverlay.classList.remove("open");
+    }
+
+    if (vsOpenBtn) vsOpenBtn.addEventListener("click", openVs);
+    if (vsCloseBtn) vsCloseBtn.addEventListener("click", closeVs);
+    if (vsOverlay) vsOverlay.addEventListener("click", (e) => { if (e.target === vsOverlay) closeVs(); });
+    if (vsPrev) vsPrev.addEventListener("click", () => showVsPage(1));
+    if (vsNext) vsNext.addEventListener("click", () => showVsPage(2));
+    vsGoBtns.forEach(b => b.addEventListener("click", () => showVsPage(Number(b.dataset.vsGo))));
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && vsOverlay && vsOverlay.classList.contains("open")) closeVs();
+    });
+
   })();
   </script>
 </body>
