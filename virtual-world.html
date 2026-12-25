@@ -4,23 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>JPN — वर्चुअल विश्व | Virtual World · Justice Physics, Nalanda</title>
-<meta name="description" content="Lightweight interactive 21st-century Nalanda Virtual World for JPN - Justice Physics, Nalanda: Central Atrium, Dharmaganja Digital Library, Classroom, Observatory & Lab, and Media Studio." />
+<meta name="description" content="Lightweight interactive Virtual World OS for JPN - Justice Physics, Nalanda with zero-overlap Hologram Display Windows, nested screen navigation, and full Hindi/English dual-screen switching." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg: #040c12;
-    --panel: rgba(5, 22, 32, 0.78);
-    --panel-solid: #061822;
+    --panel-bg: linear-gradient(180deg, rgba(7, 27, 39, 0.97), rgba(3, 14, 21, 0.99));
     --cyan: #5ce1f6;
-    --cyan-soft: rgba(92, 225, 246, 0.22);
-    --cyan-line: rgba(92, 225, 246, 0.55);
+    --cyan-line: rgba(92, 225, 246, 0.58);
     --gold: #d9b878;
     --text: #eef9fc;
     --muted: #9ec3d0;
-    --shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
-    --radius: 14px;
+    --shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
     --font: "Noto Sans Devanagari", "Inter", system-ui, -apple-system, sans-serif;
   }
 
@@ -36,7 +33,6 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Ambient particle canvas (ultra-lightweight) */
   #jpnParticles {
     position: fixed;
     inset: 0;
@@ -44,7 +40,7 @@
     height: 100%;
     pointer-events: none;
     z-index: 0;
-    opacity: 0.55;
+    opacity: 0.5;
   }
 
   .app {
@@ -60,9 +56,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     padding: 10px 18px;
-    background: rgba(4, 14, 21, 0.84);
+    background: rgba(4, 14, 21, 0.86);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(92, 225, 246, 0.22);
     flex-wrap: wrap;
@@ -84,21 +80,16 @@
     flex-shrink: 0;
   }
 
-  .brand-text {
-    line-height: 1.2;
-  }
-
-  .brand-hi {
+  .brand-title {
     font-size: 0.94rem;
     font-weight: 700;
     color: #fff;
-    letter-spacing: 0.01em;
+    line-height: 1.2;
   }
 
-  .brand-en {
+  .brand-sub {
     font-size: 0.72rem;
     color: var(--muted);
-    letter-spacing: 0.04em;
   }
 
   .top-actions {
@@ -108,10 +99,41 @@
     flex-wrap: wrap;
   }
 
+  /* Language Toggle Pill */
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(92, 225, 246, 0.48);
+    background: rgba(4, 20, 30, 0.88);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .lang-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .lang-btn.active {
+    background: var(--cyan);
+    color: #031722;
+    box-shadow: 0 0 12px rgba(92, 225, 246, 0.45);
+  }
+
   .pill-btn {
     appearance: none;
-    border: 1px solid rgba(92, 225, 246, 0.35);
-    background: rgba(7, 29, 41, 0.75);
+    border: 1px solid rgba(92, 225, 246, 0.36);
+    background: rgba(7, 29, 41, 0.78);
     color: var(--text);
     font-family: inherit;
     font-size: 0.76rem;
@@ -127,20 +149,20 @@
   }
 
   .pill-btn:hover, .pill-btn:focus-visible {
-    background: rgba(16, 56, 76, 0.92);
+    background: rgba(16, 56, 76, 0.94);
     border-color: var(--cyan);
     outline: none;
     transform: translateY(-1px);
   }
 
   .pill-btn.active {
-    background: rgba(92, 225, 246, 0.18);
+    background: rgba(92, 225, 246, 0.2);
     border-color: var(--cyan);
     color: #fff;
-    box-shadow: 0 0 12px rgba(92, 225, 246, 0.22);
+    box-shadow: 0 0 14px rgba(92, 225, 246, 0.25);
   }
 
-  /* Main Stage Area */
+  /* Main Stage */
   .stage-wrap {
     flex: 1;
     display: flex;
@@ -170,71 +192,74 @@
     object-fit: cover;
     display: block;
     opacity: 0;
-    transition: opacity 0.55s ease;
+    transition: opacity 0.55s ease, filter 0.35s ease;
     user-select: none;
     -webkit-user-drag: none;
   }
 
-  .scene-img.is-visible {
-    opacity: 1;
-  }
+  .scene-img.is-visible { opacity: 1; }
 
-  /* Subtle dark vignette for legibility */
   .scene-vignette {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(2,10,16,0.22) 0%, transparent 18%, transparent 80%, rgba(2,10,16,0.45) 100%);
+    background: linear-gradient(180deg, rgba(2,10,16,0.22) 0%, transparent 18%, transparent 78%, rgba(2,10,16,0.48) 100%);
     pointer-events: none;
     z-index: 2;
   }
 
-  /* Scene Label Badge (top-left inside frame) */
   .scene-badge {
     position: absolute;
     top: 12px;
     left: 14px;
     z-index: 8;
-    background: rgba(4, 18, 26, 0.78);
+    background: rgba(4, 18, 26, 0.8);
     backdrop-filter: blur(8px);
-    border: 1px solid rgba(92, 225, 246, 0.35);
+    border: 1px solid rgba(92, 225, 246, 0.38);
     border-radius: 10px;
     padding: 6px 12px;
     line-height: 1.25;
+    transition: opacity 0.25s ease;
   }
 
-  .scene-badge .hi { font-size: 0.86rem; font-weight: 700; color: #fff; }
-  .scene-badge .en { font-size: 0.68rem; color: var(--muted); }
+  .scene-badge .title { font-size: 0.86rem; font-weight: 700; color: #fff; }
+  .scene-badge .meta { font-size: 0.68rem; color: var(--cyan); }
 
-  /* Room Portal Hotspots */
+  /* Subtle Hotspot Portal Buttons & Clean Screen Trigger */
   .hotspot {
     position: absolute;
     transform: translate(-50%, -50%);
     z-index: 7;
     appearance: none;
-    border: 1px solid rgba(92, 225, 246, 0.65);
-    background: rgba(4, 22, 32, 0.72);
-    backdrop-filter: blur(6px);
+    border: 1px solid rgba(92, 225, 246, 0.72);
+    background: rgba(4, 22, 32, 0.76);
+    backdrop-filter: blur(8px);
     color: #fff;
     font-family: inherit;
     border-radius: 999px;
-    padding: 7px 13px;
+    padding: 8px 16px;
     cursor: pointer;
     display: inline-flex;
-    flex-direction: column;
     align-items: center;
-    line-height: 1.18;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
     white-space: nowrap;
-    box-shadow: 0 0 18px rgba(92, 225, 246, 0.25);
+    box-shadow: 0 0 22px rgba(92, 225, 246, 0.28);
     transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
   }
 
-  .hotspot .hs-hi { font-size: 0.78rem; font-weight: 600; }
-  .hotspot .hs-en { font-size: 0.63rem; color: var(--cyan); }
+  .hotspot.primary-trigger {
+    padding: 11px 22px;
+    font-size: 0.9rem;
+    background: linear-gradient(135deg, rgba(10, 68, 92, 0.88), rgba(4, 26, 38, 0.92));
+    border-color: var(--cyan);
+    box-shadow: 0 0 30px rgba(92, 225, 246, 0.42);
+  }
 
   .hotspot:hover, .hotspot:focus-visible {
     transform: translate(-50%, -54%) scale(1.06);
-    background: rgba(8, 42, 60, 0.92);
-    box-shadow: 0 0 26px rgba(92, 225, 246, 0.55);
+    background: rgba(12, 62, 86, 0.95);
+    box-shadow: 0 0 32px rgba(92, 225, 246, 0.6);
     outline: none;
   }
 
@@ -243,137 +268,17 @@
     position: absolute;
     inset: -5px;
     border-radius: 999px;
-    border: 1px solid rgba(92, 225, 246, 0.35);
-    animation: pulseRing 2.8s ease-out infinite;
+    border: 1px solid rgba(92, 225, 246, 0.38);
+    animation: pulseRing 2.6s ease-out infinite;
     pointer-events: none;
   }
 
   @keyframes pulseRing {
-    0% { opacity: 0.8; transform: scale(0.96); }
-    100% { opacity: 0; transform: scale(1.18); }
+    0% { opacity: 0.85; transform: scale(0.96); }
+    100% { opacity: 0; transform: scale(1.16); }
   }
 
-  /* Straight-on Flat Holographic Screen Overlay (Desktop / Laptop) */
-  .holo-screen {
-    position: absolute;
-    z-index: 6;
-    display: flex;
-    flex-direction: column;
-    background: rgba(4, 18, 28, 0.76);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid var(--cyan-line);
-    border-radius: 10px;
-    box-shadow: 0 0 24px rgba(92, 225, 246, 0.2), inset 0 0 18px rgba(92, 225, 246, 0.08);
-    overflow: hidden;
-    transition: opacity 0.45s ease, box-shadow 0.25s ease;
-  }
-
-  .holo-screen:hover {
-    box-shadow: 0 0 32px rgba(92, 225, 246, 0.34), inset 0 0 20px rgba(92, 225, 246, 0.12);
-  }
-
-  .holo-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    padding: 5px 8px;
-    background: rgba(8, 38, 52, 0.7);
-    border-bottom: 1px solid rgba(92, 225, 246, 0.24);
-    flex-shrink: 0;
-  }
-
-  .holo-kicker {
-    font-size: clamp(0.55rem, 0.85vw, 0.72rem);
-    color: var(--cyan);
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .holo-expand {
-    appearance: none;
-    border: 1px solid rgba(92, 225, 246, 0.45);
-    background: rgba(4, 24, 34, 0.85);
-    color: #fff;
-    font-family: inherit;
-    font-size: clamp(0.55rem, 0.8vw, 0.68rem);
-    padding: 2px 7px;
-    border-radius: 999px;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .holo-expand:hover {
-    background: rgba(92, 225, 246, 0.24);
-  }
-
-  .holo-body {
-    padding: clamp(6px, 1vw, 14px);
-    overflow-y: auto;
-    font-size: clamp(0.62rem, 0.95vw, 0.88rem);
-    line-height: 1.5;
-    color: var(--text);
-    scrollbar-width: thin;
-    scrollbar-color: rgba(92, 225, 246, 0.45) transparent;
-  }
-
-  .holo-body h3 {
-    font-size: 1.05em;
-    color: #fff;
-    margin-bottom: 4px;
-    line-height: 1.3;
-  }
-
-  .holo-body .sub {
-    color: var(--cyan);
-    font-size: 0.9em;
-    margin-bottom: 8px;
-  }
-
-  .holo-body p {
-    margin-bottom: 6px;
-    color: #def3f9;
-  }
-
-  .holo-body ul {
-    padding-left: 16px;
-    margin: 4px 0 8px;
-  }
-
-  .holo-body li {
-    margin-bottom: 3px;
-  }
-
-  .holo-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 8px;
-  }
-
-  .holo-link {
-    display: inline-block;
-    text-decoration: none;
-    color: #031520;
-    background: var(--cyan);
-    font-weight: 600;
-    font-size: 0.82em;
-    padding: 4px 10px;
-    border-radius: 999px;
-  }
-
-  .holo-link.secondary {
-    background: transparent;
-    color: var(--cyan);
-    border: 1px solid rgba(92, 225, 246, 0.55);
-  }
-
-  /* Sub-station Switcher (Wide / Seated / Standing) */
+  /* Sub-station Switcher */
   .sub-nav {
     width: min(100%, 1260px);
     display: flex;
@@ -381,25 +286,6 @@
     justify-content: center;
     gap: 8px;
     flex-wrap: wrap;
-  }
-
-  /* Mobile Flexible Reader Dock (hidden on wide desktop unless mobile) */
-  .mobile-reader {
-    display: none;
-    width: min(100%, 1260px);
-    background: var(--panel);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--cyan-line);
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-  }
-
-  .mobile-reader .holo-body {
-    font-size: 0.94rem;
-    line-height: 1.62;
-    padding: 14px 16px;
-    max-height: 38dvh;
   }
 
   /* Bottom Wing Dock */
@@ -417,23 +303,17 @@
 
   .wing-btn {
     appearance: none;
-    border: 1px solid rgba(92, 225, 246, 0.26);
-    background: rgba(7, 26, 38, 0.72);
+    border: 1px solid rgba(92, 225, 246, 0.28);
+    background: rgba(7, 26, 38, 0.74);
     color: var(--text);
     font-family: inherit;
-    padding: 7px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 8px 16px;
     border-radius: 12px;
     cursor: pointer;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    line-height: 1.2;
     transition: all 0.2s ease;
-    min-width: 104px;
   }
-
-  .wing-btn .hi { font-size: 0.82rem; font-weight: 600; }
-  .wing-btn .en { font-size: 0.65rem; color: var(--muted); }
 
   .wing-btn:hover {
     border-color: rgba(92, 225, 246, 0.65);
@@ -442,121 +322,236 @@
 
   .wing-btn.active {
     border-color: var(--cyan);
-    background: rgba(92, 225, 246, 0.16);
+    background: rgba(92, 225, 246, 0.18);
+    color: #fff;
     box-shadow: 0 0 18px rgba(92, 225, 246, 0.24);
   }
 
-  .wing-btn.active .en { color: var(--cyan); }
-
-  /* Full-Screen Expanded Reader Modal */
-  .modal {
+  /* =====================================================================
+     PERMANENT FULL-FOCUS VIRTUAL OS SCREEN (Eliminates ghosted double-frame)
+     Supports unlimited nested depth: 1st -> 2nd -> 3rd -> Nth screen stack!
+     When open, backend scene JPG is completely blurred & dimmed out.
+     ===================================================================== */
+  .os-overlay {
     position: fixed;
     inset: 0;
-    z-index: 50;
-    background: rgba(2, 10, 16, 0.88);
-    backdrop-filter: blur(14px);
+    z-index: 60;
+    background: rgba(2, 9, 14, 0.82);
+    backdrop-filter: blur(18px) saturate(110%);
+    -webkit-backdrop-filter: blur(18px) saturate(110%);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 18px;
+    padding: clamp(10px, 2.5vw, 24px);
+    animation: osFadeIn 0.22s ease;
   }
 
-  .modal.is-open { display: flex; }
+  .os-overlay.is-open { display: flex; }
 
-  .modal-card {
-    width: min(100%, 880px);
-    max-height: 90dvh;
+  @keyframes osFadeIn {
+    from { opacity: 0; transform: scale(0.985); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .os-window {
+    width: min(100%, 920px);
+    max-height: 92dvh;
     display: flex;
     flex-direction: column;
     border-radius: 18px;
-    background: linear-gradient(180deg, rgba(8, 30, 42, 0.96), rgba(4, 16, 24, 0.98));
+    background: var(--panel-bg);
     border: 1px solid var(--cyan);
-    box-shadow: 0 0 50px rgba(92, 225, 246, 0.22), 0 24px 60px rgba(0,0,0,0.65);
+    box-shadow: 0 0 48px rgba(92, 225, 246, 0.2), 0 30px 70px rgba(0, 0, 0, 0.72);
     overflow: hidden;
   }
 
-  .modal-card.theme-heritage {
+  .os-window.theme-heritage {
     border-color: var(--gold);
-    box-shadow: 0 0 42px rgba(217, 184, 120, 0.24), 0 24px 60px rgba(0,0,0,0.65);
+    box-shadow: 0 0 42px rgba(217, 184, 120, 0.22), 0 30px 70px rgba(0, 0, 0, 0.72);
   }
 
-  .modal-head {
+  .os-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 14px 20px;
-    border-bottom: 1px solid rgba(92, 225, 246, 0.25);
-    background: rgba(6, 26, 38, 0.9);
+    gap: 10px;
+    padding: 12px 16px;
+    background: rgba(5, 24, 35, 0.96);
+    border-bottom: 1px solid rgba(92, 225, 246, 0.24);
+    flex-wrap: wrap;
   }
 
-  .modal-title .hi { font-size: 1.05rem; font-weight: 700; color: #fff; }
-  .modal-title .en { font-size: 0.78rem; color: var(--cyan); }
+  .os-head-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
 
-  .modal-controls {
+  .os-kicker {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .os-window.theme-heritage .os-kicker { color: var(--gold); }
+
+  .os-crumb {
+    font-size: 0.76rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .os-head-right {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
   }
 
-  .modal-body {
-    padding: 22px 24px;
+  .os-body {
+    padding: clamp(18px, 3vw, 30px);
     overflow-y: auto;
-    font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+    font-size: clamp(0.95rem, 1.35vw, 1.08rem);
     line-height: 1.72;
     color: var(--text);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(92, 225, 246, 0.45) transparent;
   }
 
-  .modal-body h3 {
-    font-size: 1.25rem;
+  .os-body h2 {
+    font-size: clamp(1.22rem, 2.2vw, 1.55rem);
+    color: #fff;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .os-body .os-sub {
+    color: var(--cyan);
+    font-size: 0.94rem;
+    margin-bottom: 16px;
+  }
+
+  .os-body p {
+    margin-bottom: 12px;
+    color: #e3f5fa;
+  }
+
+  .os-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 14px 0 6px;
+  }
+
+  .os-subcard {
+    appearance: none;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+    background: rgba(9, 36, 50, 0.72);
+    border: 1px solid rgba(92, 225, 246, 0.34);
+    border-radius: 14px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+  }
+
+  .os-subcard:hover, .os-subcard:focus-visible {
+    border-color: var(--cyan);
+    background: rgba(14, 52, 72, 0.92);
+    transform: translateY(-2px);
+    outline: none;
+  }
+
+  .os-subcard .sc-tag {
+    font-size: 0.68rem;
+    color: var(--cyan);
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .os-subcard .sc-title {
+    font-size: 0.98rem;
+    font-weight: 700;
     color: #fff;
     margin-bottom: 4px;
   }
 
-  .modal-body .sub {
-    color: var(--cyan);
-    font-size: 0.96rem;
-    margin-bottom: 14px;
+  .os-subcard .sc-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.45;
   }
 
-  .modal-body p { margin-bottom: 12px; color: #e2f5fa; }
-  .modal-body ul { padding-left: 20px; margin: 10px 0 14px; }
-  .modal-body li { margin-bottom: 6px; }
+  .os-body ul {
+    padding-left: 20px;
+    margin: 8px 0 14px;
+  }
 
-  .modal-foot {
-    padding: 10px 20px;
-    border-top: 1px solid rgba(92, 225, 246, 0.2);
-    text-align: center;
+  .os-body li { margin-bottom: 6px; }
+
+  .os-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .os-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: #031520;
+    background: var(--cyan);
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 8px 16px;
+    border-radius: 999px;
+  }
+
+  .os-link.secondary {
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid rgba(92, 225, 246, 0.55);
+  }
+
+  .os-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 18px;
+    border-top: 1px solid rgba(92, 225, 246, 0.22);
+    background: rgba(4, 16, 24, 0.96);
+    flex-wrap: wrap;
+  }
+
+  .os-brand-foot {
     font-size: 0.78rem;
     color: var(--muted);
-    background: rgba(4, 16, 24, 0.9);
+    font-weight: 600;
   }
 
-  .modal-foot strong {
-    color: #fff;
-    display: block;
-    font-size: 0.86rem;
-  }
+  .os-brand-foot strong { color: #fff; }
 
-  /* Responsive: Mobile Phone */
-  @media (max-width: 800px) {
+  @media (max-width: 720px) {
     .topbar { padding: 8px 12px; }
-    .stage-wrap { justify-content: flex-start; padding: 10px 10px 8px; }
-    .scene-frame { border-radius: 12px; }
+    .stage-wrap { justify-content: flex-start; padding: 10px; }
     .scene-badge { top: 8px; left: 8px; padding: 4px 8px; }
-    .scene-badge .hi { font-size: 0.72rem; }
-    .scene-badge .en { font-size: 0.58rem; }
-    .hotspot { padding: 4px 8px; }
-    .hotspot .hs-hi { font-size: 0.62rem; }
-    .hotspot .hs-en { font-size: 0.52rem; }
-
-    /* On phones, move text out of tiny box into large flexible reader dock below */
-    .holo-screen { display: none !important; }
-    .mobile-reader.is-visible { display: flex; flex-direction: column; }
-
-    .wing-btn { min-width: 0; flex: 1 1 auto; padding: 6px 8px; border-radius: 10px; }
-    .wing-btn .hi { font-size: 0.72rem; }
-    .wing-btn .en { font-size: 0.56rem; }
+    .scene-badge .title { font-size: 0.72rem; }
+    .scene-badge .meta { font-size: 0.58rem; }
+    .hotspot { padding: 5px 10px; font-size: 0.68rem; }
+    .hotspot.primary-trigger { padding: 7px 14px; font-size: 0.76rem; }
+    .wing-btn { flex: 1 1 auto; padding: 7px 10px; font-size: 0.74rem; }
+    .os-head { padding: 10px 12px; }
+    .os-body { padding: 16px; }
   }
 </style>
 </head>
@@ -564,434 +559,865 @@
 <canvas id="jpnParticles" aria-hidden="true"></canvas>
 
 <div class="app">
-  <!-- Top Bar -->
+  <!-- Top Header -->
   <header class="topbar">
     <div class="brand">
       <span class="brand-dot" aria-hidden="true"></span>
-      <div class="brand-text">
-        <div class="brand-hi">JPN - न्याय भौतिकी, नालंदा · वर्चुअल विश्व</div>
-        <div class="brand-en">JPN - Justice Physics, Nalanda · Interactive Virtual World</div>
+      <div>
+        <div class="brand-title" id="brandTitle">JPN - न्याय भौतिकी, नालंदा · वर्चुअल विश्व</div>
+        <div class="brand-sub" id="brandSub">शांत, हल्का एवं संवादात्मक परिसर</div>
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="pill-btn" id="btnParticles" title="Toggle Ambient Particles">✨ कण / Glow</button>
-      <button type="button" class="pill-btn" id="btnManifesto">📜 घोषणापत्र / Manifesto</button>
-      <a class="pill-btn" href="index.html">← मुख्य द्वार / Gateways</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+      </div>
+      <button type="button" class="pill-btn active" id="btnParticles">✨ Glow</button>
+      <button type="button" class="pill-btn" id="btnManifesto"></button>
+      <a class="pill-btn" href="index.html" id="btnGateways"></a>
     </div>
   </header>
 
-  <!-- Main Stage -->
+  <!-- Main Stage (100% unobstructed room backdrop — NO mismatched dark overlay box!) -->
   <main class="stage-wrap">
     <div class="scene-frame" id="sceneFrame">
       <img id="imgA" class="scene-img is-visible" alt="" />
       <img id="imgB" class="scene-img" alt="" />
       <div class="scene-vignette" aria-hidden="true"></div>
 
-      <div class="scene-badge" id="sceneBadge">
-        <div class="hi" id="badgeHi">केंद्रीय प्रांगण</div>
-        <div class="en" id="badgeEn">Central Atrium · Hub</div>
+      <div class="scene-badge">
+        <div class="title" id="badgeTitle"></div>
+        <div class="meta" id="badgeMeta"></div>
       </div>
 
-      <!-- Dynamic Hotspots Container -->
       <div id="hotspotsLayer"></div>
-
-      <!-- Straight-on Desktop/Laptop Holographic Screen Overlay -->
-      <section class="holo-screen" id="holoScreen" aria-label="Holographic Reading Screen" style="display:none;">
-        <div class="holo-head">
-          <span class="holo-kicker" id="holoKicker">VIRTUAL SCREEN</span>
-          <button type="button" class="holo-expand" id="btnExpandDesktop">⤢ बड़ा करें / Expand</button>
-        </div>
-        <div class="holo-body" id="holoBody"></div>
-      </section>
     </div>
 
-    <!-- Sub-station Switcher (Hub / Seated / Standing) -->
+    <!-- Station Switcher (Hub / Seated / Standing) -->
     <nav class="sub-nav" id="subNav" aria-label="Room Stations"></nav>
-
-    <!-- Flexible Mobile Reader Panel (automatically active on phones) -->
-    <section class="mobile-reader" id="mobileReader" aria-label="Mobile Reading Screen">
-      <div class="holo-head">
-        <span class="holo-kicker" id="mobileKicker">VIRTUAL SCREEN</span>
-        <button type="button" class="holo-expand" id="btnExpandMobile">⤢ Full Screen</button>
-      </div>
-      <div class="holo-body" id="mobileBody"></div>
-    </section>
   </main>
 
   <!-- Bottom 5-Wing Navigation Dock -->
   <nav class="dock" id="wingDock" aria-label="Campus Wings"></nav>
 </div>
 
-<!-- Full-Screen Expanded Reader Modal -->
-<div class="modal" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitleHi">
-  <div class="modal-card" id="modalCard">
-    <div class="modal-head">
-      <div class="modal-title">
-        <div class="hi" id="modalTitleHi">केंद्रीय प्रांगण</div>
-        <div class="en" id="modalTitleEn">Central Atrium</div>
+<!-- =====================================================================
+     PERMANENT FULL-FOCUS VIRTUAL OS SCREEN (Blurred backdrop hides backend
+     JPG frame completely; supports 1st -> 2nd -> 3rd nested screens!)
+     ===================================================================== -->
+<div class="os-overlay" id="osOverlay" role="dialog" aria-modal="true" aria-labelledby="osKicker">
+  <div class="os-window" id="osWindow">
+    <div class="os-head">
+      <div class="os-head-left">
+        <button type="button" class="pill-btn" id="btnOsBack" style="display:none;">← वापस</button>
+        <div>
+          <div class="os-kicker" id="osKicker">VIRTUAL SCREEN</div>
+          <div class="os-crumb" id="osCrumb"></div>
+        </div>
       </div>
-      <div class="modal-controls">
-        <button type="button" class="pill-btn" id="btnThemeToggle" title="Switch Frame Style">🎨 थीम</button>
-        <button type="button" class="pill-btn" id="btnCloseModal" aria-label="Close">✕ बंद करें</button>
+      <div class="os-head-right">
+        <div class="lang-switch" role="group" aria-label="Screen Language">
+          <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+          <button type="button" class="lang-btn" data-lang="en">English</button>
+        </div>
+        <button type="button" class="pill-btn" id="btnThemeToggle" title="Switch Frame Style">🎨</button>
+        <button type="button" class="pill-btn" id="btnOsClose">✕</button>
       </div>
     </div>
-    <div class="modal-body" id="modalBody"></div>
-    <div class="modal-foot">
-      <strong>JPN-न्याय भौतिकी, नालंदा</strong>
-      JPN-Justice Physics, Nalanda
+
+    <div class="os-body" id="osBody"></div>
+
+    <div class="os-foot">
+      <span class="os-brand-foot" id="osBrandFoot"></span>
+      <span class="os-crumb" id="osDepthTag"></span>
     </div>
   </div>
 </div>
 
 <script>
 /* =====================================================================
-   JPN VIRTUAL WORLD — EDITABLE DATA CONFIGURATION
-   Add or edit text, books, PDFs, links, or notes directly inside each
-   scene's `content` HTML below. Every scene lazy-loads from assets/world/.
+   JPN VIRTUAL WORLD OS v2
+   1) Zero double-frame bug: opening any readable screen smoothly blurs &
+      hides the background scene JPG behind ONE razor-sharp OS window.
+   2) True Navigation Stack (`screenStack`): supports 1st -> 2nd -> 3rd
+      nested screens effortlessly, just like a real digital device.
+   3) Pure Hindi ↔ English Dual-Screen Engine (saved in localStorage).
    ===================================================================== */
 
+const UI = {
+  hi: {
+    brandTitle: "JPN - न्याय भौतिकी, नालंदा · वर्चुअल विश्व",
+    brandSub: "शांत, हल्का एवं संवादात्मक परिसर",
+    manifestoBtn: "📜 घोषणापत्र",
+    gatewaysBtn: "← मुख्य द्वार",
+    openScreenBtn: "स्क्रीन खोलें · पढ़ें",
+    backBtn: "← वापस",
+    closeBtn: "✕ बंद करें",
+    themeBtn: "🎨 थीम",
+    glowBtn: "✨ चमक",
+    brandFoot: "<strong>JPN-न्याय भौतिकी, नालंदा</strong>",
+    depthLabel: (d) => `स्क्रीन स्तर ${d}`,
+  },
+  en: {
+    brandTitle: "JPN - Justice Physics, Nalanda · Virtual World",
+    brandSub: "Calm, lightweight & interactive campus",
+    manifestoBtn: "📜 Manifesto",
+    gatewaysBtn: "← Main Gates",
+    openScreenBtn: "Open Screen · Read",
+    backBtn: "← Back",
+    closeBtn: "✕ Close",
+    themeBtn: "🎨 Theme",
+    glowBtn: "✨ Glow",
+    brandFoot: "<strong>JPN-Justice Physics, Nalanda</strong>",
+    depthLabel: (d) => `Screen Level ${d}`,
+  },
+};
+
 const WINGS = [
-  { id: "atrium",    hi: "केंद्रीय प्रांगण", en: "Central Atrium",    defaultScene: "room-atrium" },
-  { id: "library",   hi: "पुस्तकालय",       en: "Digital Library",   defaultScene: "room-library" },
+  { id: "atrium",    hi: "केंद्रीय प्रांगण",  en: "Central Atrium",    defaultScene: "room-atrium" },
+  { id: "library",   hi: "पुस्तकालय",        en: "Digital Library",   defaultScene: "room-library" },
   { id: "classroom", hi: "कक्षा एवं सभागार", en: "Classroom",         defaultScene: "room-classroom" },
-  { id: "lab",       hi: "प्रयोगशाला",       en: "Observatory & Lab", defaultScene: "room-lab" },
-  { id: "media",     hi: "संचार केंद्र",     en: "Media Studio",      defaultScene: "room-media" },
+  { id: "lab",       hi: "प्रयोगशाला",        en: "Observatory & Lab", defaultScene: "room-lab" },
+  { id: "media",     hi: "संचार केंद्र",      en: "Media Studio",      defaultScene: "room-media" },
 ];
 
-const MANIFESTO_HTML = `
-  <h3>इक्कीसवीं सदी में आपका स्वागत है</h3>
-  <div class="sub">Welcome to the 21st Century · JPN - न्याय भौतिकी, नालंदा</div>
-  <p><strong>आर्किटेक्ट: MOF: I→G</strong><br/>फलने-फूलने का घोषणापत्र: व्यक्तिगत से वैश्विक</p>
-  <p><em>Architect of: MOF: I→G</em><br/>Manifesto of Flourish: Individual to Global</p>
-  <p>यह वर्चुअल विश्व केवल घूमने के लिए नहीं, बल्कि भीतर ठहरकर पढ़ने, सोचने, शोध करने और संवाद करने के लिए बनाया गया है। नीचे दिए गए किसी भी कक्ष में प्रवेश करें:</p>
-  <ul>
-    <li><strong>धर्मगंज डिजिटल पुस्तकालय</strong> — पांडुलिपियाँ, ग्रंथ एवं शोध पठन।</li>
-    <li><strong>कक्षा एवं सभागार</strong> — व्याख्यान, नोट्स एवं सेमिनार स्लाइड्स।</li>
-    <li><strong>वेधशाला एवं प्रयोगशाला</strong> — विज्ञान, तकनीक एवं अनुसंधान।</li>
-    <li><strong>संचार केंद्र</strong> — पॉडकास्ट, संवाद एवं प्रसारण।</li>
-  </ul>
-  <div class="holo-links">
-    <a class="holo-link" href="https://justicephysics.github.io/JPN-Nalanda/" target="_blank" rel="noopener">JPN-Nalanda ↗</a>
-    <a class="holo-link secondary" href="https://justicephysics.github.io/JPN-Research/" target="_blank" rel="noopener">JPN-Research ↗</a>
-  </div>
-`;
+/* Nested Sub-Screens (2nd & 3rd level examples — easy to expand forever!) */
+const SCREENS = {
+  manifesto: {
+    heritage: true,
+    hi: {
+      kicker: "घोषणापत्र · स्क्रीन 1",
+      title: "इक्कीसवीं सदी में आपका स्वागत है",
+      html: `
+        <h2>इक्कीसवीं सदी में आपका स्वागत है</h2>
+        <div class="os-sub">JPN - न्याय भौतिकी, नालंदा</div>
+        <p><strong>आर्किटेक्ट: MOF: I→G</strong><br/>फलने-फूलने का घोषणापत्र: व्यक्तिगत से वैश्विक</p>
+        <p>यह वर्चुअल विश्व केवल घूमने के लिए नहीं, बल्कि भीतर ठहरकर पढ़ने, सोचने, शोध करने और संवाद करने के लिए बनाया गया है। किसी भी कार्ड पर क्लिक करके अगली स्क्रीन में प्रवेश करें:</p>
+        <div class="os-card-grid">
+          <button class="os-subcard" data-push="manifesto-pillars">
+            <span class="sc-tag">स्तर 2 · विवरण</span>
+            <div class="sc-title">प्रमुख आधार-स्तंभ</div>
+            <div class="sc-desc">व्यक्तिगत से वैश्विक विकास की चार दिशाएँ।</div>
+          </button>
+          <button class="os-subcard" data-jump="room-library">
+            <span class="sc-tag">सीधा प्रवेश</span>
+            <div class="sc-title">धर्मगंज डिजिटल पुस्तकालय</div>
+            <div class="sc-desc">पुस्तकें, पांडुलिपियाँ और गहन अध्ययन कक्ष।</div>
+          </button>
+        </div>
+        <div class="os-links">
+          <a class="os-link" href="https://justicephysics.github.io/JPN-Nalanda/" target="_blank" rel="noopener">JPN-Nalanda ↗</a>
+          <a class="os-link secondary" href="https://justicephysics.github.io/JPN-Research/" target="_blank" rel="noopener">JPN-Research ↗</a>
+        </div>
+      `,
+    },
+    en: {
+      kicker: "MANIFESTO · SCREEN 1",
+      title: "Welcome to the 21st Century",
+      html: `
+        <h2>Welcome to the 21st Century</h2>
+        <div class="os-sub">JPN - Justice Physics, Nalanda</div>
+        <p><strong>Architect of: MOF: I→G</strong><br/>Manifesto of Flourish: Individual to Global</p>
+        <p>This virtual world is designed not just to walk through, but to pause inside—to read, reflect, research, and engage. Select any card below to step deeper into the next screen:</p>
+        <div class="os-card-grid">
+          <button class="os-subcard" data-push="manifesto-pillars">
+            <span class="sc-tag">Level 2 · Deep Dive</span>
+            <div class="sc-title">Core Pillars</div>
+            <div class="sc-desc">Four pathways connecting individual growth to global flourishing.</div>
+          </button>
+          <button class="os-subcard" data-jump="room-library">
+            <span class="sc-tag">Direct Portal</span>
+            <div class="sc-title">Dharmaganja Digital Library</div>
+            <div class="sc-desc">Books, manuscripts, and focused study alcoves.</div>
+          </button>
+        </div>
+        <div class="os-links">
+          <a class="os-link" href="https://justicephysics.github.io/JPN-Nalanda/" target="_blank" rel="noopener">JPN-Nalanda ↗</a>
+          <a class="os-link secondary" href="https://justicephysics.github.io/JPN-Research/" target="_blank" rel="noopener">JPN-Research ↗</a>
+        </div>
+      `,
+    },
+  },
 
+  "manifesto-pillars": {
+    heritage: true,
+    hi: {
+      kicker: "स्तर 2 · आधार-स्तंभ",
+      title: "प्रमुख आधार-स्तंभ",
+      html: `
+        <h2>प्रमुख आधार-स्तंभ (I → G)</h2>
+        <div class="os-sub">व्यक्तिगत विवेक से वैश्विक संतुलन की ओर</div>
+        <ul>
+          <li><strong>धर्मगंज पुस्तकालय:</strong> प्राचीन ज्ञान और आधुनिक शोध का संकलन।</li>
+          <li><strong>कक्षा एवं सभागार:</strong> प्रश्न-आधारित शिक्षा और संवाद।</li>
+          <li><strong>वेधशाला एवं प्रयोगशाला:</strong> विज्ञान, भौतिकी और नवाचार।</li>
+          <li><strong>संचार केंद्र:</strong> स्पष्ट, प्रामाणिक और मानवीय प्रसारण।</li>
+        </ul>
+        <div class="os-card-grid">
+          <button class="os-subcard" data-push="pillar-note">
+            <span class="sc-tag">स्तर 3 · नमूना स्क्रीन</span>
+            <div class="sc-title">तीन स्तर की नेस्टेड स्क्रीन कैसे काम करती है</div>
+            <div class="sc-desc">क्लिक करके देखें कि बिना किसी ओवरलैप के स्क्रीन 3 साफ़ खुलती है।</div>
+          </button>
+        </div>
+      `,
+    },
+    en: {
+      kicker: "LEVEL 2 · CORE PILLARS",
+      title: "Core Pillars (I → G)",
+      html: `
+        <h2>Core Pillars (I → G)</h2>
+        <div class="os-sub">From individual clarity to global harmony</div>
+        <ul>
+          <li><strong>Dharmaganja Library:</strong> Ancient wisdom alongside modern research.</li>
+          <li><strong>Classroom & Amphitheater:</strong> Inquiry-driven learning and dialogue.</li>
+          <li><strong>Observatory & Lab:</strong> Physics, science, and careful experimentation.</li>
+          <li><strong>Media Studio:</strong> Clear, grounded, and human-centered broadcasting.</li>
+        </ul>
+        <div class="os-card-grid">
+          <button class="os-subcard" data-push="pillar-note">
+            <span class="sc-tag">Level 3 · Sample Screen</span>
+            <div class="sc-title">How 3-Level Nested Screens Work</div>
+            <div class="sc-desc">Click to verify how Screen 3 opens cleanly with zero background bleed.</div>
+          </button>
+        </div>
+      `,
+    },
+  },
+
+  "pillar-note": {
+    hi: {
+      kicker: "स्तर 3 · पठन कार्ड",
+      title: "क्लीन नेस्टेड डिस्प्ले",
+      html: `
+        <h2>यह स्क्रीन 3 है — बिल्कुल साफ़, शून्य ओवरलैप</h2>
+        <div class="os-sub">आप इसी तरह आगे स्तर 4, 5 और पूरी पुस्तकें जोड़ सकते हैं</div>
+        <p>ऊपर दिए गए <strong>← वापस</strong> बटन से आप ठीक पिछली स्क्रीन (स्तर 2) पर लौट सकते हैं, और भाषा स्विच से किसी भी क्षण <strong>हिन्दी ↔ English</strong> के बीच बदल सकते हैं।</p>
+      `,
+    },
+    en: {
+      kicker: "LEVEL 3 · READER CARD",
+      title: "Clean Nested Display",
+      html: `
+        <h2>This is Screen 3 — Crystal Clear, Zero Overlap</h2>
+        <div class="os-sub">You can scale this cleanly to Levels 4, 5, and full books</div>
+        <p>Use <strong>← Back</strong> above to return step-by-step to Screen 2, and toggle <strong>हिन्दी ↔ English</strong> at any depth without losing your place.</p>
+      `,
+    },
+  },
+
+  "lib-ch1": {
+    hi: {
+      kicker: "पुस्तकालय · अध्याय 1",
+      title: "न्याय भौतिकी की आधारशिला",
+      html: `
+        <h2>अध्याय 1 — न्याय भौतिकी की आधारशिला</h2>
+        <div class="os-sub">भविष्य की पुस्तकों के लिए तैयार पठन पटल</div>
+        <p>यहाँ आपका वास्तविक अध्याय, शोध-टिप्पणी या PDF लिंक जोड़ा जाएगा। मोबाइल, लैपटॉप और डेस्कटॉप—तीनों पर यह फ़ॉन्ट स्वतः साफ़ आकार में दिखता है।</p>
+      `,
+    },
+    en: {
+      kicker: "LIBRARY · CHAPTER 1",
+      title: "Foundation of Justice Physics",
+      html: `
+        <h2>Chapter 1 — Foundation of Justice Physics</h2>
+        <div class="os-sub">Ready for full chapters, notes, and readable publications</div>
+        <p>Your complete chapter text, research notes, or PDF links can live right here—rendering sharply across mobile phones, laptops, and desktops.</p>
+      `,
+    },
+  },
+
+  "lib-ch2": {
+    hi: {
+      kicker: "पुस्तकालय · अध्याय 2",
+      title: "MOF: I→G की रूपरेखा",
+      html: `
+        <h2>अध्याय 2 — MOF: I→G की रूपरेखा</h2>
+        <div class="os-sub">फलने-फूलने का घोषणापत्र: व्यक्तिगत से वैश्विक</div>
+        <p>व्यक्तिगत स्तर पर स्पष्टता से आरंभ होकर वैश्विक स्तर तक सहभागिता और संतुलन की पूरी रूपरेखा यहाँ पढ़ी जा सकेगी।</p>
+      `,
+    },
+    en: {
+      kicker: "LIBRARY · CHAPTER 2",
+      title: "Framework of MOF: I→G",
+      html: `
+        <h2>Chapter 2 — Framework of MOF: I→G</h2>
+        <div class="os-sub">Manifesto of Flourish: Individual to Global</div>
+        <p>The complete framework connecting personal clarity to collective global flourishing can be placed right here for distraction-free reading.</p>
+      `,
+    },
+  },
+};
+
+/* All 16 Scenes (backdrop stays 100% pure & clean; clicking opens OS Window) */
 const SCENES = {
-  /* ---------------- 1. CENTRAL ATRIUM ---------------- */
+  /* 1. ATRIUM */
   "room-atrium": {
     wing: "atrium",
-    stationHi: "मुख्य हब",
-    stationEn: "Main Hub",
     img: "assets/world/room-atrium.jpg",
-    titleHi: "केंद्रीय प्रांगण",
-    titleEn: "Central Atrium · Virtual Campus Hub",
+    hi: { station: "मुख्य हब", title: "केंद्रीय प्रांगण", meta: "वर्चुअल परिसर केंद्र" },
+    en: { station: "Main Hub", title: "Central Atrium", meta: "Virtual Campus Hub" },
     hotspots: [
       { x: 13.5, y: 56, hi: "पुस्तकालय", en: "Library", to: "room-library" },
       { x: 34.5, y: 53, hi: "कक्षा एवं सभागार", en: "Classroom", to: "room-classroom" },
       { x: 65.5, y: 53, hi: "प्रयोगशाला", en: "Lab & Observatory", to: "room-lab" },
       { x: 86.0, y: 56, hi: "संचार केंद्र", en: "Media Studio", to: "room-media" },
-      { x: 50.0, y: 61, hi: "घोषणापत्र पढ़ें", en: "Open Manifesto", openManifesto: true },
+      { x: 50.0, y: 61, hi: "📜 घोषणापत्र पढ़ें", en: "📜 Open Manifesto", openScreen: "manifesto", primary: true },
     ],
-    screen: null,
   },
   "atrium-desk-seated": {
     wing: "atrium",
-    stationHi: "बैठने की मेज़",
-    stationEn: "Seated Desk",
     img: "assets/world/atrium-desk-seated.jpg",
-    titleHi: "केंद्रीय प्रांगण · अध्ययन मेज़",
-    titleEn: "Central Atrium · Seated Desk",
-    screen: { left: 31.4, top: 55.6, width: 28.0, height: 20.4 },
-    kicker: "ATRIUM DESK · परिचय",
-    content: `
-      <h3>स्वागत है — शांत अध्ययन बिंदु</h3>
-      <div class="sub">Welcome to the Virtual Campus Guide</div>
-      <p><strong>फलने-फूलने का घोषणापत्र: व्यक्तिगत से वैश्विक</strong></p>
-      <p>इस मेज़ से आप पूरे परिसर के चारों प्रमुख कक्षों—पुस्तकालय, कक्षा, प्रयोगशाला और संचार केंद्र—के बारे में जान सकते हैं। किसी भी समय ऊपर <strong>बड़ा करें</strong> दबाकर साफ़ पठन मोड खोलें।</p>
-      <div class="holo-links">
-        <a class="holo-link" href="https://justicephysics.github.io/JPN-Nalanda/" target="_blank" rel="noopener">Humanity Framework ↗</a>
-      </div>
-    `,
+    hi: { station: "बैठने की मेज़", title: "केंद्रीय प्रांगण · अध्ययन मेज़", meta: "बैठकर पठन बिंदु" },
+    en: { station: "Seated Desk", title: "Central Atrium · Seated Desk", meta: "Seated Reading Point" },
+    trigger: { x: 45.5, y: 65.5 },
+    screen: {
+      hi: {
+        kicker: "केंद्रीय प्रांगण · परिचय डेस्क",
+        title: "शांत अध्ययन बिंदु",
+        html: `
+          <h2>स्वागत है — शांत अध्ययन बिंदु</h2>
+          <div class="os-sub">फलने-फूलने का घोषणापत्र: व्यक्तिगत से वैश्विक</div>
+          <p>यहाँ बैठकर आप परिसर के चारों प्रमुख कक्षों—पुस्तकालय, कक्षा, प्रयोगशाला और संचार केंद्र—से जुड़ सकते हैं।</p>
+          <div class="os-card-grid">
+            <button class="os-subcard" data-push="manifesto-pillars">
+              <span class="sc-tag">स्तर 2</span>
+              <div class="sc-title">प्रमुख आधार-स्तंभ</div>
+              <div class="sc-desc">चारों कक्षों का उद्देश्य पढ़ें।</div>
+            </button>
+          </div>
+          <div class="os-links">
+            <a class="os-link" href="https://justicephysics.github.io/JPN-Nalanda/" target="_blank" rel="noopener">Humanity Framework ↗</a>
+          </div>
+        `,
+      },
+      en: {
+        kicker: "ATRIUM · INTRO DESK",
+        title: "Quiet Study Point",
+        html: `
+          <h2>Welcome — Quiet Study Point</h2>
+          <div class="os-sub">Manifesto of Flourish: Individual to Global</div>
+          <p>From this seated desk, connect directly to every wing of the campus—Library, Classroom, Observatory & Lab, and Media Studio.</p>
+          <div class="os-card-grid">
+            <button class="os-subcard" data-push="manifesto-pillars">
+              <span class="sc-tag">Level 2</span>
+              <div class="sc-title">Core Pillars</div>
+              <div class="sc-desc">Read the vision behind each wing.</div>
+            </button>
+          </div>
+          <div class="os-links">
+            <a class="os-link" href="https://justicephysics.github.io/JPN-Nalanda/" target="_blank" rel="noopener">Humanity Framework ↗</a>
+          </div>
+        `,
+      },
+    },
   },
 
-  /* ---------------- 2. DIGITAL LIBRARY ---------------- */
+  /* 2. LIBRARY */
   "room-library": {
     wing: "library",
-    stationHi: "मुख्य कक्ष",
-    stationEn: "Library Hall",
     img: "assets/world/room-library.jpg",
-    titleHi: "धर्मगंज डिजिटल पुस्तकालय",
-    titleEn: "Dharmaganja Digital Library",
+    hi: { station: "मुख्य कक्ष", title: "धर्मगंज डिजिटल पुस्तकालय", meta: "पठन एवं संग्रहालय" },
+    en: { station: "Library Hall", title: "Dharmaganja Digital Library", meta: "Reading & Archives" },
     hotspots: [
       { x: 20, y: 56, hi: "अध्ययन मेज़", en: "Reading Table", to: "library-reading-table" },
       { x: 80, y: 56, hi: "स्टैंडिंग कियोस्क", en: "Shelf Kiosk", to: "library-standing-kiosk" },
-      { x: 50, y: 58, hi: "प्रांगण में वापस", en: "Back to Atrium", to: "room-atrium" },
+      { x: 50, y: 58, hi: "← प्रांगण में वापस", en: "← Back to Atrium", to: "room-atrium" },
     ],
-    screen: null,
   },
   "library-reading-table": {
     wing: "library",
-    stationHi: "मुख्य पठन मेज़",
-    stationEn: "Reading Table",
     img: "assets/world/library-reading-table.jpg",
-    titleHi: "डिजिटल पुस्तकालय · मुख्य पठन मेज़",
-    titleEn: "Library · Seated Reading Table",
-    screen: { left: 38.2, top: 51.6, width: 23.4, height: 21.8 },
-    kicker: "LIBRARY READER · पठन पटल",
-    content: `
-      <h3>पठन सामग्री के लिए तैयार स्क्रीन</h3>
-      <div class="sub">Ready for Books, Essays & Research Papers</div>
-      <p>भविष्य में यहाँ आपकी पुस्तकें, अध्याय, शोध-पत्र और PDF लिंक सीधे इसी सीधी स्क्रीन पर पढ़े जा सकेंगे।</p>
-      <ul>
-        <li>अध्याय 1 — न्याय भौतिकी की आधारशिला</li>
-        <li>अध्याय 2 — MOF: I→G की रूपरेखा</li>
-        <li>अध्याय 3 — प्राचीन नालंदा से 21वीं सदी तक</li>
-      </ul>
-    `,
+    hi: { station: "मुख्य पठन मेज़", title: "पुस्तकालय · मुख्य पठन मेज़", meta: "बैठकर पठन" },
+    en: { station: "Reading Table", title: "Library · Seated Reading Table", meta: "Seated Reader" },
+    trigger: { x: 50, y: 62 },
+    screen: {
+      hi: {
+        kicker: "पुस्तकालय · पठन पटल",
+        title: "पठन सामग्री",
+        html: `
+          <h2>पठन सामग्री के लिए तैयार स्क्रीन</h2>
+          <div class="os-sub">पुस्तकें, अध्याय एवं शोध-पत्र</div>
+          <p>किसी भी अध्याय को खोलने के लिए नीचे क्लिक करें:</p>
+          <div class="os-card-grid">
+            <button class="os-subcard" data-push="lib-ch1">
+              <span class="sc-tag">अध्याय 1</span>
+              <div class="sc-title">न्याय भौतिकी की आधारशिला</div>
+              <div class="sc-desc">प्राथमिक अवधारणा और परिचय।</div>
+            </button>
+            <button class="os-subcard" data-push="lib-ch2">
+              <span class="sc-tag">अध्याय 2</span>
+              <div class="sc-title">MOF: I→G की रूपरेखा</div>
+              <div class="sc-desc">फलने-फूलने का घोषणापत्र।</div>
+            </button>
+          </div>
+        `,
+      },
+      en: {
+        kicker: "LIBRARY · READER",
+        title: "Reading Desk",
+        html: `
+          <h2>Ready for Books & Research Papers</h2>
+          <div class="os-sub">Chapters, essays, and PDF publications</div>
+          <p>Select any chapter below to open its clean reading screen:</p>
+          <div class="os-card-grid">
+            <button class="os-subcard" data-push="lib-ch1">
+              <span class="sc-tag">Chapter 1</span>
+              <div class="sc-title">Foundation of Justice Physics</div>
+              <div class="sc-desc">Core concepts and introduction.</div>
+            </button>
+            <button class="os-subcard" data-push="lib-ch2">
+              <span class="sc-tag">Chapter 2</span>
+              <div class="sc-title">Framework of MOF: I→G</div>
+              <div class="sc-desc">Manifesto of Flourish.</div>
+            </button>
+          </div>
+        `,
+      },
+    },
   },
   "library-study-booth": {
     wing: "library",
-    stationHi: "निजी अध्ययन कक्ष",
-    stationEn: "Study Booth",
     img: "assets/world/library-study-booth.jpg",
-    titleHi: "डिजिटल पुस्तकालय · निजी अध्ययन कक्ष",
-    titleEn: "Library · Private Study Booth",
-    screen: { left: 39.4, top: 44.5, width: 21.0, height: 19.3 },
-    kicker: "STUDY ALCOVE · एकांत अध्ययन",
-    content: `
-      <h3>गहन चिंतन एवं लेखन डेस्क</h3>
-      <div class="sub">Focused Deep-Reading Station</div>
-      <p>यहाँ लंबे लेख, दार्शनिक टिप्पणियाँ या व्यक्तिगत शोध-सारांश बिना किसी व्यवधान के रखे और पढ़े जा सकते हैं।</p>
-    `,
+    hi: { station: "निजी अध्ययन कक्ष", title: "पुस्तकालय · निजी अध्ययन कक्ष", meta: "एकांत अध्ययन" },
+    en: { station: "Study Booth", title: "Library · Private Study Booth", meta: "Deep Focus" },
+    trigger: { x: 50, y: 54 },
+    screen: {
+      hi: {
+        kicker: "एकांत अध्ययन कक्ष",
+        title: "गहन चिंतन एवं लेखन डेस्क",
+        html: `
+          <h2>गहन चिंतन एवं लेखन डेस्क</h2>
+          <div class="os-sub">बिना व्यवधान के पठन एवं शोध</div>
+          <p>यहाँ लंबे लेख, दार्शनिक टिप्पणियाँ या व्यक्तिगत शोध-सारांश बिना किसी बैकग्राउंड डिस्टर्बेंस के साफ़ पढ़े जा सकते हैं।</p>
+        `,
+      },
+      en: {
+        kicker: "STUDY ALCOVE",
+        title: "Focused Deep-Reading Station",
+        html: `
+          <h2>Focused Deep-Reading Station</h2>
+          <div class="os-sub">Distraction-free essays & notes</div>
+          <p>Long-form essays, philosophical reflections, and personal research summaries open here cleanly with zero background overlap.</p>
+        `,
+      },
+    },
   },
   "library-standing-kiosk": {
     wing: "library",
-    stationHi: "स्टैंडिंग कियोस्क",
-    stationEn: "Shelf Kiosk",
     img: "assets/world/library-standing-kiosk.jpg",
-    titleHi: "डिजिटल पुस्तकालय · सूची कियोस्क",
-    titleEn: "Library · Standing Catalogue Kiosk",
-    screen: { left: 45.2, top: 37.2, width: 9.6, height: 28.0 },
-    kicker: "INDEX · सूची",
-    content: `
-      <h3>पुस्तक सूची</h3>
-      <div class="sub">Archive Index</div>
-      <ul>
-        <li>पांडुलिपियाँ</li>
-        <li>भौतिकी</li>
-        <li>नीति एवं न्याय</li>
-        <li>शोध-पत्र</li>
-      </ul>
-      <p>पूरा इंडेक्स देखने के लिए <strong>बड़ा करें</strong> पर क्लिक करें।</p>
-    `,
+    hi: { station: "स्टैंडिंग कियोस्क", title: "पुस्तकालय · सूची कियोस्क", meta: "पुस्तक सूची" },
+    en: { station: "Shelf Kiosk", title: "Library · Standing Catalogue Kiosk", meta: "Archive Index" },
+    trigger: { x: 50, y: 51 },
+    screen: {
+      hi: {
+        kicker: "पुस्तकालय सूची · INDEX",
+        title: "डिजिटल संग्रह सूची",
+        html: `
+          <h2>डिजिटल संग्रह सूची</h2>
+          <div class="os-sub">विषय के अनुसार चुनें</div>
+          <ul>
+            <li>पांडुलिपियाँ एवं प्राचीन ग्रंथ</li>
+            <li>भौतिकी एवं विज्ञान</li>
+            <li>नीति, न्याय एवं समाज</li>
+            <li>आधुनिक शोध-पत्र</li>
+          </ul>
+          <div class="os-card-grid">
+            <button class="os-subcard" data-push="lib-ch1">
+              <span class="sc-tag">सीधा पढ़ें</span>
+              <div class="sc-title">अध्याय 1 खोलें</div>
+              <div class="sc-desc">न्याय भौतिकी की आधारशिला।</div>
+            </button>
+          </div>
+        `,
+      },
+      en: {
+        kicker: "CATALOGUE · INDEX",
+        title: "Digital Archive Index",
+        html: `
+          <h2>Digital Archive Index</h2>
+          <div class="os-sub">Browse by subject</div>
+          <ul>
+            <li>Manuscripts & Classical Texts</li>
+            <li>Physics & Science</li>
+            <li>Ethics, Justice & Society</li>
+            <li>Modern Research Papers</li>
+          </ul>
+          <div class="os-card-grid">
+            <button class="os-subcard" data-push="lib-ch1">
+              <span class="sc-tag">Read Now</span>
+              <div class="sc-title">Open Chapter 1</div>
+              <div class="sc-desc">Foundation of Justice Physics.</div>
+            </button>
+          </div>
+        `,
+      },
+    },
   },
   "library-mezzanine-view": {
     wing: "library",
-    stationHi: "ऊपरी बालकनी",
-    stationEn: "Mezzanine View",
     img: "assets/world/library-mezzanine-view.jpg",
-    titleHi: "डिजिटल पुस्तकालय · ऊपरी बालकनी",
-    titleEn: "Library · Upper Mezzanine Gallery",
-    screen: { left: 35.4, top: 35.0, width: 29.0, height: 32.4 },
-    kicker: "MEZZANINE · विहंगम दृश्य",
-    content: `
-      <h3>धर्मगंज संग्रहालय एवं कालक्रम</h3>
-      <div class="sub">Library Overview & Timeline</div>
-      <p>यहाँ से संपूर्ण पुस्तकालय का विहंगम दृश्य दिखाई देता है। आगे इस स्क्रीन पर प्रकाशन समय-रेखा, मुख्य ग्रंथ और नए संकलनों की सूचना जोड़ी जाएगी।</p>
-    `,
+    hi: { station: "ऊपरी बालकनी", title: "पुस्तकालय · ऊपरी बालकनी", meta: "विहंगम दृश्य" },
+    en: { station: "Mezzanine View", title: "Library · Upper Mezzanine Gallery", meta: "Panoramic View" },
+    trigger: { x: 50, y: 51 },
+    screen: {
+      hi: {
+        kicker: "ऊपरी बालकनी · विहंगम दृश्य",
+        title: "धर्मगंज संग्रहालय एवं कालक्रम",
+        html: `
+          <h2>धर्मगंज संग्रहालय एवं कालक्रम</h2>
+          <div class="os-sub">प्रकाशन समय-रेखा एवं नए संकलन</div>
+          <p>यहाँ से संपूर्ण पुस्तकालय का विहंगम दृश्य दिखाई देता है। आगे इस स्क्रीन पर प्रकाशन समय-रेखा और प्रमुख संकलनों की सूचना जोड़ी जाएगी।</p>
+        `,
+      },
+      en: {
+        kicker: "MEZZANINE · OVERVIEW",
+        title: "Library Overview & Timeline",
+        html: `
+          <h2>Library Overview & Timeline</h2>
+          <div class="os-sub">Publication milestones & new collections</div>
+          <p>Overlooking the entire hall, this display will showcase the campus publication timeline and curated collections.</p>
+        `,
+      },
+    },
   },
 
-  /* ---------------- 3. CLASSROOM & AMPHITHEATER ---------------- */
+  /* 3. CLASSROOM */
   "room-classroom": {
     wing: "classroom",
-    stationHi: "सभागार हब",
-    stationEn: "Amphitheater",
     img: "assets/world/room-classroom.jpg",
-    titleHi: "कक्षा एवं सभागार",
-    titleEn: "Classroom & Amphitheater",
-    screen: { left: 31.3, top: 41.0, width: 28.4, height: 21.6 },
-    kicker: "LECTURE HALL · व्याख्यान मंच",
-    content: `
-      <h3>आज का मुख्य सत्र</h3>
-      <div class="sub">Main Lecture & Seminar Screen</div>
-      <p>यहाँ लाइव या रिकॉर्डेड व्याख्यान, पाठ्यक्रम रूपरेखा, प्रस्तुति स्लाइड्स और मुख्य बिंदु स्पष्ट रूप से प्रदर्शित किए जाएँगे।</p>
-    `,
+    hi: { station: "सभागार हब", title: "कक्षा एवं सभागार", meta: "व्याख्यान मंच" },
+    en: { station: "Amphitheater", title: "Classroom & Amphitheater", meta: "Lecture Stage" },
+    trigger: { x: 46, y: 51 },
+    screen: {
+      hi: {
+        kicker: "व्याख्यान मंच · LECTURE HALL",
+        title: "आज का मुख्य सत्र",
+        html: `
+          <h2>आज का मुख्य सत्र</h2>
+          <div class="os-sub">लाइव एवं रिकॉर्डेड व्याख्यान, स्लाइड्स और मुख्य बिंदु</div>
+          <p>यहाँ लाइव या रिकॉर्डेड व्याख्यान, पाठ्यक्रम रूपरेखा, प्रस्तुति स्लाइड्स और मुख्य बिंदु स्पष्ट रूप से प्रदर्शित किए जाएँगे।</p>
+        `,
+      },
+      en: {
+        kicker: "LECTURE HALL",
+        title: "Today's Main Session",
+        html: `
+          <h2>Today's Main Session</h2>
+          <div class="os-sub">Lectures, presentation slides & key takeaways</div>
+          <p>Live or recorded lectures, course outlines, presentation slides, and session summaries will appear cleanly on this screen.</p>
+        `,
+      },
+    },
   },
   "classroom-desk-seated": {
     wing: "classroom",
-    stationHi: "छात्र डेस्क",
-    stationEn: "Student Desk",
     img: "assets/world/classroom-desk-seated.jpg",
-    titleHi: "कक्षा · छात्र अध्ययन डेस्क",
-    titleEn: "Classroom · Seated Student View",
-    screen: { left: 30.2, top: 30.2, width: 39.4, height: 40.5 },
-    kicker: "STUDENT DESK · कक्षा नोट्स",
-    content: `
-      <h3>व्याख्यान नोट्स एवं पाठ</h3>
-      <div class="sub">Interactive Lesson & Notes Board</div>
-      <p>यह दृश्य विद्यार्थी को सीधे कक्षा के भीतर बैठा हुआ अनुभव देता है—सामने बड़ी और बिल्कुल सीधी स्क्रीन पर हर अक्षर मोबाइल और लैपटॉप दोनों पर स्पष्ट पढ़ा जा सकता है।</p>
-      <ul>
-        <li>मॉड्यूल 01 — प्रश्न पूछने की वैज्ञानिक पद्धति</li>
-        <li>मॉड्यूल 02 — प्रकृति, ऊर्जा और संतुलन</li>
-        <li>मॉड्यूल 03 — व्यक्तिगत विकास से वैश्विक कल्याण</li>
-      </ul>
-    `,
+    hi: { station: "छात्र डेस्क", title: "कक्षा · छात्र अध्ययन डेस्क", meta: "बैठकर व्याख्यान" },
+    en: { station: "Student Desk", title: "Classroom · Seated Student View", meta: "Seated View" },
+    trigger: { x: 50, y: 50 },
+    screen: {
+      hi: {
+        kicker: "छात्र डेस्क · कक्षा नोट्स",
+        title: "व्याख्यान नोट्स एवं पाठ",
+        html: `
+          <h2>व्याख्यान नोट्स एवं पाठ</h2>
+          <div class="os-sub">सभी डिवाइस पर स्पष्ट पठन</div>
+          <ul>
+            <li>मॉड्यूल 01 — प्रश्न पूछने की वैज्ञानिक पद्धति</li>
+            <li>मॉड्यूल 02 — प्रकृति, ऊर्जा और संतुलन</li>
+            <li>मॉड्यूल 03 — व्यक्तिगत विकास से वैश्विक कल्याण</li>
+          </ul>
+        `,
+      },
+      en: {
+        kicker: "STUDENT DESK · NOTES",
+        title: "Interactive Lesson & Notes",
+        html: `
+          <h2>Interactive Lesson & Notes</h2>
+          <div class="os-sub">Clear reading across every device</div>
+          <ul>
+            <li>Module 01 — The Scientific Habit of Inquiry</li>
+            <li>Module 02 — Nature, Energy & Balance</li>
+            <li>Module 03 — From Individual Growth to Global Flourishing</li>
+          </ul>
+        `,
+      },
+    },
   },
   "classroom-podium-standing": {
     wing: "classroom",
-    stationHi: "सेमिनार पोडियम",
-    stationEn: "Seminar Podium",
     img: "assets/world/classroom-podium-standing.jpg",
-    titleHi: "कक्षा · सेमिनार पोडियम",
-    titleEn: "Classroom · Standing Faculty Podium",
-    screen: { left: 38.6, top: 35.0, width: 22.8, height: 25.2 },
-    kicker: "PODIUM · संवाद मंच",
-    content: `
-      <h3>प्रश्नोत्तर एवं संवाद बोर्ड</h3>
-      <div class="sub">Seminar Briefing & Q&A</div>
-      <p>इस मंच का उपयोग संक्षिप्त उद्बोधन, घोषणाओं और प्रमुख सेमिनार विषयों के सार के लिए किया जाएगा।</p>
-    `,
+    hi: { station: "सेमिनार पोडियम", title: "कक्षा · सेमिनार पोडियम", meta: "संवाद मंच" },
+    en: { station: "Seminar Podium", title: "Classroom · Standing Faculty Podium", meta: "Seminar Stage" },
+    trigger: { x: 50, y: 48 },
+    screen: {
+      hi: {
+        kicker: "सेमिनार पोडियम",
+        title: "प्रश्नोत्तर एवं संवाद बोर्ड",
+        html: `
+          <h2>प्रश्नोत्तर एवं संवाद बोर्ड</h2>
+          <div class="os-sub">संक्षिप्त उद्बोधन और घोषणाएँ</div>
+          <p>इस मंच का उपयोग प्रमुख सेमिनार विषयों, प्रश्नोत्तर और कार्यक्रमों की रूपरेखा साझा करने के लिए किया जाएगा।</p>
+        `,
+      },
+      en: {
+        kicker: "FACULTY PODIUM",
+        title: "Seminar Briefing & Q&A",
+        html: `
+          <h2>Seminar Briefing & Q&A</h2>
+          <div class="os-sub">Keynotes, announcements & discussions</div>
+          <p>This podium hosts concise faculty briefings, seminar topics, and community Q&A highlights.</p>
+        `,
+      },
+    },
   },
 
-  /* ---------------- 4. OBSERVATORY & RESEARCH LAB ---------------- */
+  /* 4. OBSERVATORY & LAB */
   "room-lab": {
     wing: "lab",
-    stationHi: "वेधशाला हब",
-    stationEn: "Observatory",
     img: "assets/world/room-lab.jpg",
-    titleHi: "वेधशाला एवं शोध प्रयोगशाला",
-    titleEn: "Observatory & Research Lab",
-    screen: { left: 31.2, top: 42.0, width: 31.8, height: 26.6 },
-    kicker: "OBSERVATORY · शोध केंद्र",
-    content: `
-      <h3>अनुसंधान एवं नवाचार पटल</h3>
-      <div class="sub">JPN-Research & Technology Wing</div>
-      <p>प्रयोगात्मक भौतिकी, ऑप्टिक्स, खगोल-निरीक्षण और आधुनिक तकनीक से जुड़े शोध-नोट्स यहाँ साझा किए जाएँगे।</p>
-      <div class="holo-links">
-        <a class="holo-link" href="https://justicephysics.github.io/JPN-Research/" target="_blank" rel="noopener">Explore JPN-Research ↗</a>
-      </div>
-    `,
+    hi: { station: "वेधशाला हब", title: "वेधशाला एवं शोध प्रयोगशाला", meta: "शोध एवं तकनीक" },
+    en: { station: "Observatory", title: "Observatory & Research Lab", meta: "Research & Tech" },
+    trigger: { x: 47, y: 55 },
+    screen: {
+      hi: {
+        kicker: "वेधशाला · शोध केंद्र",
+        title: "अनुसंधान एवं नवाचार पटल",
+        html: `
+          <h2>अनुसंधान एवं नवाचार पटल</h2>
+          <div class="os-sub">JPN-Research एवं Technology विंग</div>
+          <p>प्रयोगात्मक भौतिकी, ऑप्टिक्स, खगोल-निरीक्षण और आधुनिक तकनीक से जुड़े शोध-नोट्स यहाँ साझा किए जाएँगे।</p>
+          <div class="os-links">
+            <a class="os-link" href="https://justicephysics.github.io/JPN-Research/" target="_blank" rel="noopener">JPN-Research खोलें ↗</a>
+          </div>
+        `,
+      },
+      en: {
+        kicker: "OBSERVATORY · LAB",
+        title: "Research & Innovation Board",
+        html: `
+          <h2>Research & Innovation Board</h2>
+          <div class="os-sub">JPN-Research & Technology Wing</div>
+          <p>Experimental physics, optics, astronomical observation, and modern technology research notes will be published here.</p>
+          <div class="os-links">
+            <a class="os-link" href="https://justicephysics.github.io/JPN-Research/" target="_blank" rel="noopener">Explore JPN-Research ↗</a>
+          </div>
+        `,
+      },
+    },
   },
   "lab-workstation-seated": {
     wing: "lab",
-    stationHi: "लैब डेस्क",
-    stationEn: "Workstation",
     img: "assets/world/lab-workstation-seated.jpg",
-    titleHi: "प्रयोगशाला · शोध वर्कस्टेशन",
-    titleEn: "Lab · Seated Workstation",
-    screen: { left: 31.2, top: 34.6, width: 35.0, height: 39.2 },
-    kicker: "WORKSTATION · शोध पत्र",
-    content: `
-      <h3>तकनीकी नोट्स एवं सूत्र</h3>
-      <div class="sub">Research Data & Equations Viewer</div>
-      <p>यहाँ अनुसंधान के निष्कर्ष, तुलनात्मक तालिकाएँ, आरेख और प्रयोगों के चरण व्यवस्थित रूप से रखे जा सकते हैं।</p>
-      <div class="holo-links">
-        <a class="holo-link" href="https://justicephysics.github.io/JPN-Research/" target="_blank" rel="noopener">Open JPN-Research ↗</a>
-      </div>
-    `,
+    hi: { station: "लैब डेस्क", title: "प्रयोगशाला · शोध वर्कस्टेशन", meta: "तकनीकी नोट्स" },
+    en: { station: "Workstation", title: "Lab · Seated Workstation", meta: "Technical Notes" },
+    trigger: { x: 49, y: 54 },
+    screen: {
+      hi: {
+        kicker: "शोध वर्कस्टेशन",
+        title: "तकनीकी नोट्स एवं सूत्र",
+        html: `
+          <h2>तकनीकी नोट्स एवं सूत्र</h2>
+          <div class="os-sub">निष्कर्ष, तालिकाएँ और आरेख</div>
+          <p>अनुसंधान के निष्कर्ष, तुलनात्मक तालिकाएँ, आरेख और प्रयोगों के चरण व्यवस्थित रूप से यहाँ रखे जा सकते हैं।</p>
+        `,
+      },
+      en: {
+        kicker: "LAB WORKSTATION",
+        title: "Research Data & Equations",
+        html: `
+          <h2>Research Data & Equations</h2>
+          <div class="os-sub">Findings, tables & diagrams</div>
+          <p>Experiment logs, comparison tables, diagrams, and technical findings render cleanly inside this focused view.</p>
+        `,
+      },
+    },
   },
   "lab-console-standing": {
     wing: "lab",
-    stationHi: "स्टैंडिंग कंसोल",
-    stationEn: "Lab Console",
     img: "assets/world/lab-console-standing.jpg",
-    titleHi: "वेधशाला · निरीक्षण कंसोल",
-    titleEn: "Observatory · Standing Console",
-    screen: { left: 31.3, top: 39.2, width: 28.8, height: 38.2 },
-    kicker: "CONSOLE · परियोजना बोर्ड",
-    content: `
-      <h3>सक्रिय परियोजनाएँ</h3>
-      <div class="sub">Active Science & Technology Initiatives</div>
-      <ul>
-        <li>फोटॉनिक कंप्यूटिंग अवधारणा</li>
-        <li>न्याय भौतिकी मॉडलिंग</li>
-        <li>ओपन-रिसर्च प्रकाशन श्रृंखला</li>
-      </ul>
-    `,
+    hi: { station: "स्टैंडिंग कंसोल", title: "वेधशाला · निरीक्षण कंसोल", meta: "परियोजनाएँ" },
+    en: { station: "Lab Console", title: "Observatory · Standing Console", meta: "Active Projects" },
+    trigger: { x: 46, y: 58 },
+    screen: {
+      hi: {
+        kicker: "निरीक्षण कंसोल",
+        title: "सक्रिय परियोजनाएँ",
+        html: `
+          <h2>सक्रिय परियोजनाएँ</h2>
+          <div class="os-sub">विज्ञान एवं तकनीक पहल</div>
+          <ul>
+            <li>फोटॉनिक कंप्यूटिंग अवधारणा</li>
+            <li>न्याय भौतिकी मॉडलिंग</li>
+            <li>ओपन-रिसर्च प्रकाशन श्रृंखला</li>
+          </ul>
+        `,
+      },
+      en: {
+        kicker: "OBSERVATION CONSOLE",
+        title: "Active Projects",
+        html: `
+          <h2>Active Projects</h2>
+          <div class="os-sub">Science & technology initiatives</div>
+          <ul>
+            <li>Photonic Computing Architecture</li>
+            <li>Justice Physics Modeling</li>
+            <li>Open-Research Publication Series</li>
+          </ul>
+        `,
+      },
+    },
   },
 
-  /* ---------------- 5. MEDIA & BROADCAST STUDIO ---------------- */
+  /* 5. MEDIA STUDIO */
   "room-media": {
     wing: "media",
-    stationHi: "स्टूडियो हब",
-    stationEn: "Studio Hall",
     img: "assets/world/room-media.jpg",
-    titleHi: "मीडिया एवं प्रसारण स्टूडियो",
-    titleEn: "Media & Broadcast Studio",
-    screen: { left: 31.2, top: 43.4, width: 29.0, height: 26.6 },
-    kicker: "MEDIA STUDIO · संचार केंद्र",
-    content: `
-      <h3>संवाद, प्रसारण एवं मीडिया</h3>
-      <div class="sub">JPN-Media & Communication Wing</div>
-      <p>पॉडकास्ट, साक्षात्कार, वीडियो लिंक, प्रेस विज्ञप्तियाँ और सामुदायिक संवाद यहाँ प्रदर्शित किए जाएँगे।</p>
-    `,
+    hi: { station: "स्टूडियो हब", title: "मीडिया एवं प्रसारण स्टूडियो", meta: "संचार केंद्र" },
+    en: { station: "Studio Hall", title: "Media & Broadcast Studio", meta: "Communication Wing" },
+    trigger: { x: 46, y: 56 },
+    screen: {
+      hi: {
+        kicker: "संचार केंद्र · स्टूडियो",
+        title: "संवाद, प्रसारण एवं मीडिया",
+        html: `
+          <h2>संवाद, प्रसारण एवं मीडिया</h2>
+          <div class="os-sub">JPN-Media & Communication विंग</div>
+          <p>पॉडकास्ट, साक्षात्कार, वीडियो लिंक, प्रेस विज्ञप्तियाँ और सामुदायिक संवाद यहाँ प्रदर्शित किए जाएँगे।</p>
+        `,
+      },
+      en: {
+        kicker: "MEDIA STUDIO",
+        title: "Broadcasts, Talks & Media",
+        html: `
+          <h2>Broadcasts, Talks & Media</h2>
+          <div class="os-sub">JPN-Media & Communication Wing</div>
+          <p>Podcasts, interviews, video links, press releases, and community conversations will be published on this display.</p>
+        `,
+      },
+    },
   },
   "media-desk-seated": {
     wing: "media",
-    stationHi: "पॉडकास्ट डेस्क",
-    stationEn: "Podcast Desk",
     img: "assets/world/media-desk-seated.jpg",
-    titleHi: "संचार केंद्र · पॉडकास्ट डेस्क",
-    titleEn: "Media · Seated Podcast Desk",
-    screen: { left: 33.4, top: 31.4, width: 33.0, height: 38.4 },
-    kicker: "PODCAST · संवाद पटल",
-    content: `
-      <h3>एपिसोड सारांश एवं ट्रांसक्रिप्ट</h3>
-      <div class="sub">Talks, Interviews & Show Notes</div>
-      <p>यहाँ प्रत्येक चर्चा का मुख्य विषय, हिंदी-अंग्रेज़ी ट्रांसक्रिप्ट और सुनने/देखने के लिंक आराम से पढ़े जा सकते हैं।</p>
-    `,
+    hi: { station: "पॉडकास्ट डेस्क", title: "संचार केंद्र · पॉडकास्ट डेस्क", meta: "संवाद पटल" },
+    en: { station: "Podcast Desk", title: "Media · Seated Podcast Desk", meta: "Talks & Transcripts" },
+    trigger: { x: 50, y: 51 },
+    screen: {
+      hi: {
+        kicker: "पॉडकास्ट · संवाद पटल",
+        title: "एपिसोड सारांश एवं ट्रांसक्रिप्ट",
+        html: `
+          <h2>एपिसोड सारांश एवं ट्रांसक्रिप्ट</h2>
+          <div class="os-sub">चर्चाओं के मुख्य विषय एवं लिंक</div>
+          <p>प्रत्येक चर्चा का मुख्य विषय, पूरा ट्रांसक्रिप्ट और सुनने/देखने के लिंक यहाँ स्पष्ट पढ़े जा सकते हैं।</p>
+        `,
+      },
+      en: {
+        kicker: "PODCAST DESK",
+        title: "Episode Notes & Transcripts",
+        html: `
+          <h2>Episode Notes & Transcripts</h2>
+          <div class="os-sub">Talk summaries, notes & links</div>
+          <p>Each episode's key themes, full transcript, and audio/video links open cleanly for comfortable reading.</p>
+        `,
+      },
+    },
   },
   "media-control-standing": {
     wing: "media",
-    stationHi: "कंट्रोल कंसोल",
-    stationEn: "Control Console",
     img: "assets/world/media-control-standing.jpg",
-    titleHi: "संचार केंद्र · प्रसारण कंसोल",
-    titleEn: "Media · Standing Control Console",
-    screen: { left: 33.6, top: 39.6, width: 32.6, height: 22.8 },
-    kicker: "CONTROL · प्रसारण सूची",
-    content: `
-      <h3>प्रसारण प्लेलिस्ट एवं अपडेट्स</h3>
-      <div class="sub">Broadcast Queue & Announcements</div>
-      <p>आने वाले कार्यक्रमों, विशेष श्रृंखलाओं और नए वीडियो/ऑडियो प्रकाशनों की सूची यहाँ रहेगी।</p>
-    `,
+    hi: { station: "कंट्रोल कंसोल", title: "संचार केंद्र · प्रसारण कंसोल", meta: "प्लेलिस्ट एवं अपडेट्स" },
+    en: { station: "Control Console", title: "Media · Standing Control Console", meta: "Broadcast Queue" },
+    trigger: { x: 50, y: 51 },
+    screen: {
+      hi: {
+        kicker: "कंट्रोल कंसोल",
+        title: "प्रसारण प्लेलिस्ट एवं अपडेट्स",
+        html: `
+          <h2>प्रसारण प्लेलिस्ट एवं अपडेट्स</h2>
+          <div class="os-sub">आगामी कार्यक्रम एवं प्रकाशन</div>
+          <p>आने वाले कार्यक्रमों, विशेष श्रृंखलाओं और नए वीडियो/ऑडियो प्रकाशनों की सूची यहाँ रहेगी।</p>
+        `,
+      },
+      en: {
+        kicker: "CONTROL CONSOLE",
+        title: "Broadcast Queue & Announcements",
+        html: `
+          <h2>Broadcast Queue & Announcements</h2>
+          <div class="os-sub">Upcoming programs & releases</div>
+          <p>Upcoming sessions, curated series, and fresh audio/video releases will be listed here.</p>
+        `,
+      },
+    },
   },
 };
 
 /* =====================================================================
-   RUNTIME ENGINE (Zero dependencies, lazy image loading, smooth fades)
+   VIRTUAL OS RUNTIME ENGINE
    ===================================================================== */
-
+let lang = localStorage.getItem("jpn_vw_lang") === "en" ? "en" : "hi";
 let currentSceneId = "room-atrium";
+let screenStack = []; // Supports unlimited nested screens (Level 1 -> 2 -> 3...)
+let heritageTheme = false;
 let activeImgEl = document.getElementById("imgA");
 let standbyImgEl = document.getElementById("imgB");
 let particlesEnabled = true;
 
-const badgeHi = document.getElementById("badgeHi");
-const badgeEn = document.getElementById("badgeEn");
+const osOverlay = document.getElementById("osOverlay");
+const osWindow = document.getElementById("osWindow");
+const osKicker = document.getElementById("osKicker");
+const osCrumb = document.getElementById("osCrumb");
+const osBody = document.getElementById("osBody");
+const osBrandFoot = document.getElementById("osBrandFoot");
+const osDepthTag = document.getElementById("osDepthTag");
+const btnOsBack = document.getElementById("btnOsBack");
 const hotspotsLayer = document.getElementById("hotspotsLayer");
-const holoScreen = document.getElementById("holoScreen");
-const holoKicker = document.getElementById("holoKicker");
-const holoBody = document.getElementById("holoBody");
-const mobileReader = document.getElementById("mobileReader");
-const mobileKicker = document.getElementById("mobileKicker");
-const mobileBody = document.getElementById("mobileBody");
 const subNav = document.getElementById("subNav");
 const wingDock = document.getElementById("wingDock");
-const readerModal = document.getElementById("readerModal");
-const modalCard = document.getElementById("modalCard");
-const modalTitleHi = document.getElementById("modalTitleHi");
-const modalTitleEn = document.getElementById("modalTitleEn");
-const modalBody = document.getElementById("modalBody");
+
+function applyLanguageUI() {
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("brandTitle").textContent = u.brandTitle;
+  document.getElementById("brandSub").textContent = u.brandSub;
+  document.getElementById("btnManifesto").textContent = u.manifestoBtn;
+  document.getElementById("btnGateways").textContent = u.gatewaysBtn;
+  document.getElementById("btnParticles").textContent = u.glowBtn;
+  document.getElementById("btnThemeToggle").textContent = u.themeBtn;
+  document.getElementById("btnOsBack").textContent = u.backBtn;
+  document.getElementById("btnOsClose").textContent = u.closeBtn;
+  osBrandFoot.innerHTML = u.brandFoot;
+
+  document.querySelectorAll(".lang-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.lang === lang);
+  });
+
+  buildWingDock();
+  renderSceneOverlay(currentSceneId);
+  if (screenStack.length > 0) renderTopScreen();
+}
+
+function setLanguage(nextLang) {
+  lang = nextLang === "en" ? "en" : "hi";
+  try { localStorage.setItem("jpn_vw_lang", lang); } catch (_) {}
+  applyLanguageUI();
+}
+
+document.querySelectorAll(".lang-btn").forEach((btn) => {
+  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+});
 
 function buildWingDock() {
   wingDock.innerHTML = "";
+  const activeWing = SCENES[currentSceneId].wing;
   WINGS.forEach((w) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "wing-btn";
-    btn.dataset.wing = w.id;
-    btn.innerHTML = `<span class="hi">${w.hi}</span><span class="en">${w.en}</span>`;
+    btn.className = "wing-btn" + (w.id === activeWing ? " active" : "");
+    btn.textContent = lang === "hi" ? w.hi : w.en;
     btn.addEventListener("click", () => goToScene(w.defaultScene));
     wingDock.appendChild(btn);
   });
@@ -1006,7 +1432,7 @@ function buildSubNav(wingId, activeSceneId) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "pill-btn" + (id === activeSceneId ? " active" : "");
-    btn.textContent = `${s.stationHi} · ${s.stationEn}`;
+    btn.textContent = s[lang].station;
     btn.addEventListener("click", () => goToScene(id));
     subNav.appendChild(btn);
   });
@@ -1017,17 +1443,55 @@ function preload(src) {
   im.src = src;
 }
 
+function renderSceneOverlay(sceneId) {
+  const scene = SCENES[sceneId];
+  document.getElementById("badgeTitle").textContent = scene[lang].title;
+  document.getElementById("badgeMeta").textContent = scene[lang].meta;
+  buildSubNav(scene.wing, sceneId);
+
+  hotspotsLayer.innerHTML = "";
+
+  // Navigation hotspots (Atrium / Library portals)
+  if (scene.hotspots) {
+    scene.hotspots.forEach((h) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hotspot" + (h.primary ? " primary-trigger" : "");
+      btn.style.left = h.x + "%";
+      btn.style.top = h.y + "%";
+      btn.textContent = lang === "hi" ? h.hi : h.en;
+      if (h.to) {
+        btn.addEventListener("mouseenter", () => preload(SCENES[h.to].img));
+        btn.addEventListener("click", () => goToScene(h.to));
+      } else if (h.openScreen) {
+        btn.addEventListener("click", () => openScreenStack([h.openScreen]));
+      }
+      hotspotsLayer.appendChild(btn);
+    });
+  }
+
+  // Single clean trigger button on the glowing hologram (ZERO mismatched dark box!)
+  if (scene.screen && scene.trigger) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "hotspot primary-trigger";
+    btn.style.left = scene.trigger.x + "%";
+    btn.style.top = scene.trigger.y + "%";
+    btn.textContent = UI[lang].openScreenBtn;
+    btn.addEventListener("click", () => openScreenStack([{ inline: scene.screen, wing: scene.wing }]));
+    hotspotsLayer.appendChild(btn);
+  }
+}
+
 function goToScene(sceneId) {
   const scene = SCENES[sceneId];
   if (!scene) return;
+  closeOs();
   currentSceneId = sceneId;
-
-  // Update URL hash softly so links can target any room
   try { history.replaceState(null, "", "#" + sceneId); } catch (_) {}
 
-  // Cross-fade image lazily
   const nextImg = standbyImgEl;
-  nextImg.alt = scene.titleEn;
+  nextImg.alt = scene[lang].title;
   nextImg.onload = () => {
     nextImg.classList.add("is-visible");
     activeImgEl.classList.remove("is-visible");
@@ -1037,97 +1501,93 @@ function goToScene(sceneId) {
   };
   nextImg.src = scene.img;
 
-  // Update badge
-  badgeHi.textContent = scene.titleHi;
-  badgeEn.textContent = scene.titleEn;
+  buildWingDock();
+  renderSceneOverlay(sceneId);
+}
 
-  // Update active wing button
-  document.querySelectorAll(".wing-btn").forEach((b) => {
-    b.classList.toggle("active", b.dataset.wing === scene.wing);
+/* Nested OS Screen Stack */
+function resolveEntry(entry) {
+  if (typeof entry === "string") return SCREENS[entry];
+  if (entry && entry.inline) return entry.inline;
+  return null;
+}
+
+function openScreenStack(stack) {
+  screenStack = stack.slice();
+  const top = resolveEntry(screenStack[screenStack.length - 1]);
+  if (top && top.heritage !== undefined) heritageTheme = !!top.heritage;
+  renderTopScreen();
+  osOverlay.classList.add("is-open");
+}
+
+function pushScreen(screenId) {
+  if (!SCREENS[screenId]) return;
+  screenStack.push(screenId);
+  renderTopScreen();
+}
+
+function popScreen() {
+  if (screenStack.length <= 1) {
+    closeOs();
+    return;
+  }
+  screenStack.pop();
+  renderTopScreen();
+}
+
+function closeOs() {
+  osOverlay.classList.remove("is-open");
+  screenStack = [];
+}
+
+function renderTopScreen() {
+  const topEntry = resolveEntry(screenStack[screenStack.length - 1]);
+  if (!topEntry) return;
+  const content = topEntry[lang];
+
+  osWindow.classList.toggle("theme-heritage", heritageTheme);
+  osKicker.textContent = content.kicker;
+  osBody.innerHTML = content.html;
+  osBody.scrollTop = 0;
+
+  btnOsBack.style.display = screenStack.length > 1 ? "inline-flex" : "none";
+  osDepthTag.textContent = UI[lang].depthLabel(screenStack.length);
+
+  // Build clean breadcrumb trail
+  const trail = screenStack.map((e) => resolveEntry(e)[lang].title).join(" › ");
+  osCrumb.textContent = trail;
+
+  // Bind nested cards & direct room jumps inside the screen
+  osBody.querySelectorAll("[data-push]").forEach((el) => {
+    el.addEventListener("click", () => pushScreen(el.dataset.push));
   });
-
-  // Update sub-stations
-  buildSubNav(scene.wing, sceneId);
-
-  // Hotspots
-  hotspotsLayer.innerHTML = "";
-  if (scene.hotspots) {
-    scene.hotspots.forEach((h) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "hotspot";
-      btn.style.left = h.x + "%";
-      btn.style.top = h.y + "%";
-      btn.innerHTML = `<span class="hs-hi">${h.hi}</span><span class="hs-en">${h.en}</span>`;
-      if (h.to) {
-        btn.addEventListener("mouseenter", () => preload(SCENES[h.to].img));
-        btn.addEventListener("click", () => goToScene(h.to));
-      } else if (h.openManifesto) {
-        btn.addEventListener("click", openManifestoModal);
-      }
-      hotspotsLayer.appendChild(btn);
-    });
-  }
-
-  // Straight-on Holographic Screen Overlay
-  if (scene.screen) {
-    holoScreen.style.display = "flex";
-    holoScreen.style.left = scene.screen.left + "%";
-    holoScreen.style.top = scene.screen.top + "%";
-    holoScreen.style.width = scene.screen.width + "%";
-    holoScreen.style.height = scene.screen.height + "%";
-    holoKicker.textContent = scene.kicker || "VIRTUAL SCREEN";
-    holoBody.innerHTML = scene.content || "";
-    holoBody.scrollTop = 0;
-
-    mobileReader.classList.add("is-visible");
-    mobileKicker.textContent = scene.kicker || "VIRTUAL SCREEN";
-    mobileBody.innerHTML = scene.content || "";
-  } else {
-    holoScreen.style.display = "none";
-    mobileReader.classList.remove("is-visible");
-  }
+  osBody.querySelectorAll("[data-jump]").forEach((el) => {
+    el.addEventListener("click", () => goToScene(el.dataset.jump));
+  });
 }
 
-function openModal(titleHi, titleEn, html, heritage = false) {
-  modalTitleHi.textContent = titleHi;
-  modalTitleEn.textContent = titleEn;
-  modalBody.innerHTML = html;
-  modalBody.scrollTop = 0;
-  modalCard.classList.toggle("theme-heritage", heritage);
-  readerModal.classList.add("is-open");
-}
-
-function openManifestoModal() {
-  openModal(
-    "इक्कीसवीं सदी में आपका स्वागत है",
-    "Welcome to the 21st Century · Manifesto",
-    MANIFESTO_HTML,
-    true
-  );
-}
-
-function expandCurrentScene() {
-  const s = SCENES[currentSceneId];
-  if (!s || !s.screen) return;
-  openModal(s.titleHi, s.titleEn, s.content || "", false);
-}
-
-document.getElementById("btnExpandDesktop").addEventListener("click", expandCurrentScene);
-document.getElementById("btnExpandMobile").addEventListener("click", expandCurrentScene);
-document.getElementById("btnManifesto").addEventListener("click", openManifestoModal);
-document.getElementById("btnCloseModal").addEventListener("click", () => readerModal.classList.remove("is-open"));
-document.getElementById("btnThemeToggle").addEventListener("click", () => modalCard.classList.toggle("theme-heritage"));
-readerModal.addEventListener("click", (e) => {
-  if (e.target === readerModal) readerModal.classList.remove("is-open");
+document.getElementById("btnManifesto").addEventListener("click", () => openScreenStack(["manifesto"]));
+document.getElementById("btnOsBack").addEventListener("click", popScreen);
+document.getElementById("btnOsClose").addEventListener("click", closeOs);
+document.getElementById("btnThemeToggle").addEventListener("click", () => {
+  heritageTheme = !heritageTheme;
+  osWindow.classList.toggle("theme-heritage", heritageTheme);
+});
+osOverlay.addEventListener("click", (e) => {
+  if (e.target === osOverlay) closeOs();
 });
 
 window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    readerModal.classList.remove("is-open");
+  if (e.key === "Escape" && osOverlay.classList.contains("is-open")) {
+    closeOs();
     return;
   }
-  if (readerModal.classList.contains("is-open")) return;
+  if (e.key === "Backspace" && osOverlay.classList.contains("is-open") && screenStack.length > 1) {
+    e.preventDefault();
+    popScreen();
+    return;
+  }
+  if (osOverlay.classList.contains("is-open")) return;
   const wingId = SCENES[currentSceneId].wing;
   const ids = Object.keys(SCENES).filter((id) => SCENES[id].wing === wingId);
   const idx = ids.indexOf(currentSceneId);
@@ -1135,7 +1595,7 @@ window.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft" && ids.length > 1) goToScene(ids[(idx - 1 + ids.length) % ids.length]);
 });
 
-/* Tiny Lightweight Particle Canvas */
+/* Tiny Ambient Particle Canvas */
 const canvas = document.getElementById("jpnParticles");
 const ctx = canvas.getContext("2d");
 let pts = [];
@@ -1143,14 +1603,14 @@ let pts = [];
 function resizeCanvas() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-  const count = Math.min(36, Math.floor((canvas.width * canvas.height) / 38000));
+  const count = Math.min(34, Math.floor((canvas.width * canvas.height) / 40000));
   pts = Array.from({ length: count }, () => ({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height,
     r: 0.9 + Math.random() * 1.6,
-    vx: (Math.random() - 0.5) * 0.16,
-    vy: -0.12 - Math.random() * 0.18,
-    a: 0.18 + Math.random() * 0.42,
+    vx: (Math.random() - 0.5) * 0.14,
+    vy: -0.1 - Math.random() * 0.16,
+    a: 0.16 + Math.random() * 0.38,
   }));
 }
 
@@ -1158,8 +1618,7 @@ function tickParticles() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   if (particlesEnabled) {
     for (const p of pts) {
-      p.x += p.vx;
-      p.y += p.vy;
+      p.x += p.vx; p.y += p.vy;
       if (p.y < -6) { p.y = canvas.height + 6; p.x = Math.random() * canvas.width; }
       if (p.x < -6) p.x = canvas.width + 6;
       if (p.x > canvas.width + 6) p.x = -6;
@@ -1180,10 +1639,9 @@ document.getElementById("btnParticles").addEventListener("click", (e) => {
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 tickParticles();
-buildWingDock();
 
-// Start from URL hash if present (e.g. virtual-world.html#room-library)
 const startHash = (location.hash || "").replace(/^#/, "");
+applyLanguageUI();
 goToScene(SCENES[startHash] ? startHash : "room-atrium");
 </script>
 </body>
