@@ -657,6 +657,37 @@
       background: linear-gradient(90deg, transparent, rgba(103, 232, 249, 0.8), transparent);
     }
 
+    .jpn-vs-gateway {
+      display: flex;
+      justify-content: center;
+      padding: 6px 0 12px;
+    }
+
+    .jpn-vs-gateway-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(103, 232, 249, 0.78);
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.72), rgba(8, 51, 68, 0.9));
+      color: #ecfeff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.28), inset 0 0 10px rgba(165, 243, 252, 0.14);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .jpn-vs-gateway-btn:hover, .jpn-vs-gateway-btn:focus-visible {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.42), rgba(14, 116, 144, 0.95));
+      box-shadow: 0 0 32px rgba(34, 211, 238, 0.52);
+      color: #ffffff;
+      outline: none;
+    }
+
     .jpn-vs-foot {
       display: flex;
       align-items: center;
@@ -778,6 +809,12 @@
               <div class="jpn-vs-line-en">Manifesto of Flourish: Individual to Global</div>
             </div>
           </div>
+        </div>
+        <div class="jpn-vs-gateway">
+          <a class="jpn-vs-gateway-btn" href="virtual-world.html">
+            <span>वर्चुअल विश्व में प्रवेश करें · Enter Virtual World</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
         <div class="jpn-vs-foot">
           <button class="jpn-vs-nav" id="jpnVsPrev" type="button">← Page 1</button>
